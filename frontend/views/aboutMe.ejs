@@ -1,0 +1,45 @@
+<!--aboutMe.ejs-->
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link href="/css/output.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 text-gray-900">
+  <!-- Botón de cambio de idioma -->
+  <div class="fixed top-4 right-4">
+    <button onclick="changeLanguage('es')" class="bg-blue-500 text-white px-4 py-2 rounded-lg mr-2">🇪🇸</button>
+    <button onclick="changeLanguage('en')" class="bg-blue-500 text-white px-4 py-2 rounded-lg">🇬🇧</button>
+  </div>
+
+  <section class="py-16 px-6">
+    <div class="max-w-6xl mx-auto text-center mb-12">
+      <h2 class="text-4xl font-bold text-blue-600 mb-4"><%= title %></h2>
+      <p class="text-lg text-gray-700"><%= description%></p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Foto a la izquierda -->
+      <div class="bg-white p-6 rounded-lg shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-xl flex justify-center items-center">
+        <img src="https://via.placeholder.com/300" alt="Mi Foto" class="w-48 h-48 rounded-full border-4 border-blue-600 shadow-xl">
+      </div>
+
+      <!-- Descripción personal a la derecha -->
+      <div class="bg-white p-6 rounded-lg shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-xl">
+        <h3 class="text-2xl font-semibold text-blue-600 mb-4"><%= mihistoria %></h3>
+        <p class="text-lg text-gray-800"><%= mihistoriadesc %></p>
+  
+      
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function changeLanguage(lang) {
+      window.location.href = `?lang=${lang}`;
+    }
+  </script>
+</body>
+</html>

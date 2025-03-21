@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="/css/output.css" rel="stylesheet">
+  <title><%= title %></title>
+  <style>
+    /* Animaciones personalizadas */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.8s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-r from-blue-50 to-purple-50 min-h-screen font-sans">
+
+  <!-- Barra de navegación con selector de idioma -->
+  <nav class="bg-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex justify-between items-center py-4">
+        <div class="text-lg font-semibold text-gray-800">
+          <%= title %>
+        </div>
+        <div class="flex space-x-4">
+          <a href="?lang=es" class="text-gray-700 hover:text-blue-500 font-bold">ES</a>
+          <a href="?lang=en" class="text-gray-700 hover:text-blue-500">EN</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <main class="max-w-6xl mx-auto px-4 py-8 fade-in">
+    <h1 class="text-4xl font-bold text-gray-800 mb-4"><%= title %></h1>
+    <p class="text-lg text-gray-600 mb-8"><%= description %></p>
+
+    <!-- Lista de educación -->
+    <div class="space-y-6">
+      <% education.forEach(edu => { %>
+        <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+          <h2 class="text-2xl font-semibold text-gray-800"><%= edu.name %></h2>
+          <p class="text-lg text-gray-600 mt-2"><%= edu.degree %></p>
+          <p class="text-lg text-gray-600 mt-2"><%= edu.year %></p>
+        </div>
+      <% }) %>
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="bg-white shadow-lg mt-8">
+    <div class="max-w-6xl mx-auto px-4 py-4 text-center text-gray-600">
+      <p>© 2023 Tu Nombre. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

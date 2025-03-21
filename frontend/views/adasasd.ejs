@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= skills.DATA.title[lang] %></title>
+  <link href="/css/output.css" rel="stylesheet">
+  <style>
+    .skill-box {
+      border: 2px solid #4A90E2;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .skill-box i {
+      display: block;
+      margin: 20px 0;
+    }
+
+    .main-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 0 20px;
+    }
+
+    .full-width-box {
+      grid-column: span 2;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .box-content {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      justify-items: center;
+    }
+
+    .box-content i {
+      width: 50px;
+      height: 50px;
+    }
+
+    .title-container {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body class="bg-gray-200">
+
+  <!-- Botón de cambio de idioma -->
+  <div class="fixed top-4 right-4">
+    <button onclick="changeLanguage('es')" class="bg-blue-500 text-white px-4 py-2 rounded-lg mr-2">🇪🇸</button>
+    <button onclick="changeLanguage('en')" class="bg-blue-500 text-white px-4 py-2 rounded-lg">🇬🇧</button>
+  </div>
+
+  <div class="main-container">
+    <!-- Marco Frontend -->
+    <div class="skill-box">
+      <div class="title-container">
+        <h2>FRONT-END</h2>
+      </div>
+      <div class="box-content">
+        <!-- Iconos Frontend (debes colocar las URLs en src) -->
+        <i><img src="<%= frontendIcon1 %>" alt="HTML"></i>
+        <i><img src="<%= frontendIcon2 %>" alt="CSS"></i>
+        <i><img src="<%= frontendIcon3 %>" alt="JavaScript"></i>
+        <i><img src="<%= frontendIcon4 %>" alt="React"></i>
+      </div>
+    </div>
+
+    <!-- Marco Backend -->
+    <div class="skill-box">
+      <div class="title-container">
+        <h2>BACK-END</h2>
+      </div>
+      <div class="box-content">
+        <!-- Iconos Backend (debes colocar las URLs en src) -->
+        <i><img src="<%= backendIcon1 %>" alt="Node.js"></i>
+        <i><img src="<%= backendIcon2 %>" alt="Express"></i>
+        <i><img src="<%= backendIcon3 %>" alt="MongoDB"></i>
+        <i><img src="<%= backendIcon4 %>" alt="Git"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marco Game Development (centrado) -->
+  <div class="full-width-box skill-box">
+    <div class="title-container">
+      <h2>GAME DEVELOPMENT</h2>
+    </div>
+    <div class="box-content">
+      <!-- Iconos de Game Development (debes colocar las URLs en src) -->
+     
+    </div>
+  </div>
+
+  <script>
+    function changeLanguage(lang) {
+      window.location.href = `?lang=${lang}`;
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,40 @@
+
+
+
+<!--METODO NUEVO-->
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="/css/output.css" rel="stylesheet">
+  <title>Portfolio - Nicolás Páez</title>
+</head>
+<body class="bg-gradient-to-br from-blue-600 via-blue-800 to-gray-900 min-h-screen">
+  <!-- HEADER/encabezado-->
+  <header>
+    <!--NAV/NAVEGACION-->
+    <%- include('partials/nav', { t: t, lang: lang }) %>
+  </header>
+
+  <!-- MAIN/contenido principal-->
+  <main>
+    <div class="container mx-auto flex flex-col items-center justify-center h-screen">
+      <!-- Mostrar el mensaje de bienvenida -->
+      <h1 class="text-5xl font-bold text-white animate-pulse">
+        <%= t.INTRO.WELCOME[lang] %>
+      </h1>
+      <!-- Mostrar la descripción -->
+      <h2 class="text-3xl font-medium text-cyan-300 animate-pulse delay-200">
+        <%= t.INTRO.DESCRIPTION[lang] %>
+      </h2>
+
+      <!--LANGUAGE SELECTOR-->
+      <div class="mt-4">
+        <a href="/?lang=es" class="text-white px-2">Español</a>
+        <a href="/?lang=en" class="text-white px-2">English</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

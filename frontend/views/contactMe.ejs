@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white flex justify-center items-center min-h-screen">
+    <div class="w-full max-w-lg p-6 bg-gray-800 rounded-lg shadow-lg">
+        <h1 class="text-2xl font-bold mb-4 text-center">Contact Me</h1>
+        
+        <% if (errors?.general) { %>
+            <p class="text-red-400 text-sm mb-4"><%= errors.general.msg %></p>
+        <% } %>
+        
+        <form action="/contact" method="POST" class="space-y-4">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            
+            <div>
+                <label for="name" class="block text-sm font-medium">Name</label>
+                <input type="text" id="name" name="name" value="<%= formData?.name || '' %>"
+                    class="w-full p-2 border border-gray-700 rounded bg-gray-700 text-white">
+                <% if (errors?.name) { %>
+                    <p class="text-red-400 text-sm"><%= errors.name.msg %></p>
+                <% } %>
+            </div>
+            
+            <div>
+                <label for="email" class="block text-sm font-medium">Email</label>
+                <input type="email" id="email" name="email" value="<%= formData?.email || '' %>"
+                    class="w-full p-2 border border-gray-700 rounded bg-gray-700 text-white">
+                <% if (errors?.email) { %>
+                    <p class="text-red-400 text-sm"><%= errors.email.msg %></p>
+                <% } %>
+            </div>
+            
+            <div>
+                <label for="message" class="block text-sm font-medium">Message</label>
+                <textarea id="message" name="message" rows="4"
+                    class="w-full p-2 border border-gray-700 rounded bg-gray-700 text-white"><%= formData?.message || '' %></textarea>
+                <% if (errors?.message) { %>
+                    <p class="text-red-400 text-sm"><%= errors.message.msg %></p>
+                <% } %>
+            </div>
+            
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                Send Message
+            </button>
+        </form>
+    </div>
+</body>
+</html>
