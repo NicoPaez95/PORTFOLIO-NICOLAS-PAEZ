@@ -1,6 +1,7 @@
 <!--projects.ejs-->
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,11 +12,14 @@
     /* Estilos personalizados */
     .swiper {
       width: 90%;
-      max-width: 600px; /* Tamaño máximo del carrusel */
-      height: 300px; /* Altura fija para el carrusel */
+      max-width: 600px;
+      /* Tamaño máximo del carrusel */
+      height: 300px;
+      /* Altura fija para el carrusel */
       border-radius: 15px;
       overflow: hidden;
-      margin: 0 auto; /* Centrar el carrusel */
+      margin: 0 auto;
+      /* Centrar el carrusel */
     }
 
     .swiper-slide {
@@ -90,7 +94,8 @@
     /* Estilos responsivos */
     @media (max-width: 768px) {
       .swiper {
-        height: 250px; /* Altura más pequeña para móviles */
+        height: 250px;
+        /* Altura más pequeña para móviles */
       }
 
       .slide-content {
@@ -98,16 +103,26 @@
       }
 
       .slide-content h3 {
-        font-size: 1rem; /* Tamaño de fuente más pequeño */
+        font-size: 1rem;
+        /* Tamaño de fuente más pequeño */
       }
 
       .slide-content p {
-        font-size: 0.875rem; /* Tamaño de fuente más pequeño */
+        font-size: 0.875rem;
+        /* Tamaño de fuente más pequeño */
       }
     }
   </style>
 </head>
-<body class="bg-gradient-to-r from-purple-50 to-indigo-50 min-h-screen font-sans flex items-center justify-center">
+
+<body class="bg-theme min-h-screen font-sans flex items-center justify-center">
+  <!-- Botón de Volver -->
+  <!-- Botón de Volver -->
+  <header>
+    <div class=" mx-auto mt-auto px-4 py-4">
+      <%- include('partials/volver') %>
+    </div>
+  </header>
 
   <!-- Carrusel de Swiper -->
   <div class="swiper mySwiper">
@@ -149,6 +164,7 @@
     <!-- Botones de navegación (anterior/siguiente) -->
     <div class="swiper-button-prev"></div>
     <div class="swiper-button-next"></div>
+
 
     <!-- Scrollbar (barra deslizante opcional) -->
     <div class="swiper-scrollbar"></div>
@@ -193,4 +209,5 @@
     });
   </script>
 </body>
+
 </html>

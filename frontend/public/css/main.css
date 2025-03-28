@@ -1,9 +1,52 @@
-@import "tailwindcss" ;
+@import "tailwindcss";
 
-.error {
-    color: #f87171;
-    font-size: 0.875rem;
-    margin-top: -0.5rem;
-    margin-bottom: 1rem;
+/* ✅ Configuración para Tailwind v4 */
+@layer base {
+  :root {
+    /* ==================== */
+    /* 🎨 PALETA DE COLORES (OKLCH) */
+    /* ==================== */
+    --color-blue-50: oklch(0.97 0.014 254.604);
+    --color-blue-100: oklch(0.932 0.032 255.585);
+    --color-blue-200: oklch(0.882 0.059 254.128);
+    --color-blue-300: oklch(0.809 0.105 251.813);
+    --color-blue-400: oklch(0.707 0.165 254.624);
+    --color-blue-500: oklch(0.623 0.214 259.815);
+    --color-blue-600: oklch(0.546 0.245 262.881);
+    --color-blue-700: oklch(0.488 0.243 264.376);
+    --color-blue-800: oklch(0.424 0.199 265.638);
+    --color-blue-900: oklch(0.379 0.146 265.522);
+    --color-blue-950: oklch(0.282 0.091 267.935);
+
+    --color-gray-100: oklch(0.988 0.008 263.2);
+    --color-gray-300: oklch(0.912 0.018 263.2);
+    --color-gray-500: oklch(0.65 0.035 263.2);
+    --color-gray-700: oklch(0.42 0.045 263.2);
+    --color-gray-900: oklch(0.22 0.03 263.2);
+
+    --color-success-400: oklch(0.85 0.2 160.5);
+    --color-success-600: oklch(0.55 0.22 161.3);
+    --color-error-400: oklch(0.72 0.28 29.2);
+    --color-error-600: oklch(0.55 0.25 29.8);
+
+    /* 🌈 Gradientes */
+    --bg-principal: linear-gradient(
+      152deg,
+      var(--color-blue-500),
+      var(--color-gray-900)
+    );
+    
+    --bg-card: linear-gradient(
+      to bottom right,
+      var(--color-blue-50),
+      var(--color-gray-100)
+    );
   }
-  
+}
+
+@layer components {
+  .bg-theme {
+    background: var(--bg-principal);
+    color: white;
+  }
+}
