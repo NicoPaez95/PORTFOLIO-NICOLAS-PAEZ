@@ -1,12 +1,36 @@
-
-<nav>
-    <ul class="flex space-x-4">
-      <li><a href="/" class="text-white"><%= t.NAV.HOME[lang] %></a></li>
-      <li><a href="/education" class="text-white"><%= t.NAV.EDUCATION[lang] %></a></li>
-      <li><a href="/projects" class="text-white"><%= t.NAV.PROYECTOS[lang] %></a></li>
-      <li><a href="/skills" class="text-white"><%= t.NAV.HABILIDADES[lang] %></a></li>
-      <li><a href="/aboutme" class="text-white"><%= t.NAV.SOBRE_MI[lang] %></a></li>
-      <li><a href="/contact" class="text-white"><%= t.NAV.CONTACTO[lang] %></a></li>
+<nav class="bg-header">
+  <div class="nav-container">
+    <ul class="nav-menu flex flex-col space-y-12 text-2xl [&>li>a]:rounded-lg [&>li>a]:px-11 [&>li>a]:py-8 [&>li>a]:block ">
+      <li>
+        <a href="/" class="nav-link" data-initial="H">
+          <span class="desktop-text"><%= nav.home[lang] %></span>
+        </a>
+      </li>
+      <li>
+        <a href="/education" class="nav-link" data-initial="E">
+          <span class="desktop-text"><%= nav.education[lang] %></span>
+        </a>
+      </li>
+      <li>
+        <a href="/projects" class="nav-link" data-initial="P">
+          <span class="desktop-text"><%= nav.projects[lang] %></span>
+        </a>
+      </li>
+      <li>  
+        <a href="/skills" class="nav-link" data-initial="S">
+          <span class="desktop-text"><%= nav.skills[lang] %></span>
+        </a>
+      </li>
+      <li>
+        <a href="/aboutme" class="nav-link" data-initial="A">
+          <span class="desktop-text"><%= nav.about[lang] %></span>
+        </a>
+      </li>
+      <li>
+        <a href="/contact" class="nav-link" data-initial="C">
+          <span class="desktop-text"><%= nav.contact[lang] %></span>
+        </a>
+      </li>
     </ul>
-  </nav>
-
+  </div>
+</nav>

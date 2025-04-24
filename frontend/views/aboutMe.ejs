@@ -15,28 +15,36 @@
   </div>
  </header>
 
-  <!-- Botón de cambio de idioma -->
-  <div class="fixed top-4 right-4">
-    <button onclick="changeLanguage('es')" class="bg-blue-500 text-white px-4 py-2 rounded-lg mr-2">🇪🇸</button>
-    <button onclick="changeLanguage('en')" class="bg-blue-500 text-white px-4 py-2 rounded-lg">🇬🇧</button>
+  <!-- Íconos de idioma flotando en la esquina superior derecha -->
+  <div class="fixed top-4 right-4 z-50 flex space-x-2">
+    <% languages.forEach(language => { %>
+      <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110">
+        <img 
+          src="<%= language.flag %>" 
+          width="40"
+          alt="<%= language.code.toUpperCase() %>"
+          class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
+          title="<%= language.code === 'es' ? 'Español' : 'English' %>">
+      </a>
+    <% }); %>
   </div>
 
   <section class="py-16 px-6">
     <div class="max-w-6xl mx-auto text-center mb-12">
-      <h2 class="text-4xl font-bold text-blue-600 mb-4"><%= title %></h2>
-      <p class="text-lg text-gray-700"><%= description%></p>
+      <h2 class="text-4xl font-bold titleprin mb-4"><%= title %></h2>
+      <p class="text-lg p-prin"><%= description%></p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div class=" grid grid-cols-1 lg:grid-cols-2 gap-8">
       <!-- Foto a la izquierda -->
-      <div class="bg-white p-6 rounded-lg shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-xl flex justify-center items-center">
-        <img src="https://via.placeholder.com/300" alt="Mi Foto" class="w-48 h-48 rounded-full border-4 border-blue-600 shadow-xl">
+      <div class="bg-card-at bg-card:hover p-12 ">
+        <img src="https://via.placeholder.com/300 " alt="Mi Foto" class="w-48 h-48 rounded-full border-4 border-blue-600 shadow-xl  hover:scale-125 hover:animate-pulse">
       </div>
 
       <!-- Descripción personal a la derecha -->
-      <div class="bg-white p-6 rounded-lg shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-xl">
-        <h3 class="text-2xl font-semibold text-blue-600 mb-4"><%= mihistoria %></h3>
-        <p class="text-lg text-gray-800"><%= mihistoriadesc %></p>
+      <div class="bg-card-at bg-card:hover p-6 rounded-lg shadow-lg  ">
+        <h3 class="text-2xl font-semibold subtitle mb-4"><%= mihistoria %></h3>
+        <p class="text-lg p-prin"><%= mihistoriadesc %></p>
   
       
       </div>

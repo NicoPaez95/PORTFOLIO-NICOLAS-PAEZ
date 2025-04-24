@@ -1,52 +1,336 @@
 @import "tailwindcss";
 
-/* ✅ Configuración para Tailwind v4 */
 @layer base {
   :root {
-    /* ==================== */
-    /* 🎨 PALETA DE COLORES (OKLCH) */
-    /* ==================== */
-    --color-blue-50: oklch(0.97 0.014 254.604);
-    --color-blue-100: oklch(0.932 0.032 255.585);
-    --color-blue-200: oklch(0.882 0.059 254.128);
-    --color-blue-300: oklch(0.809 0.105 251.813);
-    --color-blue-400: oklch(0.707 0.165 254.624);
-    --color-blue-500: oklch(0.623 0.214 259.815);
-    --color-blue-600: oklch(0.546 0.245 262.881);
-    --color-blue-700: oklch(0.488 0.243 264.376);
-    --color-blue-800: oklch(0.424 0.199 265.638);
-    --color-blue-900: oklch(0.379 0.146 265.522);
-    --color-blue-950: oklch(0.282 0.091 267.935);
+    /*====COLORES-BASE======*/
+    --blue-deep: oklch(0.6 0.1 240);
+    /* azul profundo */
+    --blue-neon: oklch(0.75 0.25 250);
+    /* azul neón moderno */
+    --purple-deep: oklch(0.8 0.2 340);
+    /* violeta vibrante */
+    --blue-700: oklch(48.8% 0.243 264.376);
+    /* azul oscuro */
+    --indigo-700: oklch(45.7% 0.24 277.023);
+    /* indigo oscuro */
+    /*contraste tonal*/
+    --sky-light: oklch(0.7 0.18 180) 0%;
+    /* Turquesa brillante */
+    --purple-blue: oklch(0.6 0.16 230) 100%;
+    /* Azul violeta */
+    --gray-700: oklch(37.3% 0.034 259.733);
+    --color-cyan-950: oklch(30.2% 0.056 229.695);
+    /*====COLORES-PERSONALIZADOS======*/
+    --card-prin: oklch(29.3% 0.066 243.157);
+    --blue-green: oklch(0.5 0.16 220) 0%;
+    /* Azul profundo con un toque verdoso */
+    --blue-black: oklch(0.4 0.14 210) 100%;
+    /* Azul casi negro (contraste intenso) */
+    --blue-sky: oklch(0.78 0.15 200);
+    /* azul claro superior */
+    --blue-deep-sup: oklch(0.62 0.13 215);
+    --gray-700: oklch(37.3% 0.034 259.733);
+    --bg-card-hover:oklch(92% 0.3 235)
 
-    --color-gray-100: oklch(0.988 0.008 263.2);
-    --color-gray-300: oklch(0.912 0.018 263.2);
-    --color-gray-500: oklch(0.65 0.035 263.2);
-    --color-gray-700: oklch(0.42 0.045 263.2);
-    --color-gray-900: oklch(0.22 0.03 263.2);
+    /* azul profundo inferior */
 
-    --color-success-400: oklch(0.85 0.2 160.5);
-    --color-success-600: oklch(0.55 0.22 161.3);
-    --color-error-400: oklch(0.72 0.28 29.2);
-    --color-error-600: oklch(0.55 0.25 29.8);
+    /* ========== PALETA FUTURISTA MEJORADA ========== */
+    --blue-prin-osc: oklch(29.07% 0.15 251.40);
+    /* Aumentado croma */
+    --blue-prin-medio: oklch(39.35% 0.18 243.47);
+    /* Más intensidad */
+    --blue-prin-mclaro: oklch(49.94% 0.22 236.32);
+    /* Brillo aumentado */
+    --neon-cyan-glow: oklch(92% 0.28 205);
+    /* Efecto neón real */
 
-    /* 🌈 Gradientes */
-    --bg-principal: linear-gradient(
-      152deg,
-      var(--color-blue-500),
-      var(--color-gray-900)
-    );
-    
-    --bg-card: linear-gradient(
-      to bottom right,
-      var(--color-blue-50),
-      var(--color-gray-100)
-    );
+    /* ========== Gradientes ========== */
+
+    /*prueba-parcial*/
+    --card-gradient: linear-gradient(var(--blue-sky) 20%, var(--blue-deep-sup) 80%);
+    --bg-gradient: radial-gradient(var(--blue-green) 0%, var(--blue-black) 100%);
+    --header-gradient: radial-gradient(var(--blue-sky) 20%, var(--blue-deep-sup) 80%);
+    /* Ajustes tipografía profesional */
+    --font-size-titleprin: clamp(2rem, 4vw, 3.5rem);
+    --font-size-titletop: clamp(1.25rem, 2vw, 1.75rem);
+    --nav-link-size: clamp(1rem, 1.25vw, 1.25rem);
   }
+
+
+  /* ========== BREAKPOINTS ESTRATÉGICOS ========== */
+  @media (min-width: 1920px) {
+    :root {
+      --sidebar-width: 320px;
+      --grid-min-column-size: 240px;
+    }
+  }
+
+  @media (max-width: 1366px) {
+    :root {
+      --sidebar-width: 220px;
+
+    }
+  }
+
+  @media (hover: hover) {
+    :root {
+      --transition-duration: 400ms;
+      /* Mejor feedback en desktop */
+    }
+  }
+
+
 }
 
+/* ========== REUSABLES COMPONENTS/ COMPONENTES REUTILIZABLES ========== */
 @layer components {
+
+  /* ==========Here are the reusable styles and colors for all views/Aquí van los estilos y los colores del fondo reutilizable para todas las vistas /========== */
+  /* ========== bg-theme/========== */
   .bg-theme {
-    background: var(--bg-principal);
-    color: white;
+    background: var(--bg-gradient);
   }
+
+  /* ========== NAVEGACIÓN FUTURISTA VERTICAL ========== */
+  .bg-header {
+    background: var(--header-gradient);
+    width: var(--sidebar-width, 220px);
+    /* Usa la variable o 220px por defecto */
+    height: 100vh;
+    border-right: 1px solid var(--blue-prin-osc);
+    box-shadow:
+      4px 0 20px oklch(0% 0 0 / 0.3),
+      inset -8px 0 16px var(--gray-700);
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+    overflow: hidden;
+    /* Contención global */
+    /* Para que se muestre sobre otros elementos si es necesario */
+
+    /*En la nav containter posiciona en el centro si lo saco queda arriba*/
+    .nav-container {
+      width: 100%;
+      height: 100%;
+      background: oklch(0% 0 0 / 0.15);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /*apartir de aqui el cambio*/
+    nav-link::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      /* Ajustar posición inicial */
+      left: 0;
+      width: 100%;
+      height: 200%;
+      /* Reducir altura */
+      background: linear-gradient(180deg,
+          transparent 0%,
+          var(--neon-cyan-glow) 50%,
+          transparent 100%);
+      opacity: 0;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      /* Cambiar a transform */
+      z-index: -1;
+      transform: translateY(-25%);
+      /* Posicionamiento inicial */
+    }
+
+    .nav-link:hover {
+
+      background: var(--blue-prin-mmclaro);
+      box-shadow: 0 0 12px var(--neon-cyan-glow);
+      transform: translateY(10px);
+    }
+
+    .nav-link:hover::before {
+      opacity: 1;
+      transform: translateY(0);
+      /* Animación suave */
+    }
+
+    /*hasta  aqui el cambio*/
+
+    /* ========== EFECTOS DE ALTA GAMA ========== */
+    .titleprin {
+      text-shadow:
+        0 0 12px var(--neon-cyan-glow),
+        0 0 24px oklch(90% 0.3 205 / 0.4);
+    }
+
+
+
+  }
+
+  /* ========== Tarjeta adiciional/additional card style -(por ej para la lista de educacion) ========== */
+  .bg-card-at {
+    background: var(--card-gradient);
+    border: 0.30rem solid var(--color-cyan-950);
+    border-radius: 0.50rem;
+  }
+
+  .bg-card-at:hover {
+    background:var(--bg-card-hover);
+    /* o cualquier otro estilo válido */
+  }
+
+  /*Fonts-Fuentes*/
+
+  .text-stroke {
+    text-shadow:
+      0 0 12px var(--neon-cyan-glow),
+      0 0 24px oklch(90% 0.3 205 / 0.4);
+  }
+
+  .name-text-stroke {
+    text-shadow:
+      0 0 12px #22d3ee,
+      0 0 24px oklch(90% 0.3 205 / 0.4);
+  }
+
+
+  /*Views-Vistas*/
+  /*Education.ejs*/
+
+  .main-offset {
+    margin-left: var(--sidebar-width);
+  }
+
+  /*Projects.ejs*/
+  /* ========== swiper========== */
+
+  .swiper {
+    height: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    margin: 0 auto;
+    max-width: 99%;
+    width: 99%;
+  }
+
+  .swiper-slide {
+    position: relative;
+    background: #000;
+  }
+
+  .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+  }
+
+  .swiper-slide:hover img {
+    opacity: 1;
+  }
+
+  .slide-content {
+    position: absolute;
+    bottom: -100%;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    transition: bottom 0.3s ease;
+    text-align: center;
+  }
+
+  .swiper-slide:hover .slide-content {
+    bottom: 0;
+  }
+/*responsividad*/
+
+  /* Ajustes para móviles */
+  @media (max-width: 768px) {
+    .swiper {
+      height: 250px;
+    }
+
+    .slide-content {
+      padding: 10px;
+    }
+
+    .slide-content h3 {
+      font-size: 1rem;
+    }
+
+    .slide-content p {
+      font-size: 0.875rem;
+    }
+  }
+
+
+  /* ========== SISTEMA RESPONSIVE OCULTO ========== */
+  @media (max-width: 768px) {
+    .bg-header {
+      box-shadow: none;
+
+      .nav-link {
+        transform: none !important;
+        padding: 0.75rem;
+
+
+      }
+    }
+
+    .bg-header:hover {
+      background: var(--blue-prin-medio);
+    }
+  }
+
+
+  @media (max-width: 480px) {
+    .bg-header {
+      height: auto;
+      position: relative;
+
+      .nav-menu {
+        flex-direction: row;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+
+  }
+
+
+
+  /* ========== Animaciones personalizadas ========== */
+  /*Le coloqué un fadein que lo que hace es Que aparezca de manera gradual a través de transparencias el contenido principal */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fade-in {
+    animation: fadeIn 0.8s ease-out;
+  }
+
+
+
+
+
+
+
+
+
 }

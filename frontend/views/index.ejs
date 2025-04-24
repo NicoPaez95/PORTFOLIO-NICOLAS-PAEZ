@@ -1,40 +1,51 @@
-
-
-
-<!--METODO NUEVO-->
 <!DOCTYPE html>
 <html lang="<%= lang %>">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link href="/css/output.css" rel="stylesheet">
   <title>Portfolio - Nicolás Páez</title>
 </head>
-<body class="bg-theme min-h-screen">
-  <!-- HEADER/encabezado-->
-  <header>
-    <!--NAV/NAVEGACION-->
-    <%- include('partials/nav', { t: t, lang: lang }) %>
+
+<body class="bg-theme">
+  <!-- HEADER vertical fijo -->
+  <header class="bg-header ">
+    <%- include('partials/nav', {nav,lang }) %>
   </header>
 
-  <!-- MAIN/contenido principal-->
-  <main>
-    <div class="container mx-auto flex flex-col items-center justify-center h-screen">
-      <!-- Mostrar el mensaje de bienvenida -->
-      <h1 class="text-5xl font-bold text-white animate-pulse">
-        <%= t.INTRO.WELCOME[lang] %>
+  <!-- MAIN: se añade margen izquierdo para que no se superponga con el header -->
+  <main class="ml-64">
+    <div class=" container mx-auto flex flex-col items-center justify-center h-screen ">
+      <h1 class="text-5xl text-stroke font-bold titleprin animate-pulse">
+        <%= t.INTRO.welcome[lang] %>
       </h1>
-      <!-- Mostrar la descripción -->
-      <h2 class="text-3xl font-medium text-cyan-300 animate-pulse delay-200">
-        <%= t.INTRO.DESCRIPTION[lang] %>
-      </h2>
+      <h2 class="text-3xl font-medium subtitle animate-pulse delay-200">
 
-      <!--LANGUAGE SELECTOR-->
-      <div class="mt-4">
-        <a href="/?lang=es" class="text-white px-2">Español</a>
-        <a href="/?lang=en" class="text-white px-2">English</a>
+        <%= t.INTRO.description[lang].inicio %>
+        <span class="text-cyan-400 font-semibold name-text-stroke underline-offset-4 tracking-wide">
+          <%= t.INTRO.description[lang].nombre %>
+        </span>
+        <%= t.INTRO.description[lang].fin %>
+        
+      </h2>
+      <!-- Por este nuevo código con imágenes: -->
+
+      <!-- Botones de idioma -->
+      <div class="fixed top-4 right-4 flex gap-2">
+        <% languages.forEach(language => { %> <!-- minúscula "l" -->
+          <a href="/?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110">
+            <img 
+              src="<%= language.flag %>" 
+              width="32" 
+              alt="<%= language.code.toUpperCase() %>"
+              title="<%= language.code === 'es' ? 'Español' : 'English' %>"
+            >
+          </a>
+        <% }); %>
       </div>
     </div>
   </main>
 </body>
+
 </html>

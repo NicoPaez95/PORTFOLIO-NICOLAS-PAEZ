@@ -1,180 +1,157 @@
-<!--projects.ejs-->
 <!DOCTYPE html>
-<html lang="es">
-
+<html lang="<%= lang %>">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Hoja de estilos local de Swiper -->
   <link rel="stylesheet" href="/swiper/swiper-bundle.min.css">
   <link href="/css/output.css" rel="stylesheet">
-  <title>Carrusel Innovador</title>
-  <style>
-    /* Estilos personalizados */
-    .swiper {
-      width: 90%;
-      max-width: 600px;
-      /* Tamaño máximo del carrusel */
-      height: 300px;
-      /* Altura fija para el carrusel */
-      border-radius: 15px;
-      overflow: hidden;
-      margin: 0 auto;
-      /* Centrar el carrusel */
-    }
-
-    .swiper-slide {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #000;
-      border-radius: 15px;
-      overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .swiper-slide:hover {
-      transform: scale(1.05);
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
-    }
-
-    .swiper-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.8;
-      transition: opacity 0.3s ease;
-    }
-
-    .swiper-slide:hover img {
-      opacity: 1;
-    }
-
-    .slide-content {
-      position: absolute;
-      bottom: -100%;
-      left: 0;
-      width: 100%;
-      padding: 20px;
-      background: rgba(0, 0, 0, 0.7);
-      color: white;
-      transition: bottom 0.3s ease;
-      text-align: center;
-    }
-
-    .swiper-slide:hover .slide-content {
-      bottom: 0;
-    }
-
-    .swiper-button-next,
-    .swiper-button-prev {
-      color: #ffffff;
-      background: rgba(0, 0, 0, 0.5);
-      padding: 10px;
-      border-radius: 50%;
-      transition: background 0.3s ease;
-    }
-
-    .swiper-button-next:hover,
-    .swiper-button-prev:hover {
-      background: rgba(0, 0, 0, 0.8);
-    }
-
-    .swiper-pagination-bullet {
-      background: #ffffff;
-      opacity: 0.7;
-      transition: opacity 0.3s ease;
-    }
-
-    .swiper-pagination-bullet-active {
-      opacity: 1;
-      background: #4f46e5;
-    }
-
-    /* Estilos responsivos */
-    @media (max-width: 768px) {
-      .swiper {
-        height: 250px;
-        /* Altura más pequeña para móviles */
-      }
-
-      .slide-content {
-        padding: 10px;
-      }
-
-      .slide-content h3 {
-        font-size: 1rem;
-        /* Tamaño de fuente más pequeño */
-      }
-
-      .slide-content p {
-        font-size: 0.875rem;
-        /* Tamaño de fuente más pequeño */
-      }
-    }
-  </style>
+  <title><%= t.title[lang] %></title>
+  <meta name="description"
+    content="Portafolio de proyectos profesionales con demostraciones en video y detalles técnicos">
 </head>
 
-<body class="bg-theme min-h-screen font-sans flex items-center justify-center">
-  <!-- Botón de Volver -->
-  <!-- Botón de Volver -->
-  <header>
-    <div class=" mx-auto mt-auto px-4 py-4">
-      <%- include('partials/volver') %>
-    </div>
-  </header>
-
-  <!-- Carrusel de Swiper -->
-  <div class="swiper mySwiper">
-    <div class="swiper-wrapper">
-      <!-- Slides con imágenes y descripciones -->
-      <div class="swiper-slide">
-        <img src="/img/2500.jpg" alt="Proyecto 1">
-        <div class="slide-content">
-          <h3 class="text-xl font-bold">Proyecto 1</h3>
-          <p class="text-sm">Descripción del proyecto 1. Este es un ejemplo de texto descriptivo.</p>
-        </div>
-      </div>
-      <div class="swiper-slide">
-        <img src="/img/2500.jpg" alt="Proyecto 2">
-        <div class="slide-content">
-          <h3 class="text-xl font-bold">Proyecto 2</h3>
-          <p class="text-sm">Descripción del proyecto 2. Este es un ejemplo de texto descriptivo.</p>
-        </div>
-      </div>
-      <div class="swiper-slide">
-        <img src="/img/2500.jpg" alt="Proyecto 3">
-        <div class="slide-content">
-          <h3 class="text-xl font-bold">Proyecto 3</h3>
-          <p class="text-sm">Descripción del proyecto 3. Este es un ejemplo de texto descriptivo.</p>
-        </div>
-      </div>
-      <div class="swiper-slide">
-        <img src="/img/2500.jpg" alt="Proyecto 4">
-        <div class="slide-content">
-          <h3 class="text-xl font-bold">Proyecto 4</h3>
-          <p class="text-sm">Descripción del proyecto 4. Este es un ejemplo de texto descriptivo.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Paginación (pelotitas) -->
-    <div class="swiper-pagination"></div>
-
-    <!-- Botones de navegación (anterior/siguiente) -->
-    <div class="swiper-button-prev"></div>
-    <div class="swiper-button-next"></div>
-
-
-    <!-- Scrollbar (barra deslizante opcional) -->
-    <div class="swiper-scrollbar"></div>
+<body class="bg-theme ">
+  <!-- Íconos de idioma flotando en la esquina superior derecha -->
+  <div class="fixed top-4 right-4 z-50 flex space-x-2">
+    <% languages.forEach(language => { %>
+      <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110">
+        <img 
+          src="<%= language.flag %>" 
+          width="40"
+          alt="<%= language.code.toUpperCase() %>"
+          class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
+          title="<%= language.code === 'es' ? 'Español' : 'English' %>">
+      </a>
+    <% }); %>
   </div>
 
-  <!-- Incluir el script de Swiper -->
-  <script src="/swiper/swiper-bundle.min.js"></script>
+  <!-- Título fijo -->
+  <h1 class="w-full bg-theme py-4 text-center z-50 shadow-md text-xl font-bold">
+    <%= t.title[lang] %>
+  </h1>
 
+  <!-- Espacio para el título fijo -->
+  <div class="pt-16"></div>
+
+  <!-- Botón de Volver -->
+  <header class=" bg-header shadow-lg">
+    <%- include('partials/volver') %>
+  </header>
+  <div class="ml-48">
+
+
+    <!-- Sección Carrusel -->
+    <section class=" w-[92%] mx-[5%] p-0.75  rounded-2xl"><!--aca centrar -->
+      <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+          <!-- Slides con imágenes y descripciones -->
+          <div class="swiper-slide">
+            <img src="/img/2500.jpg" alt="Proyecto 1" class="w-full h-64 object-cover">
+            <div class="slide-content p-4 ">
+              <h3 class="text-xl font-bold"> <%= t.projects[0].title[lang] %></h3>
+              <p class="text-sm"><%= t.projects[0].description[lang] %></p>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <img src="/img/2500.jpg" alt="Proyecto 2" class="w-full h-64 object-cover">
+            <div class="slide-content p-4 bg-white">
+              <h3 class="text-xl font-bold"> <%=t.projects[1].title[lang]%></h3>
+              <p class="text-sm"><%=t.projects[1].description[lang]%></p>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <img src="/img/2500.jpg" alt="Proyecto 3" class="w-full h-64 object-cover">
+            <div class="slide-content p-4 bg-white">
+              <h3 class="text-xl font-bold">pega aqui el titulo de seed  projects los demas elementos del array</h3>
+              <p class="text-sm">pega aqui la descripcion de seed  projects los demas elementos del array </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controles del carrusel -->
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-scrollbar"></div>
+      </div>
+    </section>
+
+    <!-- Sección Detalles de Proyectos -->
+    <section class="py-8 px-4">
+      <h2 class="text-center text-xl font-semibold mb-6">Desarrollo Detallado</h2>
+
+      <!-- Proyecto 1 -->
+      <div class="bg-card-at max-w-4xl mx-auto mb-12 p-6 ">
+        <h3 class=" text-lg font-bold mb-2"><%=t.projects[0].title[lang]%></h3>
+        <div class="aspect-w-16 aspect-h-9 mb-4">
+          <iframe src="https://www.youtube.com/embed/TU_ID_VIDEO" frameborder="0" allowfullscreen
+            class="w-full h-64 md:h-96 rounded-lg shadow" loading="lazy"></iframe>
+        </div>
+        <div class="prose max-w-none">
+          <h4 class="font-semibold text-blue-600">Tecnologías usadas:</h4>
+          <ul class="list-disc pl-5 mb-3">
+            <li><%=t.projects[0].technologies[lang][0]%></li>
+            <li><%=t.projects[0].technologies[lang][1]%></li>
+            <li><%=t.projects[0].technologies[lang][2]%></li>
+  
+          </ul>
+
+          <h4 class="font-semibold text-blue-600">Desafíos superados:</h4>
+          <p><%=t.projects[0].challenges[lang][0]%></p>
+
+          <h4 class="font-semibold text-blue-600">Logros clave:</h4>
+          <ul class="list-disc pl-5">
+            <li><%=t.projects[0].achievements[lang][0]%></li>
+            <li>Implementación de autenticación JWT</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Proyecto 2 -->
+      <div class="bg-card-at max-w-4xl mx-auto mb-12 p-6">
+        <h3 class="text-lg font-bold mb-2"><%=t.projects[1].title[lang]%></h3>
+        <div class="aspect-w-16 aspect-h-9 mb-4">
+          <video controls class="w-full rounded-lg shadow" poster="/img/preview-proyecto2.jpg" preload="metadata">
+            <source src="/videos/proyecto2.mp4#t=0.5" type="video/mp4">
+            Tu navegador no soporta videos.
+          </video>
+        </div>
+        <div class="prose max-w-none">
+          <h4 class="font-semibold text-blue-600">Características principales:</h4>
+          <ul class="list-disc pl-5">
+            <li><%=t.projects[1].technologies[lang][0]%></li>
+            <li><%=t.projects[1].technologies[lang][1]%></li>
+       
+          </ul>
+        </div>
+
+
+        <h4 class="font-semibold text-blue-600">Desafíos superados:</h4>
+        <p><%=t.projects[1].challenges[lang][0]%></p>
+
+        <h4 class="font-semibold text-blue-600">Logros clave:</h4>
+        <ul class="list-disc pl-5">
+          <li><%=t.projects[1].achievements[lang][0]%></li>
+          <li>Implementación de autenticación JWT</li>
+        </ul>
+
+
+      </div>
+    </section>
+
+    <!-- Botón de contacto -->
+    <div class="text-center py-8 bg-theme">
+      <a href="/contacto"
+        class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition transform hover:scale-105">
+        ¿Interesado en mi trabajo? ¡Contáctame!
+      </a>
+    </div>
+  </div>
+
+  <!-- Script de Swiper -->
+  <script src="/swiper/swiper-bundle.min.js"></script>
   <script>
-    // Inicializar Swiper
     document.addEventListener('DOMContentLoaded', function () {
       const swiper = new Swiper('.mySwiper', {
         slidesPerView: 1,
@@ -196,18 +173,19 @@
           el: '.swiper-scrollbar',
           draggable: true,
         },
+        keyboard: {
+          enabled: true,
+          onlyInViewport: true,
+        },
+        mousewheel: {
+          invert: true,
+        }
       });
 
-      // Detener el carrusel cuando el mouse se acerque
       const swiperElement = document.querySelector('.swiper');
-      swiperElement.addEventListener('mouseenter', () => {
-        swiper.autoplay.stop();
-      });
-      swiperElement.addEventListener('mouseleave', () => {
-        swiper.autoplay.start();
-      });
+      swiperElement.addEventListener('mouseenter', () => swiper.autoplay.stop());
+      swiperElement.addEventListener('mouseleave', () => swiper.autoplay.start());
     });
   </script>
 </body>
-
 </html>

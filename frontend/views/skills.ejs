@@ -4,123 +4,98 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>
-    <%= skills.DATA.title[lang] %>
-  </title>
+  <title>SKILLS</title>
   <link href="/css/output.css" rel="stylesheet">
-  <style>
-    .skill-box {
-      border: 2px solid #4A90E2;
-      border-radius: 10px;
-      padding: 20px;
-      margin-top: 20px;
-      text-align: center;
-    }
 
-    .skill-box i {
-      display: block;
-      margin: 20px 0;
-    }
-
-    .main-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin: 0 20px;
-    }
-
-    .full-width-box {
-      grid-column: span 2;
-      margin-top: 20px;
-      text-align: center;
-    }
-
-    h2 {
-      font-size: 1.5rem;
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-
-    .box-content {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      justify-items: center;
-    }
-
-    .box-content i img {
-      width: 50px;
-      height: 50px;
-    }
-
-    .title-container {
-      text-align: center;
-      margin-bottom: 10px;
-    }
-  </style>
 </head>
 
 <body class="bg-theme">
   <!-- Botón de Volver -->
   <header>
-    <div class=" mx-auto mt-auto px-4 py-4">
+    <div class="mx-auto mt-auto px-4 py-4">
       <%- include('partials/volver') %>
     </div>
   </header>
 
-  <!-- Botón de cambio de idioma -->
-  <div class="fixed top-4 right-4">
-    <button onclick="changeLanguage('es')" class="bg-blue-500 text-white px-4 py-2 rounded-lg mr-2">🇪🇸</button>
-    <button onclick="changeLanguage('en')" class="bg-blue-500 text-white px-4 py-2 rounded-lg">🇬🇧</button>
+  <!-- Botones de idioma actualizados -->
+  <div class="fixed top-4 right-4 flex gap-2">
+
+    <% languages.forEach(language=> { %>
+      <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110">
+        <img src="<%= language.flag %>" width="40" alt="<%= language.code.toUpperCase() %>"
+          class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
+          title="<%= language.code === 'es' ? 'Español' : 'English' %>">
+      </a>
+      <% }); %>
   </div>
 
-  <div class="main-container">
+  </div class="">
+  <!--Main Content/ Contenido principal -->
+  <div class="main-container grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5 mx-4 md:mx-5">
+    <!--Write the tailwing styles inside the div/Escribe  los estilos tailwing Dentro del div-->
+
     <!-- Marco Frontend -->
-    <div class="skill-box">
-      <div class="title-container">
-        <h2>FRONT-END</h2>
+    <div class="bg-card-at p-5 text-center mt-5 ">
+      <div class="text-center mb-[10px]">
+        <h2 class=" text-2xl font-bold mb-2.5">FRONT-END</h2>
       </div>
-      <div class="box-content">
-        <% // Se asume que el primer elemento de skills.pictures es el objeto frontend
-          skills.pictures[0].frontend.forEach(function(iconObj) { // Cada iconObj es un objeto con una única propiedad
-          const key=Object.keys(iconObj)[0]; const src=iconObj[key]; %>
-          <i>
-            <img src="<%= src %>" alt="<%= key %>">
-          </i>
-          <% }); %>
+      <div class="grid grid-cols-4 gap-2.5 justify-items-center">
+        <% skills.pictures.frontend.forEach(function(iconObj) { 
+          const key = Object.keys(iconObj)[0];
+          const src = iconObj[key]; 
+        %>
+        <div class="bg-zinc-800/10 p-2 border-black  rounded-xl">
+            <img 
+              src="<%= src %>" 
+              alt="<%= key %>" 
+              class="w-28 h-28 object-contain transition-transform duration-300 hover:scale-110 hover:animate-pulse"
+            />
+          </div>
+        <% }); %>
       </div>
     </div>
 
     <!-- Marco Backend -->
-    <div class="skill-box">
-      <div class="title-container">
-        <h2>BACK-END</h2>
+    <div class="bg-card-at  p-5 text-center  mt-5">
+      <div class="text-center mb-[10px]">
+        <h2 class=" text-2xl font-bold mb-2.5">BACK-END</h2>
       </div>
-      <div class="box-content">
-        <% // Se asume que el segundo elemento de skills.pictures es el objeto backend
-          skills.pictures[1].backend.forEach(function(iconObj) { const key=Object.keys(iconObj)[0]; const
-          src=iconObj[key]; %>
-          <i>
-            <img src="<%= src %>" alt="<%= key %>">
-          </i>
-          <% }); %>
-      </div>
-    </div>
-  </div>
+      <div class="grid grid-cols-4 gap-2.5 justify-items-center"">
 
-  <!-- Marco Game Development (o puedes llamarlo 'Generales') -->
-  <div class="full-width-box skill-box">
-    <div class="title-container">
-      <h2>PROGRAMACION</h2>
+        <% skills.pictures.backend.forEach(function(iconObj) { 
+          const key = Object.keys(iconObj)[0];
+          const src = iconObj[key]; 
+        %>
+        <div class="bg-zinc-800/10 p-2 border-black rounded-xl">
+          <img 
+            src="<%= src %>" 
+            alt="<%= key %>" 
+            class="w-28 h-28 object-contain transition-transform duration-300 hover:scale-110 hover:animate-pulse"
+          />
+        </div>
+      <% }); %>
+
+      </div>
     </div>
-    <div class="box-content">
-      <% // Se asume que el tercer elemento de skills.pictures es el objeto generales
-        skills.pictures[2].generales.forEach(function(iconObj) { const key=Object.keys(iconObj)[0]; const
-        src=iconObj[key]; %>
-        <i>
-          <img src="<%= src %>" width="50" alt="<%= key %>">
-        </i>
+
+    <!-- Marco Generales -->
+    <!--    col-span-2 mt-5  -->
+    <div class="bg-card-at p-5 text-center col-span-2 mt-5">
+      <div class="text-center mb-[10px]">
+        <h2 class=" text-2xl font-bold mb-2.5">GENERALES</h2>
+      </div>
+      <div class="grid grid-cols-4 gap-2.5 justify-items-center">
+        <% skills.pictures.general.forEach(function(iconObj) { const key=Object.keys(iconObj)[0]; const
+          src=iconObj[key]; %>
+          <div class="bg-zinc-800/10 p-2 border-black  rounded-xl">
+            <img 
+              src="<%= src %>" 
+              alt="<%= key %>" 
+              class="w-28 h-28 object-contain transition-transform duration-300 hover:scale-110 hover:animate-pulse"
+            />
+          </div>
         <% }); %>
+      </div>
     </div>
   </div>
 

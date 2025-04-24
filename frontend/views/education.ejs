@@ -5,31 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="/css/output.css" rel="stylesheet">
   <title><%= title %></title>
-  <style>
-    /* Animaciones personalizadas */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .fade-in {
-      animation: fadeIn 0.8s ease-out;
-    }
-  </style>
+
 </head>
 <body class="bg-theme">
 
+
+
+  <!-- Íconos de idioma flotando en la esquina superior derecha -->
+  <div class="fixed top-4 right-4 z-50 flex space-x-2">
+    <% languages.forEach(language => { %>
+      <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110">
+        <img 
+          src="<%= language.flag %>" 
+          width="40"
+          alt="<%= language.code.toUpperCase() %>"
+          class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
+          title="<%= language.code === 'es' ? 'Español' : 'English' %>">
+      </a>
+    <% }); %>
+  </div>
+
+
   <!-- Barra de navegación con selector de idioma -->
-  <nav class="bg-white shadow-lg">
+  <nav class="bg-header shadow-lg">
     <div class="max-w-6xl mx-auto px-4">
       <div class="flex justify-between items-center py-4">
-        <div class="text-lg font-semibold text-gray-800">
+        <div class="text-lg font-semibold titletop">
+          <%- include('partials/volver') %>
+          <br>
           <%= title %>
         </div>
-        <div class="flex space-x-4">
-          <a href="?lang=es" class="text-gray-700 hover:text-blue-500 font-bold">ES</a>
-          <a href="?lang=en" class="text-gray-700 hover:text-blue-500">EN</a>
-        </div>
-      </div>
+
     </div>
   </nav>
   
@@ -40,28 +46,29 @@
    </header>
 
   <!-- Contenido principal -->
-  <main class="max-w-6xl mx-auto px-4 py-8 fade-in">
-    <h1 class="text-4xl font-bold text-gray-800 mb-4"><%= title %></h1>
-    <p class="text-lg text-subtitle mb-8"><%= description %></p>
+  <main class=" main-offset max-w-4xl px-4 py-8 fade-in">
+    <h1 class="text-4xl titleprin font-bold wordsprin mb-4"><%= title %></h1>
+    <p class=" p-prin text-lg text-subtitle mb-8"><%= description %></p>
 
     <!-- Lista de educación -->
     <div class=" space-y-6 ">
       <% education.forEach(edu => { %>
-        <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
-          <h2 class="text-2xl font-semibold text-gray-800"><%= edu.name %></h2>
-          <p class="text-lg text-gray-600 mt-2"><%= edu.degree %></p>
-          <p class="text-lg text-gray-600 mt-2"><%= edu.year %></p>
+        <div class="bg-card-at bg-card-at:hover p-10 w-">
+          <h2 class="text-2xl subtitle  font-semibold wordsprin><%= edu.name %>"></h2>
+          <p class="text-lg p-prin mt-2"><%= edu.degree %></p>
+          <p class="text-lg p-prin mt-2"><%= edu.year %></p>
         </div>
       <% }) %>
     </div>
   </main>
 
   <!-- Pie de página -->
-  <footer class="bg-white shadow-lg mt-8">
-    <div class="max-w-6xl mx-auto px-4 py-4 text-center text-gray-600">
+  <footer class="bg-footer shadow-lg mt-8">
+    <div class="max-w-6xl mx-auto px-4 py-4 text-center p-prin">
       <p>© 2023 Tu Nombre. Todos los derechos reservados.</p>
     </div>
   </footer>
+
 
 </body>
 </html>

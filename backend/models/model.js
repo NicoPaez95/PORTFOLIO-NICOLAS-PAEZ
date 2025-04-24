@@ -1,56 +1,58 @@
-//model.js
+
+// model.js
 const mongoose = require("mongoose");
 
-const indexjs =new mongoose.Schema({
-    INDEXJS:{
-
-      INTRO:{
-        WELCOME:{
-          es: { type: String, required: true },
-          en: { type: String, required: true }
-        },
-        DESCRIPTION:{
-          es: { type: String, required: true },
-          en: { type: String, required: true }
-        }
+// Esquema para Index
+const indexSchema = new mongoose.Schema({
+  INDEXJS: {
+    INTRO: {
+      welcome: {
+        es: { type: String, required: true },
+        en: { type: String, required: true }
       },
-  
-      NAV:{
-  
-        HOME: {
-          es:{ type: String, required: true },
-          en: { type: String, required: true }
+      description: {
+        es: {
+          inicio: { type: String, required: true },
+          nombre: { type: String, required: true },
+          fin: { type: String, required: true }
         },
-        EDUCATION: {
-          es:{ type: String, required: true },
-          en: { type: String, required: true }
-        },
-        PROYECTOS: {
-          es: { type: String, required: true },
-          en: { type: String, required: true }
-        },
-        HABILIDADES: {
-          es: { type: String, required: true },
-          en: { type: String, required: true }
-        },
-        SOBRE_MI: {
-          es: { type: String, required: true },
-          en: { type: String, required: true },
-        },
-        CONTACTO: {
-          es: { type: String, required: true },
-          en: { type: String, required: true }
+        en: {
+          inicio: { type: String, required: true },
+          nombre: { type: String, required: true },
+          fin: { type: String, required: true }
         }
       }
-
-
-
-
+    },
+    NAV: {
+      home: {
+        es: { type: String, required: true },
+        en: { type: String, required: true }
+      },
+      education: {
+        es: { type: String, required: true },
+        en: { type: String, required: true }
+      },
+      projects: {
+        es: { type: String, required: true },
+        en: { type: String, required: true }
+      },
+      skills: {
+        es: { type: String, required: true },
+        en: { type: String, required: true }
+      },
+      about: {
+        es: { type: String, required: true },
+        en: { type: String, required: true }
+      },
+      contact: {
+        es: { type: String, required: true },
+        en: { type: String, required: true }
+      }
     }
+  }
+});
 
-})
-
-
+// Esquema para Educación
 const educationSchema = new mongoose.Schema({
   title: {
     es: { type: String, required: true },
@@ -80,68 +82,111 @@ const educationSchema = new mongoose.Schema({
   }
 });
 
-// models/Skill.js
-
-// Crear el esquema para la imagen
-
-
+// Esquema para Habilidades
 const skillSchema = new mongoose.Schema({
-  DATA: { type: Object, required: true },
-  pictures: [
-    {
-      frontend: [
-        {
-          type: Map,
-          of: String,
-        },
-      ],
-      backend: [
-        {
-          type: Map,
-          of: String,
-        },
-      ],
-      generales: [
-        {
-          type: Map,
-          of: String,
-        },
-      ],
-    },
-  ],
-});
-
-
-const aboutMe=new mongoose.Schema(
-  {
+  DATA: {
     title: {
-      es:  { type: String, required: true },
-      en:  { type: String, required: true }
-    },
-    description: {
-      es:  { type: String, required: true },
-      en: { type: String, required: true }
-    },
-    mihistoria: {
       es: { type: String, required: true },
       en: { type: String, required: true }
     },
-    mihistoriadesc: {
-      es:  { type: String, required: true },
-      en:  { type: String, required: true }
+    description: {
+      es: { type: String, required: true },
+      en: { type: String, required: true }
     }
+  },
+  pictures: {
+    frontend: [{
+      type: Map,
+      of: String
+    }],
+    backend: [{
+      type: Map,
+      of: String
+    }],
+    general: [{
+      type: Map,
+      of: String
+    }]
   }
-);
+});
 
-const Index=mongoose.model("INDEX",indexjs);
+// Esquema para Sobre Mí
+const aboutMeSchema = new mongoose.Schema({
+  title: {
+    es: { type: String, required: true },
+    en: { type: String, required: true }
+  },
+  description: {
+    es: { type: String, required: true },
+    en: { type: String, required: true }
+  },
+  mihistoria: {
+    es: { type: String, required: true },
+    en: { type: String, required: true }
+  },
+  mihistoriadesc: {
+    es: { type: String, required: true },
+    en: { type: String, required: true }
+  }
+});
+
+// Esquema para Proyectos
+const projectsSchema = new mongoose.Schema({
+  title: {
+    es: { type: String, required: true },
+    en: { type: String, required: true }
+  },
+  description: {
+    es: { type: String, required: true },
+    en: { type: String, required: true }
+  },
+
+  projects: [{
+    title: {
+      es: { type: String, required: true },
+      en: { type: String, required: true }
+    },
+    description: {
+      es: { type: String, required: true },
+      en: { type: String, required: true }
+    },
+    technologies: {
+      es: [{ type: String }],
+      en: [{ type: String }]
+    },
+    challenges: {
+      es: [{ type: String }],
+      en: [{ type: String }]
+    },
+    achievements: {
+      es: [{ type: String }],
+      en: [{ type: String }]
+    },
+    imageUrl: { type: String },
+    videoUrl: { type: String },
+    videoPreviewUrl: { type: String }
+  }]
+}, { timestamps: true });
+
+// Esquema para Idiomas
+const languageSchema = new mongoose.Schema({
+  code: { type: String, required: true, unique: true },
+  flag: { type: String, required: true }
+});
+
+// Creación de modelos
+const Index = mongoose.model("INDEX", indexSchema);
 const Education = mongoose.model("EDUCATION", educationSchema);
-const Aboutme =mongoose.model("ABOUTME",aboutMe);
-const Skill = mongoose.model('SKILL', skillSchema);
+const Skill = mongoose.model("SKILL", skillSchema);
+const Aboutme = mongoose.model("ABOUTME", aboutMeSchema);
+const Projects = mongoose.model("PROJECTS", projectsSchema);
+const Language = mongoose.model("LANGUAGE", languageSchema);
 
 module.exports = {
   Index,
   Education,
   Skill,
-  Aboutme
-
+  Aboutme,
+  Projects,
+  Language
 };

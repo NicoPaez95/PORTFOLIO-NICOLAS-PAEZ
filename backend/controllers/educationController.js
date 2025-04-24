@@ -1,6 +1,6 @@
 
 //educationController.js
-const { Education } = require('../models/model'); // Asegúrate de importar el modelo correcto
+const { Education ,Language} = require('../models/model'); // Asegúrate de importar el modelo correcto
 
 exports.getEducation = async (req, res) => {
   try {
@@ -8,6 +8,8 @@ exports.getEducation = async (req, res) => {
 
     // Obtener los datos de educación desde la base de datos
     const educationData = await Education.findOne(); // Usamos findOne porque esperamos un solo documento
+    const languageData= await Language.find().lean();
+
 
     if (!educationData) {
       return res.render('education', {
@@ -16,6 +18,7 @@ exports.getEducation = async (req, res) => {
         education: [], // Sin datos de educación
         errorMessage: 'No se encontró ninguna educación en la base de datos.',
         lang: lang,
+        languages:{}
       });
     }
 
@@ -33,6 +36,7 @@ exports.getEducation = async (req, res) => {
       education: processedEducation, // Datos de educación procesados
       errorMessage: null, // Sin mensaje de error
       lang: lang, // Idioma actual
+      languages:languageData
     });
   } catch (error) {
     console.error('Error al obtener los datos de educación:', error);
@@ -42,6 +46,7 @@ exports.getEducation = async (req, res) => {
       education: [], // Sin datos de educación
       errorMessage: 'Ocurrió un error al cargar los datos de educación.', // Mensaje de error
       lang: req.query.lang || 'es', // Idioma por defecto en caso de error
+      languages:{}
     });
   }
 };

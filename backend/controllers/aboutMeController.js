@@ -1,7 +1,7 @@
 
 //aboutMeController.js
 // aboutMeController.js
-const { Aboutme } = require('../models/model');
+const { Aboutme, Language } = require('../models/model');
 
 exports.showAboutMe = async (req, res) => {
   try {
@@ -9,6 +9,7 @@ exports.showAboutMe = async (req, res) => {
     
     // Obtener los datos de la base de datos
     const aboutData = await Aboutme.findOne().lean();
+    const languageData= await Language.find().lean();
     
     if (!aboutData) {
       return res.status(404).send('No se encontraron datos');
@@ -19,7 +20,8 @@ exports.showAboutMe = async (req, res) => {
       title: aboutData.title[lang],
       description: aboutData.description[lang],
       mihistoria: aboutData.mihistoria[lang],
-      mihistoriadesc: aboutData.mihistoriadesc[lang]
+      mihistoriadesc: aboutData.mihistoriadesc[lang],
+      languages:languageData
     };
 
     res.render('aboutMe', {
