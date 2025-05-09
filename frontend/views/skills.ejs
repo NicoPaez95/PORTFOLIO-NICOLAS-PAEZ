@@ -35,75 +35,82 @@
     <!--Write the tailwing styles inside the div/Escribe  los estilos tailwing Dentro del div-->
 
     <!-- Marco Frontend -->
-    <div class="bg-card-at p-5 text-center mt-5 ">
+    <!-- Marco Frontend -->
+    <div class="bg-card-at p-5 text-center mt-5">
       <div class="text-center mb-[10px]">
-        <h2 class=" text-2xl font-bold mb-2.5">FRONT-END</h2>
+        <h2 class="text-2xl font-bold mb-2.5">FRONT-END</h2>
       </div>
-      <div class="grid grid-cols-4 gap-2.5 justify-items-center">
-        <% skills.pictures.frontend.forEach(function(iconObj) { 
-          const key = Object.keys(iconObj)[0];
-          const src = iconObj[key]; 
-        %>
-        <div class="bg-zinc-800/10 p-2 border-black  rounded-xl">
-            <img 
-              src="<%= src %>" 
-              alt="<%= key %>" 
-              class="w-28 h-28 object-contain transition-transform duration-300 hover:scale-110 hover:animate-pulse"
-            />
+
+      <div class="grid grid-cols-4 gap-4 justify-items-stretch">
+        <% skills.pictures.frontend.forEach(function(iconObj) { const key=Object.keys(iconObj)[0]; const
+          src=iconObj[key]; %>
+          <div class="p-2">
+            <div class="tarjeta-color tarjeta-dimension tarjeta-effects">
+              <!-- Capa visible del contenido -->
+              <div class="contenido relative z-10 w-full h-full flex items-center justify-center">
+                <img src="<%= src %>" alt="<%= key %>"
+                  class="max-w-[80%] max-h-[80%] object-contain transition-transform duration-300 hover:scale-110 hover:animate-pulse" />
+              </div>
+            </div>
           </div>
-        <% }); %>
+          <% }); %>
       </div>
     </div>
+
 
     <!-- Marco Backend -->
     <div class="bg-card-at  p-5 text-center  mt-5">
       <div class="text-center mb-[10px]">
         <h2 class=" text-2xl font-bold mb-2.5">BACK-END</h2>
       </div>
-      <div class="grid grid-cols-4 gap-2.5 justify-items-center"">
 
-        <% skills.pictures.backend.forEach(function(iconObj) { 
-          const key = Object.keys(iconObj)[0];
-          const src = iconObj[key]; 
-        %>
-        <div class="bg-zinc-800/10 p-2 border-black rounded-xl">
-          <img 
-            src="<%= src %>" 
-            alt="<%= key %>" 
-            class="w-28 h-28 object-contain transition-transform duration-300 hover:scale-110 hover:animate-pulse"
-          />
-        </div>
-      <% }); %>
 
-      </div>
-    </div>
+      <div class="grid grid-cols-4 gap-4 justify-items-stretch">
 
-    <!-- Marco Generales -->
-    <!--    col-span-2 mt-5  -->
-    <div class="bg-card-at p-5 text-center col-span-2 mt-5">
-      <div class="text-center mb-[10px]">
-        <h2 class=" text-2xl font-bold mb-2.5">GENERALES</h2>
-      </div>
-      <div class="grid grid-cols-4 gap-2.5 justify-items-center">
-        <% skills.pictures.general.forEach(function(iconObj) { const key=Object.keys(iconObj)[0]; const
+        <% skills.pictures.backend.forEach(function(iconObj) { const key=Object.keys(iconObj)[0]; const
           src=iconObj[key]; %>
-          <div class="bg-zinc-800/10 p-2 border-black  rounded-xl">
-            <img 
-              src="<%= src %>" 
-              alt="<%= key %>" 
-              class="w-28 h-28 object-contain transition-transform duration-300 hover:scale-110 hover:animate-pulse"
-            />
+          <div class="p-2">
+            <div class="tarjeta-color tarjeta-dimension tarjeta-effects">
+              <!-- Capa visible del contenido -->
+              <div class="contenido relative z-10 w-full h-full flex items-center justify-center">
+                <img src="<%= src %>" alt="<%= key %>"
+                  class="max-w-[80%] max-h-[80%] object-contain transition-transform duration-300 hover:scale-110 hover:animate-pulse" />
+              </div>
+            </div>
           </div>
-        <% }); %>
+          <% }); %>
+
       </div>
     </div>
-  </div>
+    <!-- Marco Generales -->
+    <div class="bg-card-at p-5 text-center col-span-2 mt-5 px-4 md:px-8 max-w-[1000px] mx-auto">
+      <div class="text-center mb-[10px]">
+        <h2 class="text-2xl font-bold mb-2.5">GENERALES</h2>
+      </div>
 
-  <script>
-    function changeLanguage(lang) {
-      window.location.href = `?lang=${lang}`;
-    }
-  </script>
+      <div class="flex justify-center">
+        <div class="grid grid-cols-4 gap-4 justify-items-stretch max-w-[700px] w-full">
+          <% skills.pictures.general.forEach(function(iconObj) { const key=Object.keys(iconObj)[0]; const
+            src=iconObj[key]; %>
+            <div class="p-2">
+              <div class="tarjeta-color tarjeta-dimension tarjeta-effects">
+                <div class="contenido relative z-10 w-full h-full flex items-center justify-center">
+                  <img src="<%= src %>" alt="<%= key %>"
+                    class="max-w-[80%] max-h-[80%] object-contain transition-transform duration-300 hover:scale-110 hover:animate-pulse" />
+                </div>
+              </div>
+            </div>
+            <% }); %>
+        </div>
+      </div>
+    </div>
+
+
+    <script>
+      function changeLanguage(lang) {
+        window.location.href = `?lang=${lang}`;
+      }
+    </script>
 </body>
 
 </html>

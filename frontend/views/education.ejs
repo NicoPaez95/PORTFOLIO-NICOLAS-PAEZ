@@ -1,28 +1,29 @@
 <!DOCTYPE html>
 <html lang="<%= lang %>">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="/css/output.css" rel="stylesheet">
-  <title><%= title %></title>
+  <title>
+    <%= title %>
+  </title>
 
 </head>
+
 <body class="bg-theme">
 
 
 
   <!-- Íconos de idioma flotando en la esquina superior derecha -->
   <div class="fixed top-4 right-4 z-50 flex space-x-2">
-    <% languages.forEach(language => { %>
+    <% languages.forEach(language=> { %>
       <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110">
-        <img 
-          src="<%= language.flag %>" 
-          width="40"
-          alt="<%= language.code.toUpperCase() %>"
+        <img src="<%= language.flag %>" width="40" alt="<%= language.code.toUpperCase() %>"
           class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
           title="<%= language.code === 'es' ? 'Español' : 'English' %>">
       </a>
-    <% }); %>
+      <% }); %>
   </div>
 
 
@@ -32,33 +33,49 @@
       <div class="flex justify-between items-center py-4">
         <div class="text-lg font-semibold titletop">
           <%- include('partials/volver') %>
-          <br>
-          <%= title %>
+            <br>
+            <%= title %>
         </div>
 
-    </div>
+      </div>
   </nav>
-  
+
   <header>
     <div class=" mx-auto mt-auto px-4 py-4">
       <%- include('partials/volver') %>
     </div>
-   </header>
+  </header>
 
   <!-- Contenido principal -->
-  <main class=" main-offset max-w-4xl px-4 py-8 fade-in">
-    <h1 class="text-4xl titleprin font-bold wordsprin mb-4"><%= title %></h1>
-    <p class=" p-prin text-lg text-subtitle mb-8"><%= description %></p>
+  <!-- Contenido principal -->
+  <main class="main-offset fade-in">
+    <div class="min-h-screen flex flex-col items-center px-4 py-8 sm:px-6 lg:px-8 xl:px-12 w-full">
+      <h1 class="text-4xl titleprin font-bold wordsprin mb-4">
+        <%= title %>
+      </h1>
+      <p class="p-prin text-lg text-subtitle mb-8">
+        <%= description %>
+      </p>
 
-    <!-- Lista de educación -->
-    <div class=" space-y-6 ">
-      <% education.forEach(edu => { %>
-        <div class="bg-card-at bg-card-at:hover p-10 w-">
-          <h2 class="text-2xl subtitle  font-semibold wordsprin><%= edu.name %>"></h2>
-          <p class="text-lg p-prin mt-2"><%= edu.degree %></p>
-          <p class="text-lg p-prin mt-2"><%= edu.year %></p>
-        </div>
-      <% }) %>
+      <!-- Lista de educación - Versión apilada verticalmente -->
+      <div class="flex flex-col gap-6">
+        <% education.forEach(edu=> { %>
+          <div class="tarjeta-color">
+            <div class="contenido flex-col text-center px-6 py-8 sm:px-10">
+              <h2 class="text-2xl subtitle font-semibold wordsprin">
+                <%= edu.name %>
+              </h2>
+              <p class="text-lg p-prin mt-2">
+                <%= edu.degree %>
+              </p>
+              <p class="text-lg p-prin mt-2">
+                <%= edu.year %>
+              </p>
+            </div>
+          </div>
+          <% }) %>
+      </div>
+
     </div>
   </main>
 
@@ -71,4 +88,5 @@
 
 
 </body>
+
 </html>

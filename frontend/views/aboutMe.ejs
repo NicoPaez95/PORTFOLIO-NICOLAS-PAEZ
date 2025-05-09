@@ -6,6 +6,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= title %></title>
   <link href="/css/output.css" rel="stylesheet">
+
+  <style>
+    @keyframes slideup {
+      0% { transform: translateY(0%); }
+      33% { transform: translateY(-100%); }
+      66% { transform: translateY(-200%); }
+      100% { transform: translateY(-300%); }
+    }
+    
+    .animate-slideup {
+      animation: slideup 6s infinite steps(3);
+    }
+    </style>
+
 </head>
 <body class="bg-theme text-gray-900">
   <!-- Botón de Volver -->
@@ -35,21 +49,22 @@
       <p class="text-lg p-prin"><%= description%></p>
     </div>
 
-    <div class=" grid grid-cols-1 lg:grid-cols-2 gap-8">
-      <!-- Foto a la izquierda -->
-      <div class="bg-card-at bg-card:hover p-12 ">
-        <img src="https://via.placeholder.com/300 " alt="Mi Foto" class="w-48 h-48 rounded-full border-4 border-blue-600 shadow-xl  hover:scale-125 hover:animate-pulse">
-      </div>
+    
 
+
+    <div class=" grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="bg-card-at bg-card:hover p-12 flex justify-center items-start pt-24">
+        <img src="https://via.placeholder.com/300" alt="Mi Foto" class="w-72 h-72 rounded-full border-4 border-blue-600 shadow-xl hover:scale-125 hover:animate-pulse">
+      </div>
+      
       <!-- Descripción personal a la derecha -->
       <div class="bg-card-at bg-card:hover p-6 rounded-lg shadow-lg  ">
         <h3 class="text-2xl font-semibold subtitle mb-4"><%= mihistoria %></h3>
-        <p class="text-lg p-prin"><%= mihistoriadesc %></p>
-  
-      
+        <p class="text-lg p-prin"><%- mihistoriadesc.replace(/\n/g, '<br>') %></p>
       </div>
     </div>
   </section>
+
 
   <script>
     function changeLanguage(lang) {
@@ -58,3 +73,13 @@
   </script>
 </body>
 </html>
+
+<section class="flex items-center justify-center h-64 bg-gray-100">
+  <div class="overflow-hidden h-12 relative">
+    <div class="animate-slideup">
+      <p class="text-2xl font-bold text-gray-800 mb-4"></p>
+      <p class="text-2xl font-bold text-gray-800 mb-4">Siempre entrega su trabajo a tiempo.</p>
+      <p class="text-2xl font-bold text-gray-800 mb-4">Es creativo y responsable.</p>
+    </div>
+  </div>
+</section>

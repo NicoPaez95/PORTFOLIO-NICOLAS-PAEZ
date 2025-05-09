@@ -1,6 +1,6 @@
 // seed.js
 const mongoose = require('mongoose');
-const { Index, Education, Skill, Aboutme, Language, Projects } = require('./model');
+const { Index, Education, Skill, Aboutme, Language, Projects, Contact } = require('./model');
 
 mongoose.connect('mongodb://localhost:27017/PORTFOLIO', {
   useNewUrlParser: true,
@@ -85,6 +85,7 @@ const translations = {
       }
     }
   },
+  projects: {},
 
   skills: {
     title: { es: "Habilidades", en: "Skills" },
@@ -125,9 +126,23 @@ const translations = {
     },
     storyTitle: { es: "Mi Historia", en: "My Story" },
     storyContent: {
-      es: "Full Stack Developer | Technical Solutions Architect...",
-      en: "As a passionate self-taught developer..."
+
+      es: "Como desarrollador independiente, he creado aplicaciones modernas donde la funcionalidad intuitiva y la eficiencia técnica son pilares fundamentales. Mi enfoque se centra en:\n✔️ Arquitecturas robustas: Sistemas organizados que priorizan mantenibilidad y rendimiento.\n✔️ Experiencias de usuario fluidas: Equilibrio entre usabilidad y lógica técnica sólida.\n✔️ Metodologías ágiles: Iteraciones rápidas basadas en feedback realista.\nDestaco por:\nComunicación técnica efectiva en inglés y español (lectura/escritura avanzada + competencia conversacional profesional).\nCapacidad para traducir requerimientos complejos en soluciones modularizadas y documentadas.\nEnfoque colaborativo: Sinergia con diseñadores y stakeholders para alinear visión técnica y objetivos de negocio.\nApasionado por el desarrollo estratégico, complemento mi trabajo con análisis de tendencias UX en narrativas audiovisuales y entrenamiento físico intensivo, disciplinas que refuerzan mi perseverancia para resolver desafíos técnicos.",
+      en: "As a freelance developer, I’ve built modern applications where intuitive functionality and technical efficiency are foundational pillars. My focus centers on:\n✔️ Robust Architectures: Organized systems prioritizing maintainability and performance.\n✔️ Seamless User Experiences: Balance between usability and solid technical logic.\n✔️ Agile Methodologies: Rapid iterations driven by actionable feedback.\nI excel in:\nEffective technical communication in English and Spanish (advanced reading/writing + professional conversational competence).\nTranslating complex requirements into modularized, well-documented solutions.\nCollaborative workflows: Synergy with designers and stakeholders to align technical vision with business objectives.\nPassionate about strategic development, I complement my work by analyzing UX trends in audiovisual narratives and practicing intensive physical training – disciplines that strengthen my perseverance in tackling technical challenges."
+
     }
+  },
+  contact: {
+    title: { es: "Contacto", en: "Contact Me" },
+    fields: {
+      name: { es: "Nombre", en: "Name" },
+      email: { es: "Correo", en: "Email" },
+      message: { es: "Mensaje", en: "Message" },
+      submit: { es: "Enviar Mensaje", en: "Send Message" }
+      
+    }
+
+
   }
 };
 
@@ -150,22 +165,6 @@ const databaseData = {
     description: translations.education.description,
     institution: translations.education.institutions
   },
-
-  skills: {
-    DATA: {
-      title: translations.skills.title,
-      description: translations.skills.description
-    },
-    pictures: translations.skills.categories
-  },
-
-  about: {
-    title: translations.about.title,
-    description: translations.about.description,
-    mihistoria: translations.about.storyTitle,
-    mihistoriadesc: translations.about.storyContent
-  },
-
   projects: {
     title: { es: "Proyectos", en: "Projects" },
     description: {
@@ -198,7 +197,29 @@ const databaseData = {
         videoPreviewUrl: "/videos/proyecto2.mp4"
       }
     ]
-  }
+  },
+
+  skills: {
+    DATA: {
+      title: translations.skills.title,
+      description: translations.skills.description
+    },
+    pictures: translations.skills.categories
+  },
+
+  about: {
+    title: translations.about.title,
+    description: translations.about.description,
+    mihistoria: translations.about.storyTitle,
+    mihistoriadesc: translations.about.storyContent
+  },
+
+  contact: {
+    title: translations.contact.title,
+    fields: translations.contact.fields
+  },
+
+ 
 };
 
 const seedDatabase = async () => {
@@ -207,20 +228,24 @@ const seedDatabase = async () => {
     await Promise.all([
       Index.deleteMany(),
       Education.deleteMany(),
+      Projects.deleteMany(),
       Skill.deleteMany(),
       Aboutme.deleteMany(),
+      Contact.deleteMany(),
       Language.deleteMany(),
-      Projects.deleteMany()
+      
     ]);
 
     // Insertar datos
     await Promise.all([
       Index.create(databaseData.index),
       Education.create(databaseData.education),
+      Projects.create(databaseData.projects),
       Skill.create(databaseData.skills),
       Aboutme.create(databaseData.about),
+      Contact.create(databaseData.contact),
       Language.create(databaseData.languages),
-      Projects.create(databaseData.projects)
+      
     ]);
 
     console.log('✅ Todos los datos insertados correctamente');

@@ -1,144 +1,205 @@
 <!DOCTYPE html>
 <html lang="<%= lang %>">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Hoja de estilos local de Swiper -->
   <link rel="stylesheet" href="/swiper/swiper-bundle.min.css">
   <link href="/css/output.css" rel="stylesheet">
-  <title><%= t.title[lang] %></title>
+  <title>
+    <%= t.title[lang] %>
+  </title>
   <meta name="description"
     content="Portafolio de proyectos profesionales con demostraciones en video y detalles técnicos">
 </head>
 
 <body class="bg-theme ">
-  <!-- Íconos de idioma flotando en la esquina superior derecha -->
-  <div class="fixed top-4 right-4 z-50 flex space-x-2">
-    <% languages.forEach(language => { %>
-      <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110">
-        <img 
-          src="<%= language.flag %>" 
-          width="40"
-          alt="<%= language.code.toUpperCase() %>"
-          class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
-          title="<%= language.code === 'es' ? 'Español' : 'English' %>">
-      </a>
-    <% }); %>
-  </div>
 
   <!-- Título fijo -->
   <h1 class="w-full bg-theme py-4 text-center z-50 shadow-md text-xl font-bold">
     <%= t.title[lang] %>
   </h1>
 
-  <!-- Espacio para el título fijo -->
-  <div class="pt-16"></div>
+  <!-- Íconos de idioma flotando en la esquina superior derecha -->
+  <div class="absolute top-4 right-4 z-50 flex space-x-2 ">
+    <% languages.forEach(language=> { %>
+      <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform bg-card-language">
+        <img src="<%= language.flag %>" width="40" alt="<%= language.code.toUpperCase() %>"
+          class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
+          title="<%= language.code === 'es' ? 'Español' : 'English' %>">
+      </a>
+      <% }); %>
+  </div>
 
-  <!-- Botón de Volver -->
-  <header class=" bg-header shadow-lg">
-    <%- include('partials/volver') %>
-  </header>
-  <div class="ml-48">
 
 
-    <!-- Sección Carrusel -->
-    <section class=" w-[92%] mx-[5%] p-0.75  rounded-2xl"><!--aca centrar -->
-      <div class="swiper mySwiper">
-        <div class="swiper-wrapper">
-          <!-- Slides con imágenes y descripciones -->
-          <div class="swiper-slide">
-            <img src="/img/2500.jpg" alt="Proyecto 1" class="w-full h-64 object-cover">
-            <div class="slide-content p-4 ">
-              <h3 class="text-xl font-bold"> <%= t.projects[0].title[lang] %></h3>
-              <p class="text-sm"><%= t.projects[0].description[lang] %></p>
+
+  <!----------------------------------------------------------------------->
+
+
+  <!---ESTRUCTURA- TOTAL--->
+
+  <div>
+
+
+
+    <!-- Botón de Volver -->
+    <div class=" bg-header shadow-lg ">
+      <%- include('partials/volver') %>
+    </div>
+
+    <!---ESTRUCTURA-PRINCIPAL--->
+    <main class="ml-64">
+
+      <!-- Sección Carrusel -->
+      <section class="py-16 px-6 mr-4"><!--aca centrar -->
+        <div class="swiper mySwiper ">
+          <div class="swiper-wrapper">
+            <!-- Slides con imágenes y descripciones -->
+            <div class="swiper-slide">
+              <img src="/img/2500.jpg" alt="Proyecto 1" class="w-full h-64 object-cover">
+              <div class="slide-content p-4 ">
+                <h3 class="text-xl font-bold">
+                  <%= t.projects[0].title[lang] %>
+                </h3>
+                <p class="text-sm">
+                  <%= t.projects[0].description[lang] %>
+                </p>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <img src="/img/2500.jpg" alt="Proyecto 2" class="w-full h-64 object-cover">
+              <div class="slide-content p-4 bg-white">
+                <h3 class="text-xl font-bold">
+                  <%=t.projects[1].title[lang]%>
+                </h3>
+                <p class="text-sm">
+                  <%=t.projects[1].description[lang]%>
+                </p>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <img src="/img/2500.jpg" alt="Proyecto 3" class="w-full h-64 object-cover">
+              <div class="slide-content p-4 bg-white">
+                <h3 class="text-xl font-bold">pega aqui el titulo de seed projects los demas elementos del array</h3>
+                <p class="text-sm">pega aqui la descripcion de seed projects los demas elementos del array </p>
+              </div>
             </div>
           </div>
-          <div class="swiper-slide">
-            <img src="/img/2500.jpg" alt="Proyecto 2" class="w-full h-64 object-cover">
-            <div class="slide-content p-4 bg-white">
-              <h3 class="text-xl font-bold"> <%=t.projects[1].title[lang]%></h3>
-              <p class="text-sm"><%=t.projects[1].description[lang]%></p>
+
+          <!-- Controles del carrusel -->
+          <div class="swiper-pagination"></div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-scrollbar"></div>
+        </div>
+      </section>
+
+      <!-- Section Proyects/Seccion Proyectos-->
+      <section class="grid grid-rows">
+        <!--  Proyects/Proyectos-->
+
+        <!--Proyect1/Proyectos1--> 
+        <div class="grid grid-cols-2  gap-8 px-4">
+
+           <!--aca contenedor 1 desarrollo-->
+          <div>
+           
+            <!--Titulo-->
+            <h2 class=" text-xl font-semibold m-12"><%=t.projects[0].title[lang]%></h2>
+
+          <!--caja-contenedor-->
+
+            <div class="bg-card-at w-full mb-12 p-6 lg:p-8 ">
+
+              <div class="aspect-w-16 aspect-h-9 mb-4">
+                <iframe src="https://www.youtube.com/embed/TU_ID_VIDEO" frameborder="0" allowfullscreen
+                  class="w-full h-64 md:h-96 rounded-lg shadow" loading="lazy"></iframe>
+              </div>
+
+              <div class="prose max-w-none">
+                <h4 class="font-semibold text-3xl text-blue-600 " style="color:white; text-shadow: 1px 1px 0 black, -1px 1px 0 black, 1px -1px 0 black, -1px -1px 0 black;"></h4>
+
+                <ul class="mt-4 flex gap-4 flex-wrap justify-center  bg-card-skills mb-1.5">
+                  <% 
+                    const icon0 = skills.pictures.frontend[0];
+                    const key0 = Object.keys(icon0)[0];
+                    const src0 = icon0[key0];
+                  %>
+                  <li class="w-24 h-28 flex flex-col items-center justify-center border border-zinc-300 bg-zinc-800/10 rounded-xl bg-card-skills">
+                    <img src="<%= src0 %>" alt="<%= key0 %>" class="w-16 h-16 object-contain " />
+                    <span class="text-sm text-center mt-2 text-white"><%= key0.toUpperCase() %></span>
+                  </li>
+                
+                  <% 
+                    const icon1 = skills.pictures.frontend[1];
+                    const key1 = Object.keys(icon1)[0];
+                    const src1 = icon1[key1];
+                  %>
+                  <li class="w-24 h-28 flex flex-col items-center justify-center border border-zinc-300 bg-zinc-800/10 rounded-xl  bg-card-skills">
+                    <img src="<%= src1 %>" alt="<%= key1 %>" class="w-16 h-16 object-contain " />
+                    <span class="text-sm text-center mt-2 text-white"><%= key1.toUpperCase() %></span>
+                  </li>
+                
+                  <% 
+                    const icon2 = skills.pictures.frontend[2];
+                    const key2 = Object.keys(icon2)[0];
+                    const src2 = icon2[key2];
+                  %>
+                  <li class="w-24 h-28 flex flex-col items-center justify-center border border-zinc-300 bg-zinc-800/10 rounded-xl  bg-card-skills">
+                    <img src="<%= src2 %>" alt="<%= key2 %>" class="w-16 h-16 object-contain  " />
+                    <span class="text-sm text-center mt-2 text-white"><%= key2.toUpperCase() %></span>
+                  </li>
+                </ul>
+                
+
+
+              </div>
+
+              <div class="text-center py-8 bg-gray-500/5 flex flex-row gap-4 items-center justify-center">
+                <a href="/contacto"
+                  class="inline-block bg-blue-600 text-white px-16 py-8  rounded-lg hover:bg-blue-700 transition transform hover:scale-105">
+                  DEMO
+                </a>
+                <a href="/contacto"
+                class="inline-block bg-blue-600 text-white px-16 py-8 rounded-lg hover:bg-blue-700 transition transform hover:scale-105">
+                GITHUB
+              </a>
+              </div>
+          
+
+
+
+
             </div>
+
+
           </div>
-          <div class="swiper-slide">
-            <img src="/img/2500.jpg" alt="Proyecto 3" class="w-full h-64 object-cover">
-            <div class="slide-content p-4 bg-white">
-              <h3 class="text-xl font-bold">pega aqui el titulo de seed  projects los demas elementos del array</h3>
-              <p class="text-sm">pega aqui la descripcion de seed  projects los demas elementos del array </p>
-            </div>
+
+          <div><!--aca contenedor 1 descripcion-->
+            <h2 class=" text-xl font-semibold m-12">Description</h2>
+            <div class="bg-card-at w-full mb-12 p-6 lg:p-8"><!-- Proyecto 1 detalle --> </div>
+
+            
           </div>
+          
         </div>
 
-        <!-- Controles del carrusel -->
-        <div class="swiper-pagination"></div>
-        <div class="swiper-button-prev"></div>
-        <div class="swiper-button-next"></div>
-        <div class="swiper-scrollbar"></div>
-      </div>
-    </section>
-
-    <!-- Sección Detalles de Proyectos -->
-    <section class="py-8 px-4">
-      <h2 class="text-center text-xl font-semibold mb-6">Desarrollo Detallado</h2>
-
-      <!-- Proyecto 1 -->
-      <div class="bg-card-at max-w-4xl mx-auto mb-12 p-6 ">
-        <h3 class=" text-lg font-bold mb-2"><%=t.projects[0].title[lang]%></h3>
-        <div class="aspect-w-16 aspect-h-9 mb-4">
-          <iframe src="https://www.youtube.com/embed/TU_ID_VIDEO" frameborder="0" allowfullscreen
-            class="w-full h-64 md:h-96 rounded-lg shadow" loading="lazy"></iframe>
-        </div>
-        <div class="prose max-w-none">
-          <h4 class="font-semibold text-blue-600">Tecnologías usadas:</h4>
-          <ul class="list-disc pl-5 mb-3">
-            <li><%=t.projects[0].technologies[lang][0]%></li>
-            <li><%=t.projects[0].technologies[lang][1]%></li>
-            <li><%=t.projects[0].technologies[lang][2]%></li>
+         <!--  Proyects2/Proyectos2-->
   
-          </ul>
-
-          <h4 class="font-semibold text-blue-600">Desafíos superados:</h4>
-          <p><%=t.projects[0].challenges[lang][0]%></p>
-
-          <h4 class="font-semibold text-blue-600">Logros clave:</h4>
-          <ul class="list-disc pl-5">
-            <li><%=t.projects[0].achievements[lang][0]%></li>
-            <li>Implementación de autenticación JWT</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Proyecto 2 -->
-      <div class="bg-card-at max-w-4xl mx-auto mb-12 p-6">
-        <h3 class="text-lg font-bold mb-2"><%=t.projects[1].title[lang]%></h3>
-        <div class="aspect-w-16 aspect-h-9 mb-4">
-          <video controls class="w-full rounded-lg shadow" poster="/img/preview-proyecto2.jpg" preload="metadata">
-            <source src="/videos/proyecto2.mp4#t=0.5" type="video/mp4">
-            Tu navegador no soporta videos.
-          </video>
-        </div>
-        <div class="prose max-w-none">
-          <h4 class="font-semibold text-blue-600">Características principales:</h4>
-          <ul class="list-disc pl-5">
-            <li><%=t.projects[1].technologies[lang][0]%></li>
-            <li><%=t.projects[1].technologies[lang][1]%></li>
-       
-          </ul>
-        </div>
+      </section>
 
 
-        <h4 class="font-semibold text-blue-600">Desafíos superados:</h4>
-        <p><%=t.projects[1].challenges[lang][0]%></p>
 
-        <h4 class="font-semibold text-blue-600">Logros clave:</h4>
-        <ul class="list-disc pl-5">
-          <li><%=t.projects[1].achievements[lang][0]%></li>
-          <li>Implementación de autenticación JWT</li>
-        </ul>
+    </main>
+
+    <!-------------------------------------------------------------------------------------------------------------------------------->
 
 
-      </div>
-    </section>
+
+
+    <!------------------------ -->
 
     <!-- Botón de contacto -->
     <div class="text-center py-8 bg-theme">
@@ -147,7 +208,40 @@
         ¿Interesado en mi trabajo? ¡Contáctame!
       </a>
     </div>
+
+
+
+
+
+
   </div>
+
+
+  <!----------------------------------------------------------------------->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   <!-- Script de Swiper -->
   <script src="/swiper/swiper-bundle.min.js"></script>
@@ -188,4 +282,5 @@
     });
   </script>
 </body>
+
 </html>

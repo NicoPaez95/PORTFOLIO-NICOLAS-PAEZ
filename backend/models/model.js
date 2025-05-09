@@ -168,6 +168,31 @@ const projectsSchema = new mongoose.Schema({
   }]
 }, { timestamps: true });
 
+const contactSchema= new mongoose.Schema({
+  title: {
+    es: { type: String, required: true },
+    en: { type: String, required: true }
+  },
+fields:{
+  name: {
+    es: { type: String, required: true },
+    en: { type: String, required: true }
+  },
+  email: {
+    es: { type: String, required: true },
+    en: { type: String, required: true }
+  },
+  message: {
+    es: { type: String, required: true },
+    en: { type: String, required: true }
+  },
+  submit: {
+    es: { type: String, required: true },
+    en: { type: String, required: true }
+  }
+}
+});
+
 // Esquema para Idiomas
 const languageSchema = new mongoose.Schema({
   code: { type: String, required: true, unique: true },
@@ -180,7 +205,9 @@ const Education = mongoose.model("EDUCATION", educationSchema);
 const Skill = mongoose.model("SKILL", skillSchema);
 const Aboutme = mongoose.model("ABOUTME", aboutMeSchema);
 const Projects = mongoose.model("PROJECTS", projectsSchema);
+const Contact = mongoose.model("CONTACT", contactSchema);
 const Language = mongoose.model("LANGUAGE", languageSchema);
+
 
 module.exports = {
   Index,
@@ -188,5 +215,6 @@ module.exports = {
   Skill,
   Aboutme,
   Projects,
+  Contact,
   Language
 };

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<%= lang %>">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Me</title>
+    <title><%=title[lang]%></title>
     <link href="/css/output.css" rel="stylesheet">
 </head>
 
@@ -15,26 +15,38 @@
             <%- include('partials/volver') %>
         </div>
     </header>
+
+      <!-- Íconos de idioma flotando en la esquina superior derecha -->
+  <div class="fixed top-4 right-4 z-50 flex space-x-2">
+    <% languages.forEach(language => { %>
+      <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110">
+        <img 
+          src="<%= language.flag %>" 
+          width="40"
+          alt="<%= language.code.toUpperCase() %>"
+          class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
+          title="<%= language.code === 'es' ? 'Español' : 'English' %>">
+      </a>
+    <% }); %>
+  </div>
+
+
    <!--contact form/ Formulario de contacto -->
     <div class="bg-card-at w-full max-w-lg p-6">
-        <h1 class="text-2xl font-bold mb-4 text-center">Contact Me</h1>
+        <h1 class="text-2xl font-bold mb-4 text-center"><%= title[lang] %></h1>
 
-        <% if (errors?.general) { %>
-            <p class="text-red-400 text-sm mb-4">
-                <%= errors.general.msg %>
-            </p>
-            <% } %>
+
             
                 <form action="/contact" method="POST" class="space-y-4">
                     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
                     <div>
-                        <label for="name" class="block text-sm font-medium">Name</label>
+                        <label for="name" class="block text-sm font-medium"><%=fields.name[lang]%></label>
                         <input 
                           type="text" 
                           id="name" 
                           name="name" 
-                          value="<%= formData?.name || '' %>"
+                          value=""
                           class="w-full p-2 border border-gray-700 rounded bg-gray-700 text-white 
                                  hover:bg-gray-600 transition-colors duration-300 
                                  focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -42,43 +54,33 @@
                       </div>
                       
                       <div>
-                        <label for="email" class="block text-sm font-medium">Email</label>
+                        <label for="email" class="block text-sm font-medium"><%=fields.email[lang]%></label>
                         <input 
                           type="email" 
                           id="email" 
                           name="email" 
-                          value="<%= formData?.email || '' %>"
+                          value=""
                           class="w-full p-2 border border-gray-700 rounded bg-gray-700 text-white 
                                  hover:bg-gray-600 transition-colors duration-300 
                                  focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                       </div>
-                      
+                     
                       <div>
-                        <label for="message" class="block text-sm font-medium">Message</label>
+                        <label for="message" class="block text-sm font-medium"> <%=fields.message[lang]%></label>
                         <textarea 
                           id="message" 
                           name="message" 
                           rows="4"
                           class="w-full p-2 border border-gray-700 rounded bg-gray-700 text-white 
                                  hover:bg-gray-600 transition-colors duration-300 
-                                 focus:outline-none focus:ring-2 focus:ring-blue-500"><%= formData?.message || '' %></textarea>
+                                 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
                       </div>
-
-
-
-
-
-
-
-
-
-
 
 
                     <button type="submit"
                         class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-                        Send Message
+                        <%=fields.submit[lang]%>
                     </button>
                 </form>
     </div>

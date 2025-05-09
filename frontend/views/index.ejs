@@ -23,27 +23,27 @@
       <h2 class="text-3xl font-medium subtitle animate-pulse delay-200">
 
         <%= t.INTRO.description[lang].inicio %>
-        <span class="text-cyan-400 font-semibold name-text-stroke underline-offset-4 tracking-wide">
-          <%= t.INTRO.description[lang].nombre %>
-        </span>
-        <%= t.INTRO.description[lang].fin %>
-        
+          <span class="text-cyan-400 font-semibold name-text-stroke underline-offset-4 tracking-wide">
+            <%= t.INTRO.description[lang].nombre %>
+          </span>
+          <%= t.INTRO.description[lang].fin %>
+
       </h2>
       <!-- Por este nuevo código con imágenes: -->
 
       <!-- Botones de idioma -->
-      <div class="fixed top-4 right-4 flex gap-2">
-        <% languages.forEach(language => { %> <!-- minúscula "l" -->
-          <a href="/?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110">
-            <img 
-              src="<%= language.flag %>" 
-              width="32" 
-              alt="<%= language.code.toUpperCase() %>"
-              title="<%= language.code === 'es' ? 'Español' : 'English' %>"
-            >
+
+      <!-- Íconos de idioma flotando en la esquina superior derecha -->
+      <div class="fixed top-4 right-4 z-50 flex space-x-2">
+        <% languages.forEach(language=> { %>
+          <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110">
+            <img src="<%= language.flag %>" width="40" alt="<%= language.code.toUpperCase() %>"
+              class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
+              title="<%= language.code === 'es' ? 'Español' : 'English' %>">
           </a>
-        <% }); %>
+          <% }); %>
       </div>
+
     </div>
   </main>
 </body>
