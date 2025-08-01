@@ -18,16 +18,15 @@
   </header>
 
   <!-- Botones de idioma actualizados -->
-  <div class="fixed top-4 right-4 flex gap-2">
-
-    <% languages.forEach(language=> { %>
-      <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110">
-        <img src="<%= language.flag %>" width="40" alt="<%= language.code.toUpperCase() %>"
-          class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
-          title="<%= language.code === 'es' ? 'Español' : 'English' %>">
-      </a>
-      <% }); %>
-  </div>
+      <div class="absolute top-4 right-4 z-50 flex space-x-2">
+        <% languages.forEach(language=> { %>
+          <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110 w-19">
+            <img src="<%= language.flag %>" alt="<%= language.code.toUpperCase() %>"
+              class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
+              title="<%= language.code === 'es' ? 'Español' : 'English' %>">
+          </a>
+          <% }); %>
+      </div>
 
   </div class="">
   <!--Main Content/ Contenido principal -->
@@ -45,11 +44,11 @@
         <% skills.pictures.frontend.forEach(function(iconObj) { const key=Object.keys(iconObj)[0]; const
           src=iconObj[key]; %>
           <div class="p-2">
-            <div class="tarjeta-color tarjeta-dimension tarjeta-effects">
+            <div class="tarjeta-color-skills tarjeta-dimension-skills tarjeta-effects-skills hover:scale-110 hover:animate-pulse">
               <!-- Capa visible del contenido -->
-              <div class="contenido relative z-10 w-full h-full flex items-center justify-center">
+              <div class="contenido relative z-10 w-full h-full flex items-center justify-center ">
                 <img src="<%= src %>" alt="<%= key %>"
-                  class="max-w-[80%] max-h-[80%] object-contain transition-transform duration-300 hover:scale-110 hover:animate-pulse" />
+                  class="max-w-[80%] max-h-[80%] object-contain transition-transform duration-300 " />
               </div>
             </div>
           </div>
@@ -59,27 +58,25 @@
 
 
     <!-- Marco Backend -->
-    <div class="bg-card-at  p-5 text-center  mt-5">
+
+    <div class="bg-card-at p-5 text-center mt-5">
       <div class="text-center mb-[10px]">
-        <h2 class=" text-2xl font-bold mb-2.5">BACK-END</h2>
+        <h2 class="text-2xl font-bold mb-2.5">BACKEND</h2>
       </div>
 
-
       <div class="grid grid-cols-4 gap-4 justify-items-stretch">
-
         <% skills.pictures.backend.forEach(function(iconObj) { const key=Object.keys(iconObj)[0]; const
           src=iconObj[key]; %>
           <div class="p-2">
-            <div class="tarjeta-color tarjeta-dimension tarjeta-effects">
+            <div class="tarjeta-color-skills tarjeta-dimension-skills tarjeta-effects-skills hover:scale-110 hover:animate-pulse">
               <!-- Capa visible del contenido -->
               <div class="contenido relative z-10 w-full h-full flex items-center justify-center">
                 <img src="<%= src %>" alt="<%= key %>"
-                  class="max-w-[80%] max-h-[80%] object-contain transition-transform duration-300 hover:scale-110 hover:animate-pulse" />
+                  class="max-w-[80%] max-h-[80%] object-contain transition-transform duration-300 " />
               </div>
             </div>
           </div>
           <% }); %>
-
       </div>
     </div>
     <!-- Marco Generales -->
@@ -88,15 +85,15 @@
         <h2 class="text-2xl font-bold mb-2.5">GENERALES</h2>
       </div>
 
-      <div class="flex justify-center">
+      <div class="flex justify-center ">
         <div class="grid grid-cols-4 gap-4 justify-items-stretch max-w-[700px] w-full">
-          <% skills.pictures.general.forEach(function(iconObj) { const key=Object.keys(iconObj)[0]; const
+             <% skills.pictures.general.forEach(function(iconObj) { const key=Object.keys(iconObj)[0]; const
             src=iconObj[key]; %>
             <div class="p-2">
-              <div class="tarjeta-color tarjeta-dimension tarjeta-effects">
+              <div class="tarjeta-color-skills tarjeta-dimension-skills tarjeta-effects-skills hover:scale-110 hover:animate-pulse">
                 <div class="contenido relative z-10 w-full h-full flex items-center justify-center">
                   <img src="<%= src %>" alt="<%= key %>"
-                    class="max-w-[80%] max-h-[80%] object-contain transition-transform duration-300 hover:scale-110 hover:animate-pulse" />
+                    class="max-w-[80%] max-h-[80%] object-contain transition-transform duration-300 " />
                 </div>
               </div>
             </div>

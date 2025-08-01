@@ -198,6 +198,11 @@ const languageSchema = new mongoose.Schema({
   code: { type: String, required: true, unique: true },
   flag: { type: String, required: true }
 });
+const pictureSchema = new mongoose.Schema({
+imageUrl: { type: String, required: true },
+
+  
+});
 
 // Creación de modelos
 const Index = mongoose.model("INDEX", indexSchema);
@@ -207,7 +212,7 @@ const Aboutme = mongoose.model("ABOUTME", aboutMeSchema);
 const Projects = mongoose.model("PROJECTS", projectsSchema);
 const Contact = mongoose.model("CONTACT", contactSchema);
 const Language = mongoose.model("LANGUAGE", languageSchema);
-
+const Picture = mongoose.model("PICTURE", pictureSchema);
 
 module.exports = {
   Index,
@@ -216,5 +221,6 @@ module.exports = {
   Aboutme,
   Projects,
   Contact,
-  Language
+  Language,
+  Picture
 };

@@ -1,66 +1,93 @@
 <!--aboutMe.ejs-->
 <!DOCTYPE html>
 <html lang="<%= lang %>">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title %></title>
+  <title>
+    <%= title %>
+  </title>
   <link href="/css/output.css" rel="stylesheet">
 
   <style>
     @keyframes slideup {
-      0% { transform: translateY(0%); }
-      33% { transform: translateY(-100%); }
-      66% { transform: translateY(-200%); }
-      100% { transform: translateY(-300%); }
+      0% {
+        transform: translateY(0%);
+      }
+
+      33% {
+        transform: translateY(-100%);
+      }
+
+      66% {
+        transform: translateY(-200%);
+      }
+
+      100% {
+        transform: translateY(-300%);
+      }
     }
-    
+
     .animate-slideup {
       animation: slideup 6s infinite steps(3);
     }
-    </style>
+  </style>
 
 </head>
+
 <body class="bg-theme text-gray-900">
   <!-- Botón de Volver -->
- <header>
-  <div class=" mx-auto mt-auto px-4 py-4">
-    <%- include('partials/volver') %>
-  </div>
- </header>
+  <header>
+    <div class=" mx-auto mt-auto px-4 py-4">
+      <%- include('partials/volver') %>
+    </div>
+  </header>
 
   <!-- Íconos de idioma flotando en la esquina superior derecha -->
-  <div class="fixed top-4 right-4 z-50 flex space-x-2">
-    <% languages.forEach(language => { %>
-      <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110">
-        <img 
-          src="<%= language.flag %>" 
-          width="40"
-          alt="<%= language.code.toUpperCase() %>"
-          class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
-          title="<%= language.code === 'es' ? 'Español' : 'English' %>">
-      </a>
-    <% }); %>
-  </div>
+      <div class="absolute top-4 right-4 z-50 flex space-x-2">
+        <% languages.forEach(language=> { %>
+          <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110 w-19">
+            <img src="<%= language.flag %>" alt="<%= language.code.toUpperCase() %>"
+              class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
+              title="<%= language.code === 'es' ? 'Español' : 'English' %>">
+          </a>
+          <% }); %>
+      </div>
 
   <section class="py-16 px-6">
     <div class="max-w-6xl mx-auto text-center mb-12">
-      <h2 class="text-4xl font-bold titleprin mb-4"><%= title %></h2>
-      <p class="text-lg p-prin"><%= description%></p>
+      <h2 class="text-4xl font-bold titleprin mb-4">
+        <%= title %>
+      </h2>
+      <p class="text-lg p-prin">
+        <%= description%>
+      </p>
     </div>
 
-    
+
+
 
 
     <div class=" grid grid-cols-1 lg:grid-cols-2 gap-8">
-      <div class="bg-card-at bg-card:hover p-12 flex justify-center items-start pt-24">
-        <img src="https://via.placeholder.com/300" alt="Mi Foto" class="w-72 h-72 rounded-full border-4 border-blue-600 shadow-xl hover:scale-125 hover:animate-pulse">
+      <div class="tarjeta-color-education tarjeta-effects-education p-12 flex  items-start">
+
+
+        <div class="flex items-center tarjeta-contenido-education tarjeta-position-education ">
+          <img src="<%= picture.imageUrl %>" alt="Mi Foto"
+            class=" object-cover rounded-full border-4 border-blue-600 shadow-xl transition duration-700 ease-in-out transform   hover:brightness-120 hover:shadow-blue-400 hover:shadow-2xl">
+        </div>
+
+
       </div>
-      
       <!-- Descripción personal a la derecha -->
-      <div class="bg-card-at bg-card:hover p-6 rounded-lg shadow-lg  ">
-        <h3 class="text-2xl font-semibold subtitle mb-4"><%= mihistoria %></h3>
-        <p class="text-lg p-prin"><%- mihistoriadesc.replace(/\n/g, '<br>') %></p>
+      <div class="tarjeta-color-education tarjeta-effects-education p-6 rounded-lg shadow-lg  ">
+        <div class="tarjeta-contenido-education tarjeta-position-education">
+          <h3 class="text-2xl font-semibold subtitle mb-4">
+            <%= mihistoria %>
+          </h3>
+          <p class="text-lg p-prin"><%- mihistoriadesc.replace(/\n/g, '<br>' ) %></p>
+        </div>
       </div>
     </div>
   </section>
@@ -72,9 +99,10 @@
     }
   </script>
 </body>
+
 </html>
 
-<section class="flex items-center justify-center h-64 bg-gray-100">
+<!--<section class="flex items-center justify-center h-64 bg-gray-100">
   <div class="overflow-hidden h-12 relative">
     <div class="animate-slideup">
       <p class="text-2xl font-bold text-gray-800 mb-4"></p>
@@ -82,4 +110,4 @@
       <p class="text-2xl font-bold text-gray-800 mb-4">Es creativo y responsable.</p>
     </div>
   </div>
-</section>
+</section>-->

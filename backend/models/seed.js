@@ -1,6 +1,6 @@
 // seed.js
 const mongoose = require('mongoose');
-const { Index, Education, Skill, Aboutme, Language, Projects, Contact } = require('./model');
+const { Index, Education, Skill, Aboutme, Language, Projects, Contact ,Picture} = require('./model');
 
 mongoose.connect('mongodb://localhost:27017/PORTFOLIO', {
   useNewUrlParser: true,
@@ -152,6 +152,7 @@ const databaseData = {
     { code: 'es', flag: '/img/flags/ES-F.svg' },
     { code: 'en', flag: '/img/flags/UK-F.svg' }
   ],
+  picture:{imageUrl:'/img/nico/nicomejor.jpg'},
 
   index: {
     INDEXJS: {
@@ -233,6 +234,7 @@ const seedDatabase = async () => {
       Aboutme.deleteMany(),
       Contact.deleteMany(),
       Language.deleteMany(),
+      Picture.deleteMany(),
       
     ]);
 
@@ -245,6 +247,7 @@ const seedDatabase = async () => {
       Aboutme.create(databaseData.about),
       Contact.create(databaseData.contact),
       Language.create(databaseData.languages),
+      Picture.create(databaseData.picture),
       
     ]);
 

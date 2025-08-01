@@ -5,23 +5,84 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link href="/css/output.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
   <title>Portfolio - Nicolás Páez</title>
 </head>
 
 <body class="bg-theme">
   <!-- HEADER vertical fijo -->
-  <header class="bg-header ">
+  <header>
     <%- include('partials/nav', {nav,lang }) %>
   </header>
 
   <!-- MAIN: se añade margen izquierdo para que no se superponga con el header -->
   <main class="ml-64">
-    <div class=" container mx-auto flex flex-col items-center justify-center h-screen ">
-      <h1 class="text-5xl text-stroke font-bold titleprin animate-pulse">
+
+    <div class="flex flex-col">
+
+      <div class=" flex mt-4 text-7xl">
+        <a href="https://github.com/tuusuario"
+          class="text-black hover:text-red-700 transition  transform hover:scale-125 animate-bounce">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+      </div>
+      <!-- Íconos de idioma flotando en la esquina superior derecha -->
+      <div class="absolute top-4 right-4 z-50 flex space-x-2">
+        <% languages.forEach(language=> { %>
+          <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110 w-19">
+            <img src="<%= language.flag %>" alt="<%= language.code.toUpperCase() %>"
+              class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
+              title="<%= language.code === 'es' ? 'Español' : 'English' %>">
+          </a>
+          <% }); %>
+      </div>
+
+    </div>
+
+
+
+    <div class=" container mx-auto flex flex-col items-center justify-center">
+
+      <div class="flex items-center tarjeta-contenido-education tarjeta-position-education mb-2">
+
+
+
+        <div class="relative group w-[38%] mx-auto flex items-center justify-center">
+          <!-- Íconos arriba de la imagen -->
+          <div
+            class="absolute -bottom-7 flex space-x-6 opacity-0 group-hover:opacity-100 transition duration-500 ease-in-out z-10">
+            <!-- GitHub -->
+            <a href="https://github.com/tuusuario" target="_blank "
+              class="text-blue-600 hover:text-blue-400 text-6xl  hover:scale-125  animate-pulse ">
+              <i class="fab fa-github "></i>
+            </a>
+            <!-- CV -->
+            <a href="/docs/CV_NicolasPaez.pdf" target="_blank"
+              class="text-blue-600 hover:text-blue-400 text-6xl transition  hover:scale-125 animate-pulse ">
+              <i class="fas fa-file-alt"></i>
+            </a>
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/tuusuario/" target="_blank"
+              class="text-blue-600 hover:text-blue-400 text-6xl transition  hover:scale-125 animate-pulse ">
+              <i class="fab fa-linkedin"></i>
+            </a>
+          </div>
+
+          <!-- Imagen de perfil -->
+          <img src="<%= picture.imageUrl %>" alt="Mi Foto"
+            class="rounded-full border-4 border-blue-600 shadow-xl object-cover transition duration-700 ease-in-out transform group-hover:scale-80">
+        </div>
+
+
+      </div>
+
+
+      <h1 class="text-6xl text-stroke font-bold titleprin animate-pulse mt-3 mb-1">
         <%= t.INTRO.welcome[lang] %>
       </h1>
-      <h2 class="text-3xl font-medium subtitle animate-pulse delay-200">
 
+      <h2 class="text-4xl font-medium subtitle animate-pulse delay-200">
         <%= t.INTRO.description[lang].inicio %>
           <span class="text-cyan-400 font-semibold name-text-stroke underline-offset-4 tracking-wide">
             <%= t.INTRO.description[lang].nombre %>
@@ -33,18 +94,10 @@
 
       <!-- Botones de idioma -->
 
-      <!-- Íconos de idioma flotando en la esquina superior derecha -->
-      <div class="fixed top-4 right-4 z-50 flex space-x-2">
-        <% languages.forEach(language=> { %>
-          <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110">
-            <img src="<%= language.flag %>" width="40" alt="<%= language.code.toUpperCase() %>"
-              class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
-              title="<%= language.code === 'es' ? 'Español' : 'English' %>">
-          </a>
-          <% }); %>
-      </div>
+
 
     </div>
+
   </main>
 </body>
 

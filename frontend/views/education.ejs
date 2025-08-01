@@ -8,45 +8,39 @@
   <title>
     <%= title %>
   </title>
-
 </head>
 
 <body class="bg-theme">
 
-
-
   <!-- Íconos de idioma flotando en la esquina superior derecha -->
-  <div class="fixed top-4 right-4 z-50 flex space-x-2">
-    <% languages.forEach(language=> { %>
-      <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110">
-        <img src="<%= language.flag %>" width="40" alt="<%= language.code.toUpperCase() %>"
-          class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
-          title="<%= language.code === 'es' ? 'Español' : 'English' %>">
-      </a>
-      <% }); %>
-  </div>
-
+      <div class="absolute top-4 right-4 z-50 flex space-x-2">
+        <% languages.forEach(language=> { %>
+          <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110 w-19">
+            <img src="<%= language.flag %>" alt="<%= language.code.toUpperCase() %>"
+              class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
+              title="<%= language.code === 'es' ? 'Español' : 'English' %>">
+          </a>
+          <% }); %>
+      </div>
 
   <!-- Barra de navegación con selector de idioma -->
-  <nav class="bg-header shadow-lg">
+  <nav class="bg-a shadow-lg">
     <div class="max-w-6xl mx-auto px-4">
       <div class="flex justify-between items-center py-4">
         <div class="text-lg font-semibold titletop">
-          <%- include('partials/volver') %>
-            <br>
+          <%- include('partials/volver') %><br>
             <%= title %>
         </div>
-
       </div>
+    </div>
   </nav>
 
   <header>
-    <div class=" mx-auto mt-auto px-4 py-4">
+    <div class="mx-auto mt-auto px-4 py-4">
       <%- include('partials/volver') %>
     </div>
   </header>
 
-  <!-- Contenido principal -->
   <!-- Contenido principal -->
   <main class="main-offset fade-in">
     <div class="min-h-screen flex flex-col items-center px-4 py-8 sm:px-6 lg:px-8 xl:px-12 w-full">
@@ -57,18 +51,23 @@
         <%= description %>
       </p>
 
-      <!-- Lista de educación - Versión apilada verticalmente -->
-      <div class="flex flex-col gap-6">
+      <!-- Lista de educación -->
+      <!-- Lista de educación -->
+      <!-- Lista de educación -->
+      <!-- Lista de educación ---aarregalar error aqui -->
+      <div class="flex flex-col gap-4">
         <% education.forEach(edu=> { %>
-          <div class="tarjeta-color">
-            <div class="contenido flex-col text-center px-6 py-8 sm:px-10">
-              <h2 class="text-2xl subtitle font-semibold wordsprin">
+          <div
+            class="tarjeta-color-education tarjeta-effects-education tarjeta-dimension-education ">
+            <!-- Contenedor del contenido con z-index mayor -->
+            <div class="tarjeta-contenido-education tarjeta-contenido-education-position">
+              <h2 class="text-2xl font-semibold ">
                 <%= edu.name %>
               </h2>
-              <p class="text-lg p-prin mt-2">
+              <p class="text-lg mt-1">
                 <%= edu.degree %>
               </p>
-              <p class="text-lg p-prin mt-2">
+              <p class="text-lg mt-1">
                 <%= edu.year %>
               </p>
             </div>
@@ -85,7 +84,6 @@
       <p>© 2023 Tu Nombre. Todos los derechos reservados.</p>
     </div>
   </footer>
-
 
 </body>
 

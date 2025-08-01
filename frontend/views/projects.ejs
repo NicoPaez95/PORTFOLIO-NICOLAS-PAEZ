@@ -17,20 +17,20 @@
 <body class="bg-theme ">
 
   <!-- Título fijo -->
-  <h1 class="w-full bg-theme py-4 text-center z-50 shadow-md text-xl font-bold">
+  <h1 class="w-full bg-theme py-8 text-center z-50 shadow-md text-xl font-bold">
     <%= t.title[lang] %>
   </h1>
 
   <!-- Íconos de idioma flotando en la esquina superior derecha -->
-  <div class="absolute top-4 right-4 z-50 flex space-x-2 ">
-    <% languages.forEach(language=> { %>
-      <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform bg-card-language">
-        <img src="<%= language.flag %>" width="40" alt="<%= language.code.toUpperCase() %>"
-          class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
-          title="<%= language.code === 'es' ? 'Español' : 'English' %>">
-      </a>
-      <% }); %>
-  </div>
+      <div class="absolute top-4 right-4 z-50 flex space-x-2">
+        <% languages.forEach(language=> { %>
+          <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110 w-19">
+            <img src="<%= language.flag %>" alt="<%= language.code.toUpperCase() %>"
+              class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
+              title="<%= language.code === 'es' ? 'Español' : 'English' %>">
+          </a>
+          <% }); %>
+      </div>
 
 
 
@@ -45,7 +45,7 @@
 
 
     <!-- Botón de Volver -->
-    <div class=" bg-header shadow-lg ">
+    <div class=" bg-a shadow-lg ">
       <%- include('partials/volver') %>
     </div>
 
@@ -127,7 +127,7 @@
                     const key0 = Object.keys(icon0)[0];
                     const src0 = icon0[key0];
                   %>
-                  <li class="w-24 h-28 flex flex-col items-center justify-center border border-zinc-300 bg-zinc-800/10 rounded-xl bg-card-skills">
+                  <li class="w-24 h-28 flex flex-col items-center justify-center border-2  border-blue-300 bg-zinc-800/10 rounded-xl bg-card-skills">
                     <img src="<%= src0 %>" alt="<%= key0 %>" class="w-16 h-16 object-contain " />
                     <span class="text-sm text-center mt-2 text-white"><%= key0.toUpperCase() %></span>
                   </li>
@@ -137,7 +137,7 @@
                     const key1 = Object.keys(icon1)[0];
                     const src1 = icon1[key1];
                   %>
-                  <li class="w-24 h-28 flex flex-col items-center justify-center border border-zinc-300 bg-zinc-800/10 rounded-xl  bg-card-skills">
+                  <li class="w-24 h-28 flex flex-col items-center justify-center border-2  border-blue-300  bg-zinc-800/10 rounded-xl  bg-card-skills">
                     <img src="<%= src1 %>" alt="<%= key1 %>" class="w-16 h-16 object-contain " />
                     <span class="text-sm text-center mt-2 text-white"><%= key1.toUpperCase() %></span>
                   </li>
@@ -147,7 +147,7 @@
                     const key2 = Object.keys(icon2)[0];
                     const src2 = icon2[key2];
                   %>
-                  <li class="w-24 h-28 flex flex-col items-center justify-center border border-zinc-300 bg-zinc-800/10 rounded-xl  bg-card-skills">
+                  <li class="w-24 h-28 flex flex-col items-center justify-center border-2  border-blue-300 bg-zinc-800/10 rounded-xl  bg-card-skills">
                     <img src="<%= src2 %>" alt="<%= key2 %>" class="w-16 h-16 object-contain  " />
                     <span class="text-sm text-center mt-2 text-white"><%= key2.toUpperCase() %></span>
                   </li>

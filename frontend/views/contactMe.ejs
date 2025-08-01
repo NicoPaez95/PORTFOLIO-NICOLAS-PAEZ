@@ -17,18 +17,15 @@
     </header>
 
       <!-- Íconos de idioma flotando en la esquina superior derecha -->
-  <div class="fixed top-4 right-4 z-50 flex space-x-2">
-    <% languages.forEach(language => { %>
-      <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110">
-        <img 
-          src="<%= language.flag %>" 
-          width="40"
-          alt="<%= language.code.toUpperCase() %>"
-          class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
-          title="<%= language.code === 'es' ? 'Español' : 'English' %>">
-      </a>
-    <% }); %>
-  </div>
+      <div class="absolute top-4 right-4 z-50 flex space-x-2">
+        <% languages.forEach(language=> { %>
+          <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110 w-19">
+            <img src="<%= language.flag %>" alt="<%= language.code.toUpperCase() %>"
+              class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
+              title="<%= language.code === 'es' ? 'Español' : 'English' %>">
+          </a>
+          <% }); %>
+      </div>
 
 
    <!--contact form/ Formulario de contacto -->
@@ -60,7 +57,7 @@
                           id="email" 
                           name="email" 
                           value=""
-                          class="w-full p-2 border border-gray-700 rounded bg-gray-700 text-white 
+                          class="w-full p-2 border border-gray-700 rounded  bg-gray-700 text-white 
                                  hover:bg-gray-600 transition-colors duration-300 
                                  focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >

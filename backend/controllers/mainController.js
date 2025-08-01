@@ -1,22 +1,26 @@
 //mainController.js
 
 //metodo nuevo//
-const { Index, Language} = require('../models/model.js');
+const { Index, Language,Picture} = require('../models/model.js');
 // Método para renderizar la página principal
 exports.getIndex = async (req, res) => {
   try {
     const lang = req.query.lang || 'es';
     
-    const [indexData, languages] = await Promise.all([ // Minúscula "l"
+    const [indexData, languages,picture] = await Promise.all([ // Minúscula "l"
       Index.findOne({}),
-      Language.find({})
+      Language.find({}),
+      Picture.findOne({})
+      
     ]);
 
     res.render('index', {
       lang:lang,
       t: indexData.INDEXJS,
       nav: indexData.INDEXJS.NAV,
-      languages: languages // Variable en minúscula
+      languages: languages, // Variable en minúscula
+      picture:picture
+      
     });
     
   } catch (error) {
