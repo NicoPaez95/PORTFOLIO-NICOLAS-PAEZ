@@ -50,8 +50,8 @@ This portfolio is not just a presentation — it’s a fullstack application bui
 
 ## 📸 Preview
 
-![Homepage preview](./frontend/public/screenshoots/screenshotHome.png)
-![Skills preview](./frontend/public/img/projects/portafolioskills.png)
+![Homepage preview](./frontend/public/screenshoots/screenshotHome.PNG)
+![Skills preview](./frontend/public/img/projects/portafolioskillsPNG)
 
 ---
 
