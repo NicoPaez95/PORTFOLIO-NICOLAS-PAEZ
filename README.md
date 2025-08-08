@@ -50,11 +50,8 @@ This portfolio is not just a presentation — it’s a fullstack application bui
 
 ## 📸 Preview
 
-![Homepage preview](./public/screenshoots/screenshotHome.png)
+![Homepage preview](./frontend/public/screenshoots/screenshotHome.png)
 ![Skills preview](./frontend/public/img/projects/portafolioskills.png)
-
-
-> Add your screenshots inside the `/public` folder and make sure paths are correct when displaying them here.
 
 ---
 
@@ -83,9 +80,9 @@ This portfolio is not just a presentation — it’s a fullstack application bui
 
 You can reach me via the contact form on the site, or through:
 
-- GitHub: [@your-username](https://github.com/your-username)
-- Email: yourname@example.com
-- LinkedIn: [your-linkedin-profile](https://linkedin.com/in/yourname)
+- GitHub: [MI PERFIL DE GITHUB](https://github.com/NicoPaez95)
+- Email: nicopaezdev@josenicolaspaez.com
+- LinkedIn: [MI PERFIL DE LINKEDIN](https://lhttps://www.linkedin.com/in/jose-paez-a4b954207/)
 
 ---
 
@@ -93,15 +90,10 @@ You can reach me via the contact form on the site, or through:
 
 > Este sitio está disponible también en español. Solo hay que hacer clic en el icono de la bandera en la parte superior derecha para cambiar el idioma.
 
-You may also create a `README.es.md` for Spanish readers if you wish.
+You may also create a  [README.es.md](./README.es.md) for Spanish readers if you wish.
 
 ---
 
-## 📄 License
-
-This project is licensed under the MIT License — feel free to use and adapt it.
-
----
 
 ## 🙌 Final note
 

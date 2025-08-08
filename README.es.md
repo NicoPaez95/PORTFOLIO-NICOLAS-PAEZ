@@ -50,13 +50,8 @@ Este portafolio no es solo una presentación: es una aplicación fullstack desar
 
 ## 📸 Vista previa
 
-![Vista previa de inicio](./public/screenshoots/screenshotHome.png)
-![Vista previa de Habilidades](./frontend/public/img/projects/portafolioskills.png)
-
-
-> Colocá tus capturas en la carpeta `/public` y verificá que la ruta sea correcta.
-
----
+![Vista previa de inicio](./frontend/public/screenshoots/screenshotHome.PNG)
+![Vista previa de Habilidades](./frontend/public/img/projects/portafolioskills.PNG)
 
 ## 📂 Estructura del proyecto
 
@@ -85,9 +80,9 @@ Este portafolio no es solo una presentación: es una aplicación fullstack desar
 
 Podés comunicarte conmigo a través del formulario en el sitio, o también por:
 
-- GitHub: [@tu-usuario](https://github.com/tu-usuario)
-- Email: tunombre@ejemplo.com
-- LinkedIn: [tu-perfil](https://linkedin.com/in/tuperfil)
+- GitHub: [MI PERFIL DE GITHUB](https://github.com/NicoPaez95)
+- Email: nicopaezdev@josenicolaspaez.com
+- LinkedIn: [MI PERFIL DE LINKEDIN](https://https://www.linkedin.com/in/jose-paez-a4b954207/)
 
 ---
 
@@ -99,11 +94,7 @@ También podés ver la versión en inglés del README aquí: [README.md](./READM
 
 ---
 
-## 📄 Licencia
 
-Este proyecto está bajo la Licencia MIT — podés usarlo o adaptarlo libremente.
-
----
 
 ## 🙌 Nota final
 
