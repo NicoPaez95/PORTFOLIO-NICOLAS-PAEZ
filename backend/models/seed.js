@@ -1,6 +1,6 @@
 // seed.js
 const mongoose = require('mongoose');
-const { Index, Education, Skill, Aboutme, Language, Projects, Contact ,Picture} = require('./model');
+const { Index, Education, Skill, Aboutme, Language, Projects, Contact, Picture } = require('./model');
 
 mongoose.connect('mongodb://localhost:27017/PORTFOLIO', {
   useNewUrlParser: true,
@@ -39,7 +39,7 @@ const translations = {
       contact: { es: "Contacto", en: "Contact" }
     }
   },
-  
+
   education: {
     title: {
       es: "Mi Educación y Certificaciones",
@@ -98,7 +98,10 @@ const translations = {
         { html: "/img/skills/frontend/html.svg" },
         { css: "/img/skills/frontend/css.svg" },
         { react: "/img/skills/frontend/react.svg" },
-        { tailwindcss: "/img/skills/frontend/tailwindcss.svg" }
+        { tailwindcss: "/img/skills/frontend/tailwindcss.svg" },
+        { nextjs: "/img/skills/frontend/nextjs.svg" },
+        { ejs: "/img/skills/frontend/ejs.svg" },
+
       ],
       backend: [
         { nodejs: "/img/skills/backend/nodejs.svg" },
@@ -113,7 +116,9 @@ const translations = {
         { scrum: "/img/skills/generales/scrum.svg" },
         { unity: "/img/skills/generales/unity.svg" },
         { solid: "/img/skills/generales/solid.svg" },
-        { cleancode: "/img/skills/generales/cleancode.svg" }
+        { cleancode: "/img/skills/generales/cleancode.svg" },
+        { docker: "/img/skills/generales/docker.svg" },
+        { firebase: "/img/skills/generales/firebase.svg" }
       ]
     }
   },
@@ -139,7 +144,7 @@ const translations = {
       email: { es: "Correo", en: "Email" },
       message: { es: "Mensaje", en: "Message" },
       submit: { es: "Enviar Mensaje", en: "Send Message" }
-      
+
     }
 
 
@@ -152,7 +157,7 @@ const databaseData = {
     { code: 'es', flag: '/img/flags/ES-F.svg' },
     { code: 'en', flag: '/img/flags/UK-F.svg' }
   ],
-  picture:{imageUrl:'/img/nico/nicomejor.jpg'},
+  picture: { imageUrl: '/img/nico/nico.jpg' },
 
   index: {
     INDEXJS: {
@@ -167,38 +172,118 @@ const databaseData = {
     institution: translations.education.institutions
   },
   projects: {
-    title: { es: "Proyectos", en: "Projects" },
-    description: {
-      es: "Estos son algunos de mis proyectos destacados...",
-      en: "These are some of my featured projects..."
-    },
-    projects: [
-      {
-        title: { es: "Sistema de Gestión", en: "Management System" },
-        description: {
-          es: "Sistema integral de gestión empresarial",
-          en: "Comprehensive business management system"
-        },
-        technologies: { es: ["React", "Node.js", "MongoDB"], en: ["React", "Node.js", "MongoDB"] },
-        challenges: { es: ["Optimización de consultas en tiempo real"], en: ["Real-time query optimization"] },
-        achievements: { es: ["Reducción del 40% en tiempo de carga"], en: ["40% reduction in load time"] },
-        imageUrl: "/img/2500.jpg",
-        videoUrl: "https://youtube.com/embed/xyz"
-      },
-      {
-        title: { es: "App Móvil", en: "Mobile App" },
-        description: {
-          es: "Aplicación móvil con geolocalización",
-          en: "Mobile app with geolocation features"
-        },
-        technologies: { es: ["React Native", "Firebase"], en: ["React Native", "Firebase"] },
-        challenges: { es: ["Sincronización offline"], en: ["Offline synchronization"] },
-        achievements: { es: ["Implementación de mapas en tiempo real"], en: ["Real-time map implementation"] },
-        imageUrl: "/img/mobile-app.jpg",
-        videoPreviewUrl: "/videos/proyecto2.mp4"
-      }
-    ]
+  title: { es: "Proyectos", en: "Projects" },
+  description: {
+    es: "Estos son algunos de mis proyectos destacados...",
+    en: "These are some of my featured projects..."
   },
+  labels: {
+    description: { es: "Descripción", en: "Description" },
+    challenges: { es: "Desafíos", en: "Challenges" },
+    achievements: { es: "Logros", en: "Achievements" }
+  },
+  projects: [
+    {
+      title: {
+        es: "E-commerce de Ropa Masculina",
+        en: "Men's Clothing E-commerce"
+      },
+      description: {
+        es: "Tienda online de ropa masculina con filtros personalizados, carrito de compras y pasarela de pago integrada.",
+        en: "Online men's clothing store with custom filters, shopping cart, and integrated payment gateway."
+      },
+      technologies: {
+        es: ["Next.js", "Tailwind", "Node.js", "Mocks"],
+        en: ["Next.js", "Tailwind", "Node.js", "Mocks"]
+      },
+      challenges: {
+        es: ["Implementar arquitectura hexagonal, separando la lógica de negocio de la interfaz de usuario."],
+        en: ["Implementing hexagonal architecture to decouple business logic from the user interface."]
+      },
+      achievements: {
+        es: ["Diseño intuitivo y eficaz, fácil de navegar y sin dependencia de tecnologías específicas."],
+        en: ["Intuitive and effective design, easy to navigate, and not dependent on specific technologies."]
+      },
+      imageUrl: "/img/projects/categoriatienda.png",
+      imageSwiperUrl: "/img/projects/eccomerceprincipal.png"
+    },
+    {
+      title: {
+        es: "Conversor Web de Documentos",
+        en: "Web Document Converter"
+      },
+      description: {
+        es: "Aplicación para convertir documentos Word, PDF y PNG directamente desde el navegador.",
+        en: "App to convert Word, PDF, and PNG documents directly from the browser."
+      },
+      technologies: {
+        es: ["HTML", "CSS Puro", "JavaScript", "Node.js", "LibreOffice", "Docker"],
+        en: ["HTML", "Pure CSS", "JavaScript", "Node.js", "LibreOffice", "Docker"]
+      },
+      challenges: {
+        es: ["Desplegar el contenedor Docker en una VPS sin utilizar librerías externas."],
+        en: ["Deploying the Docker container on a VPS without using external libraries."]
+      },
+      achievements: {
+        es: ["Conversión de documentos sin dependencias externas, garantizando mayor control del entorno."],
+        en: ["Document conversion without external dependencies, ensuring greater control over the environment."]
+      },
+      imageUrl: "/img/projects/paginainicioconvertidor.png",
+      imageSwiperUrl: "/img/projects/paginainicioconvertidor.png"
+    },
+    {
+      title: {
+        es: "Portafolio Web Personal",
+        en: "Personal Web Portfolio"
+      },
+      description: {
+        es: "Sitio web personal para mostrar mis proyectos, experiencia y habilidades.",
+        en: "Personal website to showcase my projects, experience, and skills."
+      },
+      technologies: {
+        es: ["HTML", "EJS", "CSS", "Node.js", "Sistema de Partículas", "MongoDB"],
+        en: ["HTML", "EJS", "CSS", "Node.js", "Particle System", "MongoDB"]
+      },
+      challenges: {
+        es: ["Desarrollar la página desde cero aplicando arquitectura MVC y motor de plantillas."],
+        en: ["Building the website from scratch using MVC architecture and template engine."]
+      },
+      achievements: {
+        es: ["Código modular, escalable y fácil de mantener a largo plazo."],
+        en: ["Modular, scalable, and long-term maintainable code."]
+      },
+      imageUrl: "/img/projects/portafolioskills.png",
+      imageSwiperUrl: "/img/projects/portafolioinicio.png"
+    },
+    {
+      title: {
+        es: "Videojuego Educativo Serio",
+        en: "Serious Educational Game"
+      },
+      description: {
+        es: "Videojuego educativo interactivo enfocado en la concientización ambiental para niños y adolescentes.",
+        en: "Interactive educational video game focused on environmental awareness for children and teens."
+      },
+      technologies: {
+        es: ["C#", "Unity", "API de Facebook", "Firebase"],
+        en: ["C#", "Unity", "Facebook API", "Firebase"]
+      },
+      challenges: {
+        es: ["Usar la interactividad como herramienta de aprendizaje eficaz para jóvenes."],
+        en: ["Using interactivity as an effective learning tool for young people."]
+      },
+      achievements: {
+        es: ["Promover la conciencia ambiental de forma atractiva, más allá de métodos tradicionales."],
+        en: ["Promoting environmental awareness in an engaging way, beyond traditional methods."]
+      },
+      imageUrl: "/img/projects/gameplay.png",
+      imageSwiperUrl: "/img/projects/recicladitos.png"
+    }
+  ]
+}
+
+,
+
 
   skills: {
     DATA: {
@@ -220,7 +305,7 @@ const databaseData = {
     fields: translations.contact.fields
   },
 
- 
+
 };
 
 const seedDatabase = async () => {
@@ -235,7 +320,7 @@ const seedDatabase = async () => {
       Contact.deleteMany(),
       Language.deleteMany(),
       Picture.deleteMany(),
-      
+
     ]);
 
     // Insertar datos
@@ -248,7 +333,7 @@ const seedDatabase = async () => {
       Contact.create(databaseData.contact),
       Language.create(databaseData.languages),
       Picture.create(databaseData.picture),
-      
+
     ]);
 
     console.log('✅ Todos los datos insertados correctamente');

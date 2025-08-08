@@ -11,7 +11,7 @@ const educationRoutes = require('./educationRoutes.js');
 const skillRoutes = require('./skillRoutes.js');
 const aboutMeRoutes = require('./aboutMeRoutes.js');
 const contactRoutes = require('./contactRoutes.js');
-const thankYouRoutes = require('./thankYouRoutes.js'); // Importa la ruta de thankyou
+
 
 
 
@@ -21,7 +21,7 @@ router.use('/education', educationRoutes);
 router.use('/skills', skillRoutes);
 router.use('/aboutme', aboutMeRoutes);
 router.use('/contact', contactRoutes);
-router.use('/thankyou', thankYouRoutes); 
+
 
 
 module.exports=router;

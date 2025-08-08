@@ -164,7 +164,7 @@ const projectsSchema = new mongoose.Schema({
     },
     imageUrl: { type: String },
     videoUrl: { type: String },
-    videoPreviewUrl: { type: String }
+    imageSwiperUrl: { type: String } ,
   }]
 }, { timestamps: true });
 
@@ -199,9 +199,7 @@ const languageSchema = new mongoose.Schema({
   flag: { type: String, required: true }
 });
 const pictureSchema = new mongoose.Schema({
-imageUrl: { type: String, required: true },
-
-  
+imageUrl: { type: String, required: true }
 });
 
 // Creación de modelos

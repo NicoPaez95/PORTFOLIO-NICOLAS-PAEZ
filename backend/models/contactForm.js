@@ -1,4 +1,4 @@
-// models/contact.js
+// models/contactForm.js
 //modelo del formulario
 const mongoose = require('mongoose');
 

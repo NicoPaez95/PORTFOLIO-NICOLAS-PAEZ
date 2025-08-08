@@ -68,18 +68,19 @@ app.use((req, res, next) => {
 
 app.use(express.static(path.join(__dirname, '../frontend/public'))); // Middleware para servir archivos estáticos
 app.use(express.json()); // Para parsear JSON en las solicitudes
-
-app.use('/', routes); // Usar las rutas definidas en index.js
-
-// Servir archivos de Swiper desde node_modules
-app.use('/swiper', express.static(path.join(__dirname, '../node_modules/swiper')));
-
 // Middleware para manejar el idioma
 app.use((req, res, next) => {
   const lang = req.query.lang || "es"; // Defaults to Spanish-Predeterminado a español
   res.locals.lang = translations[lang]; // Enviar traducciones a las vistas
   next();
 });
+
+app.use('/', routes); // Usar las rutas definidas en index.js
+
+// Servir archivos de Swiper desde node_modules
+app.use('/swiper', express.static(path.join(__dirname, '../node_modules/swiper')));
+
+
 
 // Middleware para manejar rutas no encontradas (404)
 app.use((req, res, next) => {

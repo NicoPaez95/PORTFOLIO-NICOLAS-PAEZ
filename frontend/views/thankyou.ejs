@@ -1,12 +1,50 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="<%= lang %>">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= title %></title>
+  <link href="/css/output.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
-<body>
-  <h1>¡Gracias por tu mensaje!</h1>
-  <p>Tu mensaje ha sido enviado correctamente. Nos pondremos en contacto contigo pronto.</p>
+
+<body class="bg-theme text-white flex justify-center items-center min-h-screen relative">
+  
+  <!-- Botón de Volver -->
+  <header>
+    <div class="mx-auto px-4 py-4">
+      <%- include('partials/volver') %>
+    </div>
+  </header>
+
+  <!-- Íconos de idioma flotando en la esquina superior derecha -->
+  <div class="absolute top-4 right-4 z-50 flex space-x-2">
+    <% if (typeof languages !== 'undefined' && languages.length) { %>
+      <% languages.forEach(language => { %>
+        <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110 w-19">
+          <img src="<%= language.flag %>" alt="<%= language.code.toUpperCase() %>"
+            class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
+            title="<%= language.code === 'es' ? 'Español' : 'English' %>">
+        </a>
+      <% }); %>
+    <% } %>
+  </div>
+
+  <!-- Contenido principal -->
+  <main class="bg-card-at w-full max-w-lg p-6 rounded shadow-lg text-center animate-fadeIn">
+
+      <h1 class="text-3xl font-bold mb-4">
+        <%= lang === 'es' ? '¡Gracias por tu mensaje!' : 'Thank you for your message!' %>
+      </h1>
+      <p class="text-lg">
+        <%= lang === 'es' ? 'Tu mensaje ha sido enviado correctamente. Me pondré en contacto contigo pronto.' : 'Your message has been sent successfully. I will contact you soon.' %>
+      </p>
+
+      <a href="/" class="mt-6 inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded transition">
+        <%= lang === 'es' ? 'Volver al inicio' : 'Back to Home' %>
+      </a>
+
+  </main>
+
 </body>
 </html>

@@ -2,285 +2,113 @@
 <html lang="<%= lang %>">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Hoja de estilos local de Swiper -->
-  <link rel="stylesheet" href="/swiper/swiper-bundle.min.css">
-  <link href="/css/output.css" rel="stylesheet">
-  <title>
-    <%= t.title[lang] %>
-  </title>
-  <meta name="description"
-    content="Portafolio de proyectos profesionales con demostraciones en video y detalles técnicos">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio de proyectos con tecnologías modernas y buenas prácticas" />
+  <title><%= t.title[lang] %></title>
+
+  <!-- Tailwind CSS -->
+  <link href="/css/output.css" rel="stylesheet" />
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="/swiper/swiper-bundle.min.css" />
+  <link rel="stylesheet"  href="/frontend/public/css/output.css"/>
 </head>
 
-<body class="bg-theme ">
+<body class="bg-theme text-gray-800">
+  <!-- Header -->
+  <header class="text-center py-10">
+    <h1 class="text-3xl font-bold"><%= t.title[lang] %></h1>
+    <p class="text-gray-600 mt-2 text-lg"><%= t.description[lang] %></p>
+  </header>
 
-  <!-- Título fijo -->
-  <h1 class="w-full bg-theme py-8 text-center z-50 shadow-md text-xl font-bold">
-    <%= t.title[lang] %>
-  </h1>
-
-  <!-- Íconos de idioma flotando en la esquina superior derecha -->
-      <div class="absolute top-4 right-4 z-50 flex space-x-2">
-        <% languages.forEach(language=> { %>
-          <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110 w-19">
-            <img src="<%= language.flag %>" alt="<%= language.code.toUpperCase() %>"
-              class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
-              title="<%= language.code === 'es' ? 'Español' : 'English' %>">
-          </a>
-          <% }); %>
-      </div>
-
-
-
-
-  <!----------------------------------------------------------------------->
-
-
-  <!---ESTRUCTURA- TOTAL--->
-
-  <div>
-
-
-
-    <!-- Botón de Volver -->
-    <div class=" bg-a shadow-lg ">
-      <%- include('partials/volver') %>
-    </div>
-
-    <!---ESTRUCTURA-PRINCIPAL--->
-    <main class="ml-64">
-
-      <!-- Sección Carrusel -->
-      <section class="py-16 px-6 mr-4"><!--aca centrar -->
-        <div class="swiper mySwiper ">
-          <div class="swiper-wrapper">
-            <!-- Slides con imágenes y descripciones -->
-            <div class="swiper-slide">
-              <img src="/img/2500.jpg" alt="Proyecto 1" class="w-full h-64 object-cover">
-              <div class="slide-content p-4 ">
-                <h3 class="text-xl font-bold">
-                  <%= t.projects[0].title[lang] %>
-                </h3>
-                <p class="text-sm">
-                  <%= t.projects[0].description[lang] %>
-                </p>
-              </div>
+  <!-- Swiper con panel deslizable -->
+  <section class="max-w-5xl mx-auto px-4 mb-12">
+    <div class="swiper mySwiper rounded-xl overflow-hidden relative">
+      <div class="swiper-wrapper">
+        <% t.projects.forEach((project, i) => { %>
+          <div class="swiper-slide relative">
+            <!-- Imagen principal -->
+            <div class="aspect-w-16 aspect-h-9 w-full">
+              <img 
+                src="<%= project.imageSwiperUrl || project.imageUrl %>" 
+                alt="Proyecto <%= i+1 %>"
+                class="w-full h-full object-contain bg-gray-100 p-4 border border-gray-200 rounded-xl"
+                loading="lazy"
+              />
             </div>
-            <div class="swiper-slide">
-              <img src="/img/2500.jpg" alt="Proyecto 2" class="w-full h-64 object-cover">
-              <div class="slide-content p-4 bg-white">
-                <h3 class="text-xl font-bold">
-                  <%=t.projects[1].title[lang]%>
-                </h3>
-                <p class="text-sm">
-                  <%=t.projects[1].description[lang]%>
-                </p>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <img src="/img/2500.jpg" alt="Proyecto 3" class="w-full h-64 object-cover">
-              <div class="slide-content p-4 bg-white">
-                <h3 class="text-xl font-bold">pega aqui el titulo de seed projects los demas elementos del array</h3>
-                <p class="text-sm">pega aqui la descripcion de seed projects los demas elementos del array </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Controles del carrusel -->
-          <div class="swiper-pagination"></div>
-          <div class="swiper-button-prev"></div>
-          <div class="swiper-button-next"></div>
-          <div class="swiper-scrollbar"></div>
-        </div>
-      </section>
-
-      <!-- Section Proyects/Seccion Proyectos-->
-      <section class="grid grid-rows">
-        <!--  Proyects/Proyectos-->
-
-        <!--Proyect1/Proyectos1--> 
-        <div class="grid grid-cols-2  gap-8 px-4">
-
-           <!--aca contenedor 1 desarrollo-->
-          <div>
-           
-            <!--Titulo-->
-            <h2 class=" text-xl font-semibold m-12"><%=t.projects[0].title[lang]%></h2>
-
-          <!--caja-contenedor-->
-
-            <div class="bg-card-at w-full mb-12 p-6 lg:p-8 ">
-
-              <div class="aspect-w-16 aspect-h-9 mb-4">
-                <iframe src="https://www.youtube.com/embed/TU_ID_VIDEO" frameborder="0" allowfullscreen
-                  class="w-full h-64 md:h-96 rounded-lg shadow" loading="lazy"></iframe>
-              </div>
-
-              <div class="prose max-w-none">
-                <h4 class="font-semibold text-3xl text-blue-600 " style="color:white; text-shadow: 1px 1px 0 black, -1px 1px 0 black, 1px -1px 0 black, -1px -1px 0 black;"></h4>
-
-                <ul class="mt-4 flex gap-4 flex-wrap justify-center  bg-card-skills mb-1.5">
-                  <% 
-                    const icon0 = skills.pictures.frontend[0];
-                    const key0 = Object.keys(icon0)[0];
-                    const src0 = icon0[key0];
-                  %>
-                  <li class="w-24 h-28 flex flex-col items-center justify-center border-2  border-blue-300 bg-zinc-800/10 rounded-xl bg-card-skills">
-                    <img src="<%= src0 %>" alt="<%= key0 %>" class="w-16 h-16 object-contain " />
-                    <span class="text-sm text-center mt-2 text-white"><%= key0.toUpperCase() %></span>
-                  </li>
-                
-                  <% 
-                    const icon1 = skills.pictures.frontend[1];
-                    const key1 = Object.keys(icon1)[0];
-                    const src1 = icon1[key1];
-                  %>
-                  <li class="w-24 h-28 flex flex-col items-center justify-center border-2  border-blue-300  bg-zinc-800/10 rounded-xl  bg-card-skills">
-                    <img src="<%= src1 %>" alt="<%= key1 %>" class="w-16 h-16 object-contain " />
-                    <span class="text-sm text-center mt-2 text-white"><%= key1.toUpperCase() %></span>
-                  </li>
-                
-                  <% 
-                    const icon2 = skills.pictures.frontend[2];
-                    const key2 = Object.keys(icon2)[0];
-                    const src2 = icon2[key2];
-                  %>
-                  <li class="w-24 h-28 flex flex-col items-center justify-center border-2  border-blue-300 bg-zinc-800/10 rounded-xl  bg-card-skills">
-                    <img src="<%= src2 %>" alt="<%= key2 %>" class="w-16 h-16 object-contain  " />
-                    <span class="text-sm text-center mt-2 text-white"><%= key2.toUpperCase() %></span>
-                  </li>
-                </ul>
-                
-
-
-              </div>
-
-              <div class="text-center py-8 bg-gray-500/5 flex flex-row gap-4 items-center justify-center">
-                <a href="/contacto"
-                  class="inline-block bg-blue-600 text-white px-16 py-8  rounded-lg hover:bg-blue-700 transition transform hover:scale-105">
-                  DEMO
-                </a>
-                <a href="/contacto"
-                class="inline-block bg-blue-600 text-white px-16 py-8 rounded-lg hover:bg-blue-700 transition transform hover:scale-105">
-                GITHUB
-              </a>
-              </div>
-          
-
-
-
-
-            </div>
-
-
-          </div>
-
-          <div><!--aca contenedor 1 descripcion-->
-            <h2 class=" text-xl font-semibold m-12">Description</h2>
-            <div class="bg-card-at w-full mb-12 p-6 lg:p-8"><!-- Proyecto 1 detalle --> </div>
-
             
+            <!-- Panel de información deslizable -->
+            <div class="slide-info-panel">
+              <h3 class="text-lg font-bold mb-1 truncate"><%= project.title[lang] %></h3>
+              <p class="text-sm line-clamp-2"><%= project.description[lang] %></p>
+              <div class="flex flex-wrap gap-1 mt-2">
+                <% project.technologies[lang].slice(0, 3).forEach(tech => { %>
+                  <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded-full">
+                    <%= tech %>
+                  </span>
+                <% }) %>
+              </div>
+            </div>
           </div>
-          
-        </div>
-
-         <!--  Proyects2/Proyectos2-->
-  
-      </section>
-
-
-
-    </main>
-
-    <!-------------------------------------------------------------------------------------------------------------------------------->
-
-
-
-
-    <!------------------------ -->
-
-    <!-- Botón de contacto -->
-    <div class="text-center py-8 bg-theme">
-      <a href="/contacto"
-        class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition transform hover:scale-105">
-        ¿Interesado en mi trabajo? ¡Contáctame!
-      </a>
+        <% }) %>
+      </div>
+      
+      <!-- Controles del Swiper -->
+      <div class="swiper-pagination !bottom-6"></div>
+      <div class="swiper-button-prev !left-2 !text-white !bg-black !bg-opacity-30 !rounded-full !w-10 !h-10 hover:!bg-opacity-50"></div>
+      <div class="swiper-button-next !right-2 !text-white !bg-black !bg-opacity-30 !rounded-full !w-10 !h-10 hover:!bg-opacity-50"></div>
     </div>
+  </section>
 
+  <!-- Resto del contenido se mantiene igual -->
+  <main class="max-w-6xl mx-auto px-4 pb-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <% t.projects.forEach((project, i) => { %>
+        <%- include('partials/project-card', {
+          i,
+          project,
+          labels: t.labels,
+          lang,
+          skills
+        }) %>
+      <% }) %>
+    </div>
+  </main>
 
+  <footer class="text-center py-10 bg-theme">
+    <a href="/contacto"
+      class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition transform hover:scale-105">
+      ¿<%= lang === 'es' ? 'Interesado en mi trabajo?' : 'Interested in my work?' %> ¡<%= lang === 'es' ? 'Contáctame!' : 'Contact me!' %>
+    </a>
+  </footer>
 
-
-
-
-  </div>
-
-
-  <!----------------------------------------------------------------------->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <!-- Script de Swiper -->
   <script src="/swiper/swiper-bundle.min.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', () => {
       const swiper = new Swiper('.mySwiper', {
         slidesPerView: 1,
-        spaceBetween: 10,
+        spaceBetween: 20,
         loop: true,
         autoplay: {
-          delay: 3000,
+          delay: 5000,
           disableOnInteraction: false,
         },
-        pagination: {
+        effect: 'slide',
+        grabCursor: true,
+        pagination: { 
           el: '.swiper-pagination',
           clickable: true,
+          dynamicBullets: true,
         },
-        navigation: {
+        navigation: { 
           nextEl: '.swiper-button-next',
           prevEl: '.swiper-button-prev',
         },
-        scrollbar: {
-          el: '.swiper-scrollbar',
-          draggable: true,
-        },
         keyboard: {
           enabled: true,
-          onlyInViewport: true,
         },
-        mousewheel: {
-          invert: true,
-        }
       });
-
-      const swiperElement = document.querySelector('.swiper');
-      swiperElement.addEventListener('mouseenter', () => swiper.autoplay.stop());
-      swiperElement.addEventListener('mouseleave', () => swiper.autoplay.start());
     });
   </script>
 </body>
-
 </html>

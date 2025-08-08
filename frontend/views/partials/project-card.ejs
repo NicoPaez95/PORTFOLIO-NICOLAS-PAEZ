@@ -1,0 +1,79 @@
+<!-- partials/project-card.ejs -->
+<div class="bg-card-at shadow-md rounded-xl overflow-hidden flex flex-col h-full">
+  <!-- Título del proyecto -->
+  <h3 class="text-xl font-bold text-center py-4 px-6 bg-gray-100">
+    <%= project.title[lang] %>
+  </h3>
+
+  <!-- Imagen principal -->
+  <div class="w-full bg-gray-200 flex justify-center items-center" style="height: 200px;">
+    <img src="<%= project.imageUrl %>" alt="Proyecto <%= i + 1 %>" class="h-full object-contain p-2" />
+  </div>
+
+<!-- Tecnologías por proyecto -->
+<% if (project?.technologies?.[lang]) { %>
+  <ul class="mt-4 flex gap-4 flex-wrap justify-center px-4">
+    <% project.technologies[lang].forEach(skillName => {
+      const nameLower = skillName.toLowerCase().replace(/\s+/g, '').replace('.', '').replace('#', '');
+      let src;
+
+      const allSkills = [
+        ...(skills?.pictures?.frontend || []),
+        ...(skills?.pictures?.backend || []),
+        ...(skills?.pictures?.general || [])
+      ];
+
+      const match = allSkills.find(icon => Object.keys(icon)[0].toLowerCase().replace(/\s+/g, '').replace('.', '').replace('#', '') === nameLower);
+
+      if (match) {
+        const key = Object.keys(match)[0];
+        src = match[key];
+    %>
+      <li class="w-20 h-24 flex flex-col items-center justify-center border border-blue-300 rounded-lg bg-zinc-100">
+        <img src="<%= src %>" alt="<%= skillName %>" class="w-12 h-12 object-contain" />
+        <span class="text-xs mt-1 text-center"><%= skillName %></span>
+      </li>
+    <% } }); %>
+  </ul>
+<% } %>
+
+
+  <!-- Descripción + Challenges + Achievements -->
+  <div class="px-6 py-4 flex-grow flex flex-col justify-between">
+    <!-- Descripción -->
+<div class="mb-2">
+  <h4 class="font-semibold text-sm mb-1">
+    <%= (labels && labels.description && labels.description[lang]) || 'Description' %>
+  </h4>
+  <p class="text-gray-700 text-sm">
+    <%= (project && project.description && project.description[lang]) || '' %>
+  </p>
+</div>
+
+    <!-- Challenges -->
+    <div class="mb-2">
+      <h4 class="font-semibold text-sm mb-1">
+        <%= labels.challenges[lang] %>
+      </h4>
+      <p class="text-gray-700 text-sm"><%= project.challenges[lang][0] %></p>
+    </div>
+
+    <!-- Achievements -->
+    <div class="mb-4">
+      <h4 class="font-semibold text-sm mb-1">
+        <%= labels.achievements[lang] %>
+      </h4>
+      <p class="text-gray-700 text-sm"><%= project.achievements[lang][0] %></p>
+    </div>
+
+    <!-- Botones -->
+    <div class="text-center mt-auto">
+      <a href="/contacto" class="inline-block bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition">
+        DEMO
+      </a>
+      <a href="/contacto" class="inline-block bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition ml-2">
+        GITHUB
+      </a>
+    </div>
+  </div>
+</div>
