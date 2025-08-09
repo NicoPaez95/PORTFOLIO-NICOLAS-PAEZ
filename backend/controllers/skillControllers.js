@@ -1,8 +1,7 @@
 
-//skillControllers.js
-
+/* backend/controllers/skillControllers.js*/
+/*This script handles the logic of the Skills Page/ Este script maneja la lógica de la página de habilidades*/
 const { Skill, Language } = require("../models/model");
-
 exports.getSkills = async (req, res) => {
   try {
     const lang = req.query.lang || 'es';
@@ -15,7 +14,6 @@ exports.getSkills = async (req, res) => {
         languages:{}
       });
     }
-
     res.render('skills', {
       lang,
       skills: skillData,
@@ -26,7 +24,6 @@ exports.getSkills = async (req, res) => {
     res.status(500).render('skills', {
       skills: {},
       languages:{}
-
     });
   }
 };

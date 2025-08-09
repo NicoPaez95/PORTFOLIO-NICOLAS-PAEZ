@@ -6,8 +6,7 @@ const { Aboutme, Language ,Picture} = require('../models/model');
 exports.showAboutMe = async (req, res) => {
   try {
     const lang = req.query.lang || 'es';
-    
-    // Obtener los datos de la base de datos
+    //Get data from the database/ Obtener los datos de la base de datos
     const aboutData = await Aboutme.findOne().lean();
     const languageData= await Language.find().lean();
     const pictureData= await Picture.findOne().lean();
@@ -15,8 +14,7 @@ exports.showAboutMe = async (req, res) => {
     if (!aboutData) {
       return res.status(404).send('No se encontraron datos');
     }
-
-    // Estructurar los datos según el idioma
+    //Structure data according to language/ Estructurar los datos según el idioma
     const localizedData = {
       title: aboutData.title[lang],
       description: aboutData.description[lang],
@@ -25,7 +23,6 @@ exports.showAboutMe = async (req, res) => {
       languages:languageData,
       picture:pictureData
     };
-
     res.render('aboutMe', {
       ...localizedData,
       lang: lang

@@ -1,3 +1,4 @@
+<!-- /frontend/views/thankyou.ejs -->
 <!DOCTYPE html>
 <html lang="<%= lang %>">
 <head>
@@ -10,14 +11,14 @@
 
 <body class="bg-theme text-white flex justify-center items-center min-h-screen relative">
   
-  <!-- Botón de Volver -->
+  <!--Back Button/ Botón de Volver -->
   <header>
     <div class="mx-auto px-4 py-4">
       <%- include('partials/volver') %>
     </div>
   </header>
 
-  <!-- Íconos de idioma flotando en la esquina superior derecha -->
+  <!--Language icons floating in the top right corner/ Íconos de idioma flotando en la esquina superior derecha -->
   <div class="absolute top-4 right-4 z-50 flex space-x-2">
     <% if (typeof languages !== 'undefined' && languages.length) { %>
       <% languages.forEach(language => { %>
@@ -30,7 +31,7 @@
     <% } %>
   </div>
 
-  <!-- Contenido principal -->
+  <!--Main Content/ Contenido principal -->
   <main class="bg-card-at w-full max-w-lg p-6 rounded shadow-lg text-center animate-fadeIn">
 
       <h1 class="text-3xl font-bold mb-4">

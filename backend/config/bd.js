@@ -1,15 +1,12 @@
 
-//conexion-a la BD
+//BASE DATA CONECTION/CONEXION A BASE DE DATOS
 
 const mongoose = require('mongoose');
-
-// Configurar strictQuery
+// StrictQuery Configuration/Configurar strictQuery
 mongoose.set('strictQuery', true); // O false, dependiendo de tu preferencia
-
-// URL de conexión a tu base de datos MongoDB
+//MongoDb URL/URL de conexión a tu base de datos MongoDB
 const mongoURI = 'mongodb://localhost:27017/PORTFOLIO';
-
-// Función para conectar a MongoDB
+//Mongoose Connection/ Función para conectar a MongoDB
 const connectDb = async () => {
   try {
     await mongoose.connect(mongoURI, {
@@ -19,8 +16,7 @@ const connectDb = async () => {
     console.log('Conectado a MongoDB');
   } catch (err) {
     console.error('Error al conectar a MongoDB:', err);
-    process.exit(1); // Termina el proceso en caso de error
+    process.exit(1); //In case of error the process is terminated/ Termina el proceso en caso de error
   }
 };
-
 module.exports = connectDb;

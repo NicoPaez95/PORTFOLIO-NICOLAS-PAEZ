@@ -1,7 +1,10 @@
 
-//educationController.js
+/*/backend/controllers/educationController.js*/
+
+/*This script handles the logic of the contact sheet/formulario de contacto/Este script maneja la lógica de la hoja de contacto/formulario de contacto*/
 const { Education ,Language} = require('../models/model'); // Asegúrate de importar el modelo correcto
 
+/*GET EDUCATION/OBTENER EDUCACIÓN*/
 exports.getEducation = async (req, res) => {
   try {
     const lang = req.query.lang || 'es'; // Idioma por defecto: español

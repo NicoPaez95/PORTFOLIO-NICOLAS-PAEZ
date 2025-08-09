@@ -1,7 +1,7 @@
-// seed.js
+//backend/models/seed.js
+//Script that loads data into the database/Script que carga los datos en la base de datos
 const mongoose = require('mongoose');
 const { Index, Education, Skill, Aboutme, Language, Projects, Contact, Picture } = require('./model');
-
 mongoose.connect('mongodb://localhost:27017/PORTFOLIO', {
   useNewUrlParser: true,
   useUnifiedTopology: true,
@@ -9,7 +9,7 @@ mongoose.connect('mongodb://localhost:27017/PORTFOLIO', {
   .then(() => console.log('Conexión a la base de datos exitosa'))
   .catch((error) => console.log('Error al conectar a la base de datos', error));
 
-// Estructura de traducciones reorganizada por secciones
+//Structure of translations/ Estructura de traducciones reorganizada por secciones
 const translations = {
   index: {
     intro: {
@@ -150,8 +150,7 @@ const translations = {
 
   }
 };
-
-// Datos estructurados por colección
+// Data structured by collection/Datos estructurados por colección
 const databaseData = {
   languages: [
     { code: 'es', flag: '/img/flags/ES-F.svg' },
@@ -307,10 +306,10 @@ const databaseData = {
 
 
 };
-
+//Function to insert data Función para insertar datos
 const seedDatabase = async () => {
   try {
-    // Limpiar colecciones
+    // Clean colectionsLimpiar colecciones
     await Promise.all([
       Index.deleteMany(),
       Education.deleteMany(),
@@ -323,7 +322,7 @@ const seedDatabase = async () => {
 
     ]);
 
-    // Insertar datos
+    //Data to Insert/ Insertar datos
     await Promise.all([
       Index.create(databaseData.index),
       Education.create(databaseData.education),

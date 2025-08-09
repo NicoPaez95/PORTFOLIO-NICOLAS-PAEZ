@@ -1,8 +1,9 @@
+/*./frontend/public/css/main.css*/
 @import "tailwindcss";
 
 @layer base {
   :root {
-    /* ==== COLORES BASE ==== */
+    /* ==== BASE COLORS/COLORES BASE ==== */
     --blue-deep: oklch(0.6 0.1 240);
     --blue-neon: oklch(0.75 0.25 250);
     --purple-deep: oklch(0.8 0.2 340);
@@ -13,50 +14,40 @@
     --gray-700: oklch(37.3% 0.034 259.733);
     --color-cyan-950: oklch(30.2% 0.056 229.695);
 
-    /* ==== COLORES PERSONALIZADOS ==== */
+    /* ====CUSTOM COLORS/ COLORES PERSONALIZADOS ==== */
     --card-prin: oklch(29.3% 0.066 243.157);
-
     /*--blue-green: oklch(0.5 0.16 220);
     --blue-black: oklch(0.4 0.14 210);*/
     --blue-green: oklch(0.58 0.18 220);
     /*--blue-black: oklch(0.44 0.15 210);*/   
-
    --blue-sky: oklch(0.74 0.16 232);
     --blue-deep-sup: oklch(0.60 0.14 238); 
-
     --card-gradient:linear-gradient(var(--blue-sky) 20%, var(--blue-deep-sup) 80%);
 
-    /* ==== PALETA FUTURISTA ==== */
+    /* ====FUTURISTIC PALETTE/ PALETA FUTURISTA ==== */
     --blue-prin-osc: oklch(29.07% 0.15 251.40);
     --blue-prin-medio: oklch(39.35% 0.18 243.47);
     --blue-prin-mclaro: oklch(62% 0.18 236.32 / 0.75);
-
-
-    /*--blue-prin-mclaro: oklch(49.94% 0.22 236.32);aqui modificar*/
     --neon-cyan-glow: oklch(92% 0.28 205);
     --cyan-800:oklch(45% 0.085 224.283);
     --cyan-400:oklch(78.9% 0.154 211.53);
     --cyan-500:oklch(71.5% 0.143 215.221);
 
-    /* ==== GRADIENTES ==== */
+    /* ====GRADIENTS/ GRADIENTES ==== */
     --bg-card-hover: linear-gradient(var(--blue-sky) 20%, var(--blue-deep-sup) 80%);
-    --bg-gradient:radial-gradient(oklch(0.60 0.18 220) 20% ,oklch(0.56 0.16 232) 80%);     
-
+    --bg-gradient:radial-gradient(oklch(0.60 0.18 220) 20% ,oklch(0.56 0.16 232) 80%); 
+    --header-gradient: radial-gradient( oklch(0.74 0.16 232) 20%, oklch(0.50 0.14 238) 80%);
+    --header-gradient-hover: radial-gradient(var(--blue-sky-hover) 20%, var(--blue-deep-sup-hover) 80%);    
+    /* ==== BORDERS/ BORDES ==== */
     --bg-border:oklch(80% 0.28 205);
     --bg-border-2:oklch(87.027% 0.26701 145.695);
-
-    --header-gradient: radial-gradient( oklch(0.74 0.16 232) 20%, oklch(0.50 0.14 238) 80%);
-
-
-    --header-gradient-hover: radial-gradient(var(--blue-sky-hover) 20%, var(--blue-deep-sup-hover) 80%);
-
-    /* ==== TIPOGRAFÍA ==== */
+    /* ====TYPOGRAPHY/ TIPOGRAFÍA ==== */
     --font-size-titleprin: clamp(2rem, 4vw, 3.5rem);
     --font-size-titletop: clamp(1.25rem, 2vw, 1.75rem);
     --nav-link-size: clamp(1rem, 1.25vw, 1.25rem);
   }
 
-  /* BREAKPOINTS ESTRATÉGICOS */
+  /*STRATEGY BREAKPOINTS/BREAKPOINTS ESTRATÉGICOS */
   @media (min-width: 1920px) {
     :root {
       --sidebar-width: 320px;
@@ -79,36 +70,31 @@
 
 @layer components {
 
-  /* COMPONENTES REUTILIZABLES */
+  /* ==== REUSABLE COMPONENTS / COMPONENTES REUTILIZABLES ==== */
 
-  
-
-
+  /*MAIN BACKGROUND/FONDO PRINCIPAL */
   .bg-theme {
     background: var(--bg-gradient);
   }
-
-  /* NAVEGACIÓN VERTICAL */
-
-.bg-a {
-  background:var(--header-gradient) ;
-    width: var(--sidebar-width, 220px);
-  height: 100vh;
-  border-right: 1px solid var(--blue-prin-osc);
-    box-shadow:
-      4px 0 20px oklch(0% 0 0 / 0.3),
-      inset -8px 0 16px var(--gray-700);
-    position: fixed;
-    top: 0;
-    left: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    z-index: 10;
-    overflow: hidden;
-}
-
-
+  /*VERTICAL NAVIGATION/NAVEGACIÓN VERTICAL */
+  .bg-a {
+    background:var(--header-gradient) ;
+      width: var(--sidebar-width, 220px);
+    height: 100vh;
+    border-right: 1px solid var(--blue-prin-osc);
+      box-shadow:
+        4px 0 20px oklch(0% 0 0 / 0.3),
+        inset -8px 0 16px var(--gray-700);
+      position: fixed;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10;
+      overflow: hidden;
+  }
+  /*HEADER/CABECERA */
   .bg-header {
     background: var(--header-gradient);
     width: var(--sidebar-width, 220px);
@@ -169,30 +155,18 @@
       }
     }
   }
-
-  /* EFECTOS DE ALTA GAMA */
+  /* SHADOW EFFECTS/EFECTOS DE SOMBRAS */
   .titleprin {
     text-shadow:
       0 0 12px var(--neon-cyan-glow),
       0 0 24px oklch(90% 0.3 205 / 0.4);
     font-size: var(--font-size-titleprin);
   }
-
-  /* TARJETA ADICIONAL */
+  /*MAIN ADDITIONAL CARD/TARJETA ADICIONAL PRINCIPAL */
   .bg-card-at-pr {
     background-color: rgba(39, 39, 42, 0.1);
   }
-
-
-
-
-
-
-
-
-
-
-
+  /*ADDITIONAL CARD/TARJETA ADICIONAL */
   .bg-card-at {
     background-image: var(--card-gradient);
     border: 0.3rem solid var(--color-cyan-950);
@@ -203,9 +177,6 @@
     transition: all 0.4s ease;
     backdrop-filter: blur(2px); /* para glassmorphism */
     opacity: 0.9;
-
-
-
     &:hover {
      filter: brightness(1.2) saturate(1.1);
      transform:scale(1.03);
@@ -214,37 +185,32 @@
   
     }
   }
-
-
 /*---------------------------------------------------------------------------------------------------*/
-
-/*skills*/	
+/*SKILL CARD/ TARJETA DE HABILIDADES */
 .bg-card-skills {
     transition: transform 0.3s ease;
      &:hover {
       transform: scale(1.1);
     }
 }
-
+/*SKILL CARD COLORS/ COLORES DE TARJETA DE HABILIDADES*/	
 .tarjeta-color-skills {
   background-image:var(--bg-border);
   box-shadow: 10px 14px 20px #01a1ec;
   position: relative;
   overflow: hidden;
   border-radius: 10px;
-   transition: all 0.4s ease;
-  
-
+  transition: all 0.4s ease;
   &::before{ content: '';
   position: absolute;
   top: 50%;
   left: 50%;
   height: 150%;
   width: 150%;
- background-image: conic-gradient(from 0deg, #00ffff 0deg, #05ffea 90deg, #10dbdb 180deg, transparent 270deg);
+  background-image: conic-gradient(from 0deg, #00ffff 0deg, #05ffea 90deg, #10dbdb 180deg, transparent 270deg);
   transform: translate(-50%, -50%);
   z-index: 0;
-    filter: blur(2px) brightness(1.2);
+  filter: blur(2px) brightness(1.2);
   opacity: 0.6;}
   &::after{  content: '';
   position: absolute;
@@ -258,21 +224,16 @@
   transform: translate(-50%, -50%);
   z-index: 1;}
 }
-
-/* EFECTOS DE ANIMACIÓN */
+/* ANIMATION EFFECTS/EFECTOS DE ANIMACIÓN */
 .tarjeta-effects-skills::before {
   animation: rotar 6s linear infinite;
 }
-
-
-/* DIMENSIONES */
-
+/*DIMENSIONS/ DIMENSIONES */
 .tarjeta-dimension-skills {
   aspect-ratio: 4/5;
   width: 100%;
   border-radius: 10%;
 }
-
 .tarjeta-position-skills{
   position: relative;
   display: flex;
@@ -280,10 +241,8 @@
   align-items: center;
   overflow: hidden;
 }
-
 /*---------------------------------------------------------------------------------------------------*/
-/*EDUCATION*/
-/*EDUCATION*/
+/*EDUCATION/EDUCACION*/
 .tarjeta-color-education {
   background-color:var(--bg-border);
   position: relative;
@@ -291,18 +250,13 @@
    border-radius: 10px;
    transition: all 0.4s ease;
    z-index:0;
-
       &:hover {
       background-color:var(--cyan-400);
       transform:translateY(-8px) scale(1.03);
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
 }
-
-
-
 }
-
-
+/* ANIMATION EFFECTS/EFECTOS DE ANIMACIÓN */
 .tarjeta-color-education::before {
   content: '';
   position: absolute;
@@ -314,9 +268,8 @@
   transform: translate(-50%, -50%);
   opacity: 0.6;
   z-index: 0;
-
-  
 }
+/*EDUCATION CARD COLORS/ COLORES DE TARJETA DE EDUCACION*/
 .tarjeta-color-education::after {
   content: '';
   position: absolute;
@@ -327,15 +280,12 @@
   background-image:var(--card-gradient);
   transform: translate(-50%, -50%);
   z-index: 1;
-
   border-radius: 10px; /* opcional */
   transition: all 0.4s ease;
   backdrop-filter: blur(2px); /* para glassmorphism */
   opacity: 0.9;
-
-
 }
-
+/* HOVER EDUCATION CARD COLORS/ COLORES DE TARJETA DE EDUCACION HOVER */
 .tarjeta-color-education:hover::after {
   filter: brightness(1.2) saturate(1.1);
   backdrop-filter: blur(5px);
@@ -344,26 +294,19 @@
 
 }
 
-/* EFECTOS DE ANIMACIÓN */
-
+/*ANIMATION EFFECTS/ EFECTOS DE ANIMACIÓN */
 .tarjeta-effects-education::before{
   animation: rotar 11s linear infinite;
 }
-
 @keyframes rotar {
-
-
 from {
   transform:translate(-50%, -50%) rotate(0deg);
     opacity: 0.4;
-
 }
 to {
   transform:translate(-50%, -50%) rotate(360deg);
     opacity: 0.7;
 }
-
-    
   /*0%, 100% {
     box-shadow: 0 0 5px #5eb3ff;
     opacity: 0.8;
@@ -379,18 +322,14 @@ to {
 
 
 }
-
-
-
-
+/*DIMENSIONS/ DIMENSIONES */
 .tarjeta-dimension-education {
   aspect-ratio:4/1;
   width: 110%;
   height: 110%;
 }
-
+/*CONTENT/ CONTENIDO */
 .tarjeta-contenido-education-position{
-
   position: absolute; /* o relative/fixed */
   left: 50%;
   top: 50%;
@@ -398,82 +337,61 @@ to {
   text-align: center;
 
 } 
-
-/*HOVER
-
-/* HOVER */
+/* HOVER CARD/ TARJETA HOVER */
 .tarjeta:hover {
   background: var(--bg-card-hover);
   transform: translateY(-8px) scale(1.03);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
 }
-
-
-
-
-
-/*EDUCATION*/
-
-
-
+/*LANGUAGE EDUCATION CARD/ TARJETA DE EDUCACION EN LENGUAJE */
   .bg-card-language {
     transition: transform 0.3s ease;
-
     &:hover {
       transform: scale(1.5);
     }
   }
 
-/* Nuevo estilo para el contenido (z-index mayor) */
+/* EDUCATION CARD CONTENT/ CONTENIDO DE TARJETA DE EDUCACION */
 .tarjeta-contenido-education {
     position: relative;  /* Necesario para que funcione z-index */
     z-index: 2;         /* Mayor que el ::after (z-index: 1) */
     padding: 1rem;      /* Opcional: para mejor espaciado */
 }
-
-
-
-  /* CONTENEDOR GENERAL */
-  .contenedor {
+/* GENERAL CONTAINER/ CONTENEDOR GENERAL */
+.contenedor {
     height: 100vh;
     width: 100vw;
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-
-  .cont {
+}
+.cont {
     display: flex;
-  }
-
-
-
-  /* FUENTES Y STROKES */
-  .text-stroke {
+}
+/*FONTS AND STROKES/ FUENTES Y STROKES */
+.text-stroke {
     text-shadow:
       0 0 12px var(--neon-cyan-glow),
       0 0 24px oklch(90% 0.3 205 / 0.4);
-  }
-
-  .name-text-stroke {
+}
+/*NAME TEXT STROKES/ NOMBRES DE STROKES DE TEXTO */
+.name-text-stroke {
     text-shadow:
       0 0 12px #22d3ee,
       0 0 24px oklch(90% 0.3 205 / 0.4);
   }
 
-  /* VISTAS */
-  .main-offset {
+  /*VIEWS/VISTAS */
+.main-offset {
     margin-left: var(--sidebar-width);
   }
-
   /* SWIPER (Projects.ejs) */
-
     .slide-info-panel {
       position: absolute;
-      bottom: -100px; /* Inicialmente oculto */
+      bottom: -100px; /*Initially hidden/ Inicialmente oculto */
       left: 0;
       right: 0;
-      height: 100px; /* Altura del panel de información */
+      height: 100px; /* Height of the Information panel/ Altura del panel de información */
       background: rgb(66, 66, 66);
       opacity: 0.9;
       color: white;
@@ -493,11 +411,9 @@ to {
     margin: 0 auto;
     max-width: 99%;
     width: 99%;
-
     .swiper-slide {
       position: relative;
       background: #000;
-
       img {
         width: 100%;
         height: 100%;
@@ -510,12 +426,10 @@ to {
         img {
           opacity: 1;
         }
-
         .slide-content {
           bottom: 0;
         }
       }
-
       .slide-content {
         position: absolute;
         bottom: -100%;
@@ -529,25 +443,20 @@ to {
       }
     }
   }
-
-  /* RESPONSIVIDAD */
+  /* RESPONSIVE/RESPONSIVIDAD */
   @media (max-width: 768px) {
     .swiper {
       height: 250px;
-
       .slide-content {
         padding: 10px;
-
         h3 {
           font-size: 1rem;
         }
-
         p {
           font-size: 0.875rem;
         }
       }
     }
-
     .bg-header {
       box-shadow: none;
 
@@ -557,33 +466,28 @@ to {
       }
     }
   }
-
   @media (max-width: 480px) {
     .bg-header {
       height: auto;
       position: relative;
     }
-
     .nav-menu {
       flex-direction: row;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
     }
   }
-
-  /* ANIMACIONES PERSONALIZADAS */
+  /*CUSTOMS ANIMATIONS/ANIMACIONES PERSONALIZADAS */
   @keyframes fadeIn {
     from {
       opacity: 0;
       transform: translateY(20px);
     }
-
     to {
       opacity: 1;
       transform: translateY(0);
     }
   }
-
   .fade-in {
     animation: fadeIn 0.8s ease-out;
   }

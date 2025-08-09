@@ -1,15 +1,11 @@
 
-//contactRoutes.js
+/* backend/routes/contactRoutes.js */
+/*This script handles contact sheet paths/Este script maneja las rutas de la hoja de contacto*/
 const express = require('express');
 const router = express.Router();
 const contactController = require('../controllers/contactController');
-
-// Renderizar formulario de contacto
 router.get('/', contactController.renderContactMe);
-
-// Manejar envío del formulario
+// Path to submit the form/Ruta para enviar el formulario/
 router.post('/', contactController.handleFormSubmission);
-
-
 
 module.exports = router;

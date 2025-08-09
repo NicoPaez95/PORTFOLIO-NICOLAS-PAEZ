@@ -1,8 +1,8 @@
 
-// model.js
+//backend/models/model.js
+//Script to create the database model/Script para crear el modelo de la base de datos
 const mongoose = require("mongoose");
-
-// Esquema para Index
+//Index Schema/ Esquema para Index
 const indexSchema = new mongoose.Schema({
   INDEXJS: {
     INTRO: {
@@ -52,7 +52,7 @@ const indexSchema = new mongoose.Schema({
   }
 });
 
-// Esquema para Educación
+//Education Schema/ Esquema para Educación
 const educationSchema = new mongoose.Schema({
   title: {
     es: { type: String, required: true },
@@ -82,7 +82,7 @@ const educationSchema = new mongoose.Schema({
   }
 });
 
-// Esquema para Habilidades
+//Skill Schema/ Esquema para Habilidades
 const skillSchema = new mongoose.Schema({
   DATA: {
     title: {
@@ -110,7 +110,7 @@ const skillSchema = new mongoose.Schema({
   }
 });
 
-// Esquema para Sobre Mí
+// About Me Schema/ Esquema para Sobre Mí
 const aboutMeSchema = new mongoose.Schema({
   title: {
     es: { type: String, required: true },
@@ -130,7 +130,7 @@ const aboutMeSchema = new mongoose.Schema({
   }
 });
 
-// Esquema para Proyectos
+// Projects Schema/ Esquema para Proyectos
 const projectsSchema = new mongoose.Schema({
   title: {
     es: { type: String, required: true },
@@ -193,7 +193,7 @@ fields:{
 }
 });
 
-// Esquema para Idiomas
+//Language Schema/ Esquema para Idiomas
 const languageSchema = new mongoose.Schema({
   code: { type: String, required: true, unique: true },
   flag: { type: String, required: true }
@@ -202,7 +202,7 @@ const pictureSchema = new mongoose.Schema({
 imageUrl: { type: String, required: true }
 });
 
-// Creación de modelos
+//Model Creation/ Creación de modelos
 const Index = mongoose.model("INDEX", indexSchema);
 const Education = mongoose.model("EDUCATION", educationSchema);
 const Skill = mongoose.model("SKILL", skillSchema);

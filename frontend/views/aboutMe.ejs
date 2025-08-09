@@ -1,97 +1,70 @@
-<!--aboutMe.ejs-->
 <!DOCTYPE html>
 <html lang="<%= lang %>">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>
-    <%= title %>
-  </title>
+  <title><%= title %></title>
   <link href="/css/output.css" rel="stylesheet">
-
   <style>
     @keyframes slideup {
-      0% {
-        transform: translateY(0%);
-      }
-
-      33% {
-        transform: translateY(-100%);
-      }
-
-      66% {
-        transform: translateY(-200%);
-      }
-
-      100% {
-        transform: translateY(-300%);
-      }
+      0% { transform: translateY(0%); }
+      33% { transform: translateY(-100%); }
+      66% { transform: translateY(-200%); }
+      100% { transform: translateY(-300%); }
     }
-
-    .animate-slideup {
-      animation: slideup 6s infinite steps(3);
-    }
+    .animate-slideup { animation: slideup 6s infinite steps(3); }
+    
+    /* Añadimos esto para controlar el overflow */
+    html, body { overflow-y: hidden; }
+    body { display: flex; flex-direction: column; height: 100vh; }
+    main { flex: 1; overflow-y: auto; }
   </style>
-
 </head>
 
 <body class="bg-theme text-gray-900">
-  <!-- Botón de Volver -->
-  <header>
-    <div class=" mx-auto mt-auto px-4 py-4">
+  <!--Back Button/ Botón de Volver -->
+  <header class="flex-none">
+    <div class="mx-auto px-4 py-4">
       <%- include('partials/volver') %>
     </div>
   </header>
 
-  <!-- Íconos de idioma flotando en la esquina superior derecha -->
-      <div class="absolute top-4 right-4 z-50 flex space-x-2">
-        <% languages.forEach(language=> { %>
-          <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110 w-19">
-            <img src="<%= language.flag %>" alt="<%= language.code.toUpperCase() %>"
-              class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
-              title="<%= language.code === 'es' ? 'Español' : 'English' %>">
-          </a>
-          <% }); %>
-      </div>
+  <!--language icons/ Íconos de idioma -->
+  <div class="absolute top-4 right-4 z-50 flex space-x-2">
+    <% languages.forEach(language=> { %>
+      <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110 w-19">
+        <img src="<%= language.flag %>" alt="<%= language.code.toUpperCase() %>"
+          class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
+          title="<%= language.code === 'es' ? 'Español' : 'English' %>">
+      </a>
+    <% }); %>
+  </div>
 
-  <section class="py-16 px-6">
-    <div class="max-w-6xl mx-auto text-center mb-12">
-      <h2 class="text-4xl font-bold titleprin mb-4">
-        <%= title %>
-      </h2>
-      <p class="text-lg p-prin">
-        <%= description%>
-      </p>
+  <main class="flex-1 py-4 px-6">
+    <div class="max-w-6xl mx-auto text-center mb-6">
+      <h2 class="text-3xl font-bold titleprin mb-3"><%= title %></h2>
+      <p class="text-base p-prin"><%= description%></p>
     </div>
 
-
-
-
-
-    <div class=" grid grid-cols-1 lg:grid-cols-2 gap-8">
-      <div class="tarjeta-color-education tarjeta-effects-education p-12 flex  items-start">
-
-
-        <div class="flex items-center tarjeta-contenido-education tarjeta-position-education ">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-6xl mx-auto">
+      <!--Picture Card/ Tarjeta de imagen -->
+      <div class="tarjeta-color-education tarjeta-effects-education p-8 flex items-center justify-center">
+        <div class="flex items-center tarjeta-contenido-education tarjeta-position-education">
           <img src="<%= picture.imageUrl %>" alt="Mi Foto"
-            class=" object-cover rounded-full border-4 border-blue-600 shadow-xl transition duration-700 ease-in-out transform   hover:brightness-120 hover:shadow-blue-400 hover:shadow-2xl">
+            class="w-70 h-70 md:w-90 md:h-90 lg:w-100 lg:h-100 xl:w-110 xl:h-110 2xl:w-180 2xl:h-180  object-cover rounded-full border-4 border-blue-600 shadow-xl transition duration-700 ease-in-out transform hover:brightness-120 hover:shadow-blue-400 hover:shadow-2xl">
         </div>
-
-
       </div>
-      <!-- Descripción personal a la derecha -->
-      <div class="tarjeta-color-education tarjeta-effects-education p-6 rounded-lg shadow-lg  ">
+
+      <!--Description Card/ Tarjeta de descripción (ESTILOS ORIGINALES PRESERVADOS) -->
+      <div class="tarjeta-color-education tarjeta-effects-education p-6 rounded-lg shadow-lg">
         <div class="tarjeta-contenido-education tarjeta-position-education">
-          <h3 class="text-2xl font-semibold subtitle mb-4">
-            <%= mihistoria %>
-          </h3>
-          <p class="text-lg p-prin"><%- mihistoriadesc.replace(/\n/g, '<br>' ) %></p>
+          <h3 class="text-xl font-semibold subtitle mb-3"><%= mihistoria %></h3>
+          <p class="text-sm p-prin"><%- mihistoriadesc.replace(/\n/g, '<br>' ) %></p>
         </div>
       </div>
     </div>
-  </section>
-
+  </main>
 
   <script>
     function changeLanguage(lang) {
@@ -99,15 +72,4 @@
     }
   </script>
 </body>
-
 </html>
-
-<!--<section class="flex items-center justify-center h-64 bg-gray-100">
-  <div class="overflow-hidden h-12 relative">
-    <div class="animate-slideup">
-      <p class="text-2xl font-bold text-gray-800 mb-4"></p>
-      <p class="text-2xl font-bold text-gray-800 mb-4">Siempre entrega su trabajo a tiempo.</p>
-      <p class="text-2xl font-bold text-gray-800 mb-4">Es creativo y responsable.</p>
-    </div>
-  </div>
-</section>-->

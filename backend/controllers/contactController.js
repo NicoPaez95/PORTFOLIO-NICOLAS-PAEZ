@@ -1,8 +1,10 @@
+/* backend/controllers/contactController.js */
+/*This script handles the logic of the contact sheet/formulario de contacto/Este script maneja la lógica de la hoja de contacto/formulario de contacto*/
 require('dotenv').config();
 const { Contact, Language } = require('../models/model');
 const nodemailer = require('nodemailer');
 const { body, validationResult } = require('express-validator');
-
+/*RENDER CONTACT ME/RENDERIZA LA HOJA DE CONTACTO*/
 exports.renderContactMe = async (req, res) => {
   const lang = req.query.lang || 'es';
   try {
@@ -30,13 +32,13 @@ exports.renderContactMe = async (req, res) => {
     res.status(500).send('Error interno');
   }
 };
-
+/*VALIDATE FORM/VALIDA EL FORMULARIO*/
 exports.validateForm = [
   body('name').notEmpty().withMessage('El nombre es obligatorio.').trim().escape(),
   body('email').isEmail().withMessage('El email es inválido.').normalizeEmail().trim(),
   body('message').notEmpty().withMessage('El mensaje es obligatorio.').trim().escape()
 ];
-
+/*HANDLE FORM SUBMISSION/MANEJA EL ENVIO DEL FORMULARIO*/
 exports.handleFormSubmission = [
   ...exports.validateForm,
   async (req, res) => {

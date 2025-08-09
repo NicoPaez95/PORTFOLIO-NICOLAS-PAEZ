@@ -1,5 +1,6 @@
-// models/contactForm.js
-//modelo del formulario
+// backend/models/contactForm.js  
+
+//Forms Model/modelo del formulario
 const mongoose = require('mongoose');
 
 const contactSchema = new mongoose.Schema({

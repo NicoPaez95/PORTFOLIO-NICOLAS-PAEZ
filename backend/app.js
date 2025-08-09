@@ -56,11 +56,9 @@ app.use(session({
   saveUninitialized: true,
   cookie: { secure: process.env.NODE_ENV === 'production' } // Solo en producción
 }));
-
 // Configuración CSRF
 app.use(csrf());
-
-// Middleware para pasar csrfToken a TODAS las vistas
+//Middleware for CSRF// Middleware para pasar csrfToken a TODAS las vistas
 app.use((req, res, next) => {
   res.locals.csrfToken = req.csrfToken();
   next();
@@ -68,32 +66,30 @@ app.use((req, res, next) => {
 
 app.use(express.static(path.join(__dirname, '../frontend/public'))); // Middleware para servir archivos estáticos
 app.use(express.json()); // Para parsear JSON en las solicitudes
-// Middleware para manejar el idioma
+//Middleware for language// Middleware para manejar el idioma
 app.use((req, res, next) => {
   const lang = req.query.lang || "es"; // Defaults to Spanish-Predeterminado a español
-  res.locals.lang = translations[lang]; // Enviar traducciones a las vistas
+  res.locals.lang = translations[lang]; //Sent translations to views/ Enviar traducciones a las vistas
   next();
 });
 
-app.use('/', routes); // Usar las rutas definidas en index.js
+app.use('/', routes); //Use the paths defined in index.js// Usar las rutas definidas en index.js
 
-// Servir archivos de Swiper desde node_modules
+//Serving Swiper files from node_modules/ Servir archivos de Swiper desde node_modules
 app.use('/swiper', express.static(path.join(__dirname, '../node_modules/swiper')));
 
-
-
-// Middleware para manejar rutas no encontradas (404)
+// Middleware to handle routes not found (404)/Middleware para manejar rutas no encontradas (404)
 app.use((req, res, next) => {
   res.status(404).render('404', { title: 'Página No Encontrada' });
 });
 
-// Middleware para manejar errores de servidor (500)
+// Middleware to handle server errors (500)/Middleware para manejar errores de servidor (500)
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).render('500', { title: 'Error del Servidor' });
 });
 
-// Configure the port and start the server-Configurar el puerto y iniciar el servidor
+// Configure the port and start the server/Configurar el puerto y iniciar el servidor
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Servidor funcionando en el puerto ${PORT}`);

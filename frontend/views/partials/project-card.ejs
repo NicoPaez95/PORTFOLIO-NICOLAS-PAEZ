@@ -1,16 +1,16 @@
-<!-- partials/project-card.ejs -->
+<!-- /frontend/views/partials/project-card.ejs -->
+ <!--Project Card/ Tarjeta de proyecto-->
 <div class="bg-card-at shadow-md rounded-xl overflow-hidden flex flex-col h-full">
   <!-- Título del proyecto -->
   <h3 class="text-xl font-bold text-center py-4 px-6 bg-gray-100">
     <%= project.title[lang] %>
   </h3>
-
-  <!-- Imagen principal -->
+  <!--Main Picture/ Imagen principal -->
   <div class="w-full bg-gray-200 flex justify-center items-center" style="height: 200px;">
     <img src="<%= project.imageUrl %>" alt="Proyecto <%= i + 1 %>" class="h-full object-contain p-2" />
   </div>
 
-<!-- Tecnologías por proyecto -->
+<!--Project Technologies/ Tecnologías por proyecto -->
 <% if (project?.technologies?.[lang]) { %>
   <ul class="mt-4 flex gap-4 flex-wrap justify-center px-4">
     <% project.technologies[lang].forEach(skillName => {
@@ -37,8 +37,7 @@
   </ul>
 <% } %>
 
-
-  <!-- Descripción + Challenges + Achievements -->
+  <!-- Description + Description + Challenges + Achievements/ Descripción + Descripción + Desafíos + Logros -->
   <div class="px-6 py-4 flex-grow flex flex-col justify-between">
     <!-- Descripción -->
 <div class="mb-2">
@@ -50,7 +49,7 @@
   </p>
 </div>
 
-    <!-- Challenges -->
+    <!-- Challenges/ Desafíos -->
     <div class="mb-2">
       <h4 class="font-semibold text-sm mb-1">
         <%= labels.challenges[lang] %>
@@ -58,7 +57,7 @@
       <p class="text-gray-700 text-sm"><%= project.challenges[lang][0] %></p>
     </div>
 
-    <!-- Achievements -->
+    <!-- Achievements/ Logros -->
     <div class="mb-4">
       <h4 class="font-semibold text-sm mb-1">
         <%= labels.achievements[lang] %>
@@ -66,7 +65,7 @@
       <p class="text-gray-700 text-sm"><%= project.achievements[lang][0] %></p>
     </div>
 
-    <!-- Botones -->
+    <!-- Botones/Buttons -->
     <div class="text-center mt-auto">
       <a href="/contacto" class="inline-block bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition">
         DEMO

@@ -1,3 +1,4 @@
+<!-- /frontend/views/skills.ejs -->
 <!DOCTYPE html>
 <html lang="<%= lang %>">
 
@@ -10,14 +11,14 @@
 </head>
 
 <body class="bg-theme">
-  <!-- Botón de Volver -->
+  <!--Back Button/ Botón de Volver -->
   <header>
     <div class="mx-auto mt-auto px-4 py-4">
       <%- include('partials/volver') %>
     </div>
   </header>
 
-  <!-- Botones de idioma actualizados -->
+  <!-- Language icons floating in the top right corner/ Íconos de idioma flotando en la esquina superior derecha -->
       <div class="absolute top-4 right-4 z-50 flex space-x-2">
         <% languages.forEach(language=> { %>
           <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110 w-19">
@@ -27,19 +28,16 @@
           </a>
           <% }); %>
       </div>
-
   </div class="">
+
   <!--Main Content/ Contenido principal -->
   <div class="main-container grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5 mx-4 md:mx-5">
-    <!--Write the tailwing styles inside the div/Escribe  los estilos tailwing Dentro del div-->
-
-    <!-- Marco Frontend -->
-    <!-- Marco Frontend -->
+    <!--Frontend Content/ Contenido de Frontend -->
     <div class="bg-card-at p-5 text-center mt-5">
       <div class="text-center mb-[10px]">
         <h2 class="text-2xl font-bold mb-2.5">FRONT-END</h2>
       </div>
-
+      <!--Pictures Grid/ Grilla de imágenes -->
       <div class="grid grid-cols-4 gap-4 justify-items-stretch">
         <% skills.pictures.frontend.forEach(function(iconObj) { const key=Object.keys(iconObj)[0]; const
           src=iconObj[key]; %>
@@ -56,20 +54,17 @@
       </div>
     </div>
 
-
-    <!-- Marco Backend -->
-
+    <!-- Backend Content/ Contenido de Backend -->
     <div class="bg-card-at p-5 text-center mt-5">
       <div class="text-center mb-[10px]">
         <h2 class="text-2xl font-bold mb-2.5">BACKEND</h2>
       </div>
-
+      <!--  Backend Grid/ Grilla de imágenes backend -->
       <div class="grid grid-cols-4 gap-4 justify-items-stretch">
         <% skills.pictures.backend.forEach(function(iconObj) { const key=Object.keys(iconObj)[0]; const
           src=iconObj[key]; %>
           <div class="p-2">
-            <div class="tarjeta-color-skills tarjeta-dimension-skills tarjeta-effects-skills hover:scale-110 hover:animate-pulse">
-              <!-- Capa visible del contenido -->
+            <div class="tarjeta-color-skills tarjeta-dimension-skills tarjeta-effects-skills hover:scale-110 hover:animate-pulse">-->
               <div class="contenido relative z-10 w-full h-full flex items-center justify-center">
                 <img src="<%= src %>" alt="<%= key %>"
                   class="max-w-[80%] max-h-[80%] object-contain transition-transform duration-300 " />
@@ -79,12 +74,12 @@
           <% }); %>
       </div>
     </div>
-    <!-- Marco Generales -->
+    <!-- General Content/ Contenido general -->
     <div class="bg-card-at p-5 text-center col-span-2 mt-5 px-4 md:px-8 max-w-[1000px] mx-auto">
       <div class="text-center mb-[10px]">
         <h2 class="text-2xl font-bold mb-2.5">GENERALES</h2>
       </div>
-
+      <!-- General Grid/ Grilla de imágenes general -->
       <div class="flex justify-center ">
         <div class="grid grid-cols-4 gap-4 justify-items-stretch max-w-[700px] w-full">
              <% skills.pictures.general.forEach(function(iconObj) { const key=Object.keys(iconObj)[0]; const
@@ -102,7 +97,7 @@
       </div>
     </div>
 
-
+<!--Language Change Button/ Botón de Cambio de Idioma -->
     <script>
       function changeLanguage(lang) {
         window.location.href = `?lang=${lang}`;
