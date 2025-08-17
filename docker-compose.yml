@@ -5,7 +5,6 @@ networks:
     driver: bridge
 
 services:
-  # Nodos de MongoDB
   mongo1:
     image: mongo:7
     container_name: mongo1
@@ -16,10 +15,16 @@ services:
       - 27017:27017
     volumes:
       - ./mongo-replica/mongo1:/data/db
+      - ./mongo-replica/keyfile:/etc/mongo/keyfile
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
       MONGO_INITDB_ROOT_PASSWORD: example
-    command: ["--replSet", "rs0"]
+    command: 
+      - --replSet
+      - rs0
+      - --keyFile
+      - /etc/mongo/keyfile
+      - --auth
 
   mongo2:
     image: mongo:7
@@ -31,10 +36,16 @@ services:
       - 27018:27017
     volumes:
       - ./mongo-replica/mongo2:/data/db
+      - ./mongo-replica/keyfile:/etc/mongo/keyfile
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
       MONGO_INITDB_ROOT_PASSWORD: example
-    command: ["--replSet", "rs0"]
+    command: 
+      - --replSet
+      - rs0
+      - --keyFile
+      - /etc/mongo/keyfile
+      - --auth
 
   mongo3:
     image: mongo:7
@@ -46,23 +57,13 @@ services:
       - 27019:27017
     volumes:
       - ./mongo-replica/mongo3:/data/db
+      - ./mongo-replica/keyfile:/etc/mongo/keyfile
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
       MONGO_INITDB_ROOT_PASSWORD: example
-    command: ["--replSet", "rs0"]
-
-  # Servicio Node.js (tu app backend)
-  backend:
-    build: ./portfolio/backend
-    container_name: portfolio-backend
-    restart: always
-    networks:
-      - mongo-net
-    ports:
-      - 5000:5000
-    environment:
-      MONGO_URI: "mongodb://root:example@mongo1:27017,mongo2:27017,mongo3:27017/PORTFOLIO?replicaSet=rs0&authSource=admin"
-    depends_on:
-      - mongo1
-      - mongo2
-      - mongo3
+    command: 
+      - --replSet
+      - rs0
+      - --keyFile
+      - /etc/mongo/keyfile
+      - --auth
