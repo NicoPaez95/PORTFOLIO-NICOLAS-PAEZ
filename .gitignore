@@ -1,4 +1,6 @@
 node_modules
 *.env
 *.txt
-
+*.dead-code-report.html
+*.check-clean.js
+*.eslintrc.json

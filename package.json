@@ -27,10 +27,13 @@
     "tailwindcss": "^4.1.2"
   },
   "devDependencies": {
+    "chalk": "^4.1.2",
     "concurrently": "^9.1.2",
     "depcheck": "^1.4.7",
     "eslint": "^9.33.0",
     "eslint-plugin-unused-imports": "^4.1.4",
-    "knip": "^5.62.0"
+    "fs-extra": "^11.3.1",
+    "knip": "^5.62.0",
+    "unimported": "^1.31.0"
   }
 }
