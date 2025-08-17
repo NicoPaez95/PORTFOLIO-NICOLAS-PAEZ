@@ -7,4 +7,7 @@ services:
       - 27017:27017
     volumes:
       - ./mongo-data:/data/db
+<<<<<<< HEAD
 
+=======
+>>>>>>> 6ac96fd62e56945872eaee9d5e1632e642289531
