@@ -342,5 +342,5 @@ const seedDatabase = async () => {
     mongoose.connection.close();
   }
 };
-
+//Run seed
 seedDatabase();
