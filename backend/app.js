@@ -91,6 +91,9 @@ app.use((err, req, res, next) => {
 
 // Configure the port and start the server/Configurar el puerto y iniciar el servidor
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Servidor funcionando en el puerto ${PORT}`);
+const HOST = "0.0.0.0";
+
+app.listen(PORT, HOST, () => {
+  console.log(`Servidor funcionando en http://${HOST}:${PORT}`);
 });
+
