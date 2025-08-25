@@ -1,38 +1,10 @@
 <!-- /frontend/views/partials/nav.ejs -->
- <!-- Navigation bar/ Barra de navegación -->
-<nav class="bg-header">
-  <div class="nav-container">
-    <ul class="flex flex-col sm:space-y-4 md:space-y-6 lg:space-y-3.5 xl:space-y-8 text-2xl [&>li>a]:rounded-lg [&>li>a]:px-11 [&>li>a]:py-8 [&>li>a]:block">
-      <li>
-        <a href="/" class="nav-link" data-initial="H">
-          <span class="desktop-text"><%= nav.home[lang] %></span>
-        </a>
-      </li>
-      <li>
-        <a href="/education" class="nav-link" data-initial="E">
-          <span class="desktop-text"><%= nav.education[lang] %></span>
-        </a>
-      </li>
-      <li>
-        <a href="/projects" class="nav-link" data-initial="P">
-          <span class="desktop-text"><%= nav.projects[lang] %></span>
-        </a>
-      </li>
-      <li>  
-        <a href="/skills" class="nav-link" data-initial="S">
-          <span class="desktop-text"><%= nav.skills[lang] %></span>
-        </a>
-      </li>
-      <li>
-        <a href="/aboutme" class="nav-link" data-initial="A">
-          <span class="desktop-text"><%= nav.about[lang] %></span>
-        </a>
-      </li>
-      <li>
-        <a href="/contact" class="nav-link" data-initial="C">
-          <span class="desktop-text"><%= nav.contact[lang] %></span>
-        </a>
-      </li>
-    </ul>
-  </div>
-</nav>
+<!-- Navigation bar/ Barra de navegación -->
+<ul>
+    <li><a href="/">Inicio</a></li>
+    <li><a href="/education">Educación</a></li>
+    <li><a href="/projects">Proyectos</a></li>
+    <li><a href="/skills">Habilidades</a></li>
+    <li><a href="/aboutme">Acerca de</a></li>
+    <li><a href="/contact">Contacto</a></li>
+</ul>

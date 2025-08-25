@@ -4,3 +4,7 @@ node_modules
 *.dead-code-report.html
 *.check-clean.js
 *.eslintrc.json
+provisorio.ejs
+provisorio.css
+dead-code-report.html
+style-provisorio.css

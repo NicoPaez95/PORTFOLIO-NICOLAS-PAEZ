@@ -28,17 +28,15 @@
           </a>
           <% }); %>
       </div>
-  </div class="">
-
   <!--Main Content/ Contenido principal -->
-  <div class="main-container grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5 mx-4 md:mx-5">
+  <div class="main-container grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 gap-3 md:gap-5 mx-4 md:mx-5">
     <!--Frontend Content/ Contenido de Frontend -->
     <div class="bg-card-at p-5 text-center mt-5">
       <div class="text-center mb-[10px]">
         <h2 class="text-2xl font-bold mb-2.5">FRONT-END</h2>
       </div>
       <!--Pictures Grid/ Grilla de imágenes -->
-      <div class="grid grid-cols-4 gap-4 justify-items-stretch">
+      <div class="grid grid-cols-3  gap-4 justify-items-stretch">
         <% skills.pictures.frontend.forEach(function(iconObj) { const key=Object.keys(iconObj)[0]; const
           src=iconObj[key]; %>
           <div class="p-2">
@@ -56,11 +54,13 @@
 
     <!-- Backend Content/ Contenido de Backend -->
     <div class="bg-card-at p-5 text-center mt-5">
+
+
       <div class="text-center mb-[10px]">
         <h2 class="text-2xl font-bold mb-2.5">BACKEND</h2>
       </div>
       <!--  Backend Grid/ Grilla de imágenes backend -->
-      <div class="grid grid-cols-4 gap-4 justify-items-stretch">
+      <div class="grid grid-cols-3 gap-4 justify-items-stretch">
         <% skills.pictures.backend.forEach(function(iconObj) { const key=Object.keys(iconObj)[0]; const
           src=iconObj[key]; %>
           <div class="p-2">
@@ -74,14 +74,15 @@
           <% }); %>
       </div>
     </div>
-    <!-- General Content/ Contenido general -->
+
+        <!-- General Content/ Contenido general -->
     <div class="bg-card-at p-5 text-center col-span-2 mt-5 px-4 md:px-8 max-w-[1000px] mx-auto">
       <div class="text-center mb-[10px]">
         <h2 class="text-2xl font-bold mb-2.5">GENERALES</h2>
       </div>
       <!-- General Grid/ Grilla de imágenes general -->
       <div class="flex justify-center ">
-        <div class="grid grid-cols-4 gap-4 justify-items-stretch max-w-[700px] w-full">
+        <div class="grid grid-cols-3 gap-4 justify-items-stretch max-w-[1000px] w-full">
              <% skills.pictures.general.forEach(function(iconObj) { const key=Object.keys(iconObj)[0]; const
             src=iconObj[key]; %>
             <div class="p-2">
@@ -96,6 +97,8 @@
         </div>
       </div>
     </div>
+  </div>
+
 
 <!--Language Change Button/ Botón de Cambio de Idioma -->
     <script>

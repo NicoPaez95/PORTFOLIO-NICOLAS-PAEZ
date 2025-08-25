@@ -1,89 +1,506 @@
-<!-- /frontend/views/education.ejs -->
 <!DOCTYPE html>
-<html lang="<%= lang %>">
+<html lang="es">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="/css/output.css" rel="stylesheet">
-  <title>
-    <%= title %>
-  </title>
+  <title>Educación</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --blue-prin-mclaro: #0ea5e9;
+      --neon-cyan-glow: #06b6d4;
+      --nav-link-size: 1.5rem;
+      --header-bg: #1e293b;
+      --header-hover: #334155;
+      --bg-border: #0ea5e9;
+      --cyan-400: #06b6d4;
+      --blue-sky: #0ea5e9;
+      --blue-deep-sup: #1e293b;
+      --card-gradient: linear-gradient(#0ea5e9 20%, #1e293b 80%);
+      --card-bg: rgba(30, 41, 59, 0.7);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      min-height: 100vh;
+      padding-bottom: 20px;
+    }
+
+    /* Estructura principal */
+    .main-container {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Cabecera con botón hamburguesa */
+    .header-mobile {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(30, 41, 59, 0.95);
+      padding: 15px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    #hamburger-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.2);
+      border: 2px solid var(--neon-cyan-glow);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+      transition: all 0.3s ease;
+    }
+
+    #hamburger-btn:hover {
+      background: rgba(56, 189, 248, 0.3);
+      transform: scale(1.05);
+    }
+
+    /* Contenido principal */
+    .content {
+      flex: 1;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Títulos y textos */
+    .section-title {
+      color: #38bdf8;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+    }
+
+    .titleprin {
+      color: #38bdf8;
+      text-align: center;
+      margin-bottom: 15px;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+    }
+
+    .p-prin {
+      line-height: 1.6;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    /* Navegación para desktop */
+    .desktop-nav {
+      display: none;
+    }
+
+    /* Navegación para móviles (oculta inicialmente) */
+    .mobile-nav {
+      display: none;
+      background: var(--header-bg);
+      width: 100%;
+      padding: 20px 0;
+      box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.3);
+      order: 3;
+      /* Esto lo coloca después del contenido en el flujo */
+    }
+
+    .mobile-nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-nav a {
+      display: block;
+      padding: 15px 20px;
+      color: white;
+      text-decoration: none;
+      text-align: center;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      border-radius: 5px;
+      margin: 0 10px;
+    }
+
+    .mobile-nav a:hover {
+      background: var(--blue-prin-mclaro);
+      box-shadow: 0 0 12px var(--neon-cyan-glow);
+    }
+
+    /* Selector de idioma */
+    .language-selector {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 50;
+      display: flex;
+      gap: 10px;
+    }
+
+    .language-selector a {
+      transition: all 0.3s ease;
+    }
+
+    .language-selector a:hover {
+      opacity: 0.75;
+      transform: scale(1.1);
+    }
+
+    .language-selector img {
+      width: 30px;
+      height: 20px;
+      border: 2px solid transparent;
+    }
+
+    .language-selector img.active {
+      border-color: var(--blue-prin-mclaro);
+      border-radius: 2px;
+    }
+
+    /* Botón volver */
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      color: #38bdf8;
+      text-decoration: none;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+      color: var(--neon-cyan-glow);
+      transform: translateX(-5px);
+    }
+
+    /* Tarjetas de educación */
+    .education-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .education-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      transition: all 0.4s ease;
+      z-index: 0;
+      padding: 2px;
+      background-color:var(--header-bg);
+      /* Espacio para el borde animado */
+      /*background-image: var(--card-bg);*/
+      /* Fondo principal de la tarjeta */
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .education-card::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      height: 150%;
+      width: 150%;
+    
+      background-image: conic-gradient(from 0deg, #00ffff 0deg, #05ffea 90deg, #10dbdb 180deg, transparent 270deg);
+      transform: translate(-50%, -50%);
+      opacity: 0.6;
+      z-index: -1;
+      animation: rotar 11s linear infinite;
+    }
+
+    @keyframes rotar {
+      from {
+        transform: translate(-50%, -50%) rotate(0deg);
+        opacity: 1;
+      }
+
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+        opacity: 1;
+      }
+    }
+
+    .education-card::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 98%;
+      height: 96%;
+       background: linear-gradient(135deg, #0f172a, #1e293b);
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      border-radius: 8px;
+      transition: all 0.4s ease;
+    }
+    .education-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .education-card:hover::after {
+      background-color: rgba(30, 41, 59, 0.9);
+      backdrop-filter: blur(5px);
+    }
+
+    .education-content {
+      position: relative;
+      z-index: 2;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .education-content h2 {
+      color: white;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .education-content p {
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.5;
+      margin-bottom: 5px;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--header-bg);
+      padding: 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    /* Estilos para desktop */
+    @media (min-width: 768px) {
+      .main-container {
+        flex-direction: row;
+        min-height: 100vh;
+      }
+
+      .header-mobile {
+        display: none;
+      }
+
+      .desktop-nav {
+        display: flex;
+        width: 220px;
+        background: var(--header-bg);
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 0;
+        transition: background 0.3s ease;
+      }
+
+      .desktop-nav:hover {
+        background: var(--header-hover);
+      }
+
+      .desktop-nav ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+      }
+
+      .desktop-nav a {
+        display: block;
+        padding: 20px 30px;
+        color: white;
+        text-decoration: none;
+        text-align: center;
+        font-size: 1.3rem;
+        transition: all 0.3s ease;
+        border-radius: 8px;
+        margin: 0 15px;
+        position: relative;
+      }
+
+      .desktop-nav a:hover {
+        background: var(--blue-prin-mclaro);
+        box-shadow: 0 0 12px var(--neon-cyan-glow);
+        transform: translateY(5px);
+      }
+
+      .content {
+        padding: 40px;
+        flex: 1;
+      }
+
+      .mobile-nav {
+        display: none !important;
+      }
+
+      .titleprin {
+        font-size: 2.5rem;
+      }
+    }
+
+    /* Estilos para móviles */
+    @media (max-width: 767px) {
+      .mobile-nav.active {
+        display: block;
+      }
+
+      .education-content {
+        padding: 15px;
+      }
+
+      .education-content h2 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
 </head>
 
-<body class="bg-theme">
+<body>
+  <div class="main-container">
+    <!-- Navegación desktop (visible solo en pantallas grandes) -->
+    <nav class="desktop-nav">
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/education">Educación</a></li>
+        <li><a href="/projects">Proyectos</a></li>
+        <li><a href="/skills">Habilidades</a></li>
+        <li><a href="/aboutme">Acerca de</a></li>
+        <li><a href="/contact">Contacto</a></li>
+      </ul>
+    </nav>
 
-  <!--Language icons floating in the top right corner/ Íconos de idioma flotando en la esquina superior derecha -->
-      <div class="absolute top-4 right-4 z-50 flex space-x-2">
-        <% languages.forEach(language=> { %>
-          <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110 w-19">
-            <img src="<%= language.flag %>" alt="<%= language.code.toUpperCase() %>"
-              class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
-              title="<%= language.code === 'es' ? 'Español' : 'English' %>">
-          </a>
-          <% }); %>
+    <!-- Contenido principal -->
+    <div class="content">
+      <!-- Selector de idioma -->
+      <div class="language-selector">
+        <a href="?lang=es">
+          <img src="https://flagcdn.com/w40/es.png" alt="ES" class="active">
+        </a>
+        <a href="?lang=en">
+          <img src="https://flagcdn.com/w40/gb.png" alt="EN">
+        </a>
       </div>
 
-  <!-- Navigation bar with language selector/Barra de navegación con selector de idioma -->
-  <nav class="bg-a shadow-lg">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="flex justify-between items-center py-4">
-        <div class="text-lg font-semibold titletop">
-          <%- include('partials/volver') %><br>
-            <%= title %>
+      <!-- Cabecera móvil con botón hamburguesa -->
+      <div class="header-mobile">
+        <button id="hamburger-btn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <!-- Botón volver -->
+      <a href="/" class="back-button">
+        <i class="fas fa-arrow-left"></i> Volver al Inicio
+      </a>
+
+      <!-- Título principal -->
+      <h1 class="titleprin">Educación</h1>
+      <p class="p-prin">Mi formación académica y cursos realizados a lo largo de mi carrera profesional.</p>
+
+      <!-- Lista de educación -->
+      <div class="education-container">
+        <div class="education-card">
+          <div class="education-content">
+            <h2>Universidad Tecnológica Nacional</h2>
+            <p>Ingeniería en Sistemas de Información</p>
+            <p>2015 - 2021</p>
+          </div>
+        </div>
+
+        <div class="education-card">
+          <div class="education-content">
+            <h2>Platzi</h2>
+            <p>Desarrollo Web Full Stack</p>
+            <p>2020 - 2021</p>
+          </div>
+        </div>
+
+        <div class="education-card">
+          <div class="education-content">
+            <h2>Udemy</h2>
+            <p>React JS & Node JS - Master Dev</p>
+            <p>2019</p>
+          </div>
+        </div>
+
+        <div class="education-card">
+          <div class="education-content">
+            <h2>Google Actívate</h2>
+            <p>Introducción al Desarrollo Web</p>
+            <p>2018</p>
+          </div>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Navegación para móviles (debajo del contenido) -->
+  <nav class="mobile-nav" id="mobile-nav">
+    <ul>
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/education">Educación</a></li>
+      <li><a href="/projects">Proyectos</a></li>
+      <li><a href="/skills">Habilidades</a></li>
+      <li><a href="/aboutme">Acerca de</a></li>
+      <li><a href="/contact">Contacto</a></li>
+    </ul>
   </nav>
 
-  <header>
-    <div class="mx-auto mt-auto px-4 py-4">
-      <%- include('partials/volver') %>
-    </div>
-  </header>
-
-  <!--Main Content/ Contenido principal -->
-  <main class="main-offset fade-in">
-    <div class="min-h-screen flex flex-col items-center px-4 py-8 sm:px-6 lg:px-8 xl:px-12 w-full">
-      <h1 class="text-4xl titleprin font-bold wordsprin mb-4">
-        <%= title %>
-      </h1>
-      <p class="p-prin text-lg text-subtitle mb-8">
-        <%= description %>
-      </p>
-
-      <!--Education List/ Lista de educación -->
-
-      <div class="flex flex-col gap-4">
-        <% education.forEach(edu=> { %>
-          <div
-            class="tarjeta-color-education tarjeta-effects-education tarjeta-dimension-education ">
-            <!--Content container with higher z-index/ Contenedor del contenido con z-index mayor -->
-            <div class="tarjeta-contenido-education tarjeta-contenido-education-position">
-              <h2 class="text-2xl font-semibold ">
-                <%= edu.name %>
-              </h2>
-              <p class="text-lg mt-1">
-                <%= edu.degree %>
-              </p>
-              <p class="text-lg mt-1">
-                <%= edu.year %>
-              </p>
-            </div>
-          </div>
-          <% }) %>
-      </div>
-
-    </div>
-  </main>
-
-  <!--Page Footer/ Pie de página -->
-  <footer class="bg-footer shadow-lg mt-8">
-    <div class="max-w-6xl mx-auto px-4 py-4 text-center p-prin">
-      <p>© 2023 JOSE NICOLAS PAEZ</p>
-    </div>
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2023 JOSE NICOLAS PAEZ</p>
   </footer>
 
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const hamburgerBtn = document.getElementById('hamburger-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+
+      hamburgerBtn.addEventListener('click', function () {
+        // Alternar la visibilidad del menú móvil
+        mobileNav.classList.toggle('active');
+
+        // Cambiar el icono del botón
+        const icon = hamburgerBtn.querySelector('i');
+        if (mobileNav.classList.contains('active')) {
+          icon.classList.remove('fa-bars');
+          icon.classList.add('fa-times');
+        } else {
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        }
+      });
+
+      // Cerrar el menú al hacer clic en un enlace
+      const navLinks = mobileNav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function () {
+          mobileNav.classList.remove('active');
+          const icon = hamburgerBtn.querySelector('i');
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        });
+      });
+    });
+  </script>
 </body>
 
 </html>

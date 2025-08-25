@@ -1,96 +1,437 @@
-<!-- /frontend/views/index.ejs -->
+<!-- /frontend/views/index.ejs-->
 <!DOCTYPE html>
-<html lang="<%= lang %>">
-
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link href="/css/output.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <title>Portfolio - Nicolás Páez</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Móvil Debajo del Contenido</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --blue-prin-mclaro: #0ea5e9;
+            --neon-cyan-glow: #06b6d4;
+            --nav-link-size: 1.5rem;
+            --header-bg: #1e293b;
+            --header-hover: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            min-height: 100vh;
+            padding-bottom: 20px;
+        }
+
+        /* Estructura principal */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Cabecera con botón hamburguesa */
+        .header-mobile {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(30, 41, 59, 0.95);
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        #hamburger-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(56, 189, 248, 0.2);
+            border: 2px solid var(--neon-cyan-glow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        #hamburger-btn:hover {
+            background: rgba(56, 189, 248, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Contenido principal */
+        .content {
+            flex: 1;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Estilos para la imagen con efecto hover - MODIFICADO */
+        .profile-img-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px; /* Espacio adicional para los iconos */
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid #0ea5e9;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+            object-fit: cover;
+            transition: all 0.7s ease;
+        }
+
+        .profile-img-hover-icons {
+            position: absolute;
+            bottom: -50px; /* Más espacio para evitar superposición */
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+            opacity: 0;
+            transition: all 0.5s ease;
+            z-index: 10;
+        }
+
+        .profile-img-container:hover .profile-img-hover-icons {
+            opacity: 1;
+            bottom: -55px; /* Ajuste para la animación */
+        }
+
+        .profile-img-container:hover .profile-img {
+            transform: translateY(-15px) scale(0.9); /* La imagen se mueve hacia arriba */
+        }
+
+        .profile-img-icon {
+            color: #38bdf8;
+            font-size: 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .profile-img-icon:hover {
+            color: #06b6d4;
+            transform: scale(1.25);
+        }
+
+        .profile-description {
+            text-align: center;
+            max-width: 600px;
+            margin-top: 20px; /* Espacio adicional para separar del contenedor de imagen */
+        }
+
+        .profile-description h1 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+            font-size: 2rem;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+
+        .profile-description p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        /* Sección de proyectos */
+        .projects-section {
+            margin-top: 40px;
+        }
+
+        .section-title {
+            color: #38bdf8;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-card h3 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .project-card p {
+            line-height: 1.5;
+        }
+
+        /* Navegación para desktop */
+        .desktop-nav {
+            display: none;
+        }
+
+        /* Navegación para móviles (oculta inicialmente) */
+        .mobile-nav {
+            display: none;
+            background: var(--header-bg);
+            width: 100%;
+            padding: 20px 0;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.3);
+            order: 3; /* Esto lo coloca después del contenido en el flujo */
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mobile-nav a {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            margin: 0 10px;
+        }
+
+        .mobile-nav a:hover {
+            background: var(--blue-prin-mclaro);
+            box-shadow: 0 0 12px var(--neon-cyan-glow);
+        }
+
+        /* Estilos para desktop */
+        @media (min-width: 768px) {
+            .main-container {
+                flex-direction: row;
+                min-height: 100vh;
+            }
+            
+            .header-mobile {
+                display: none;
+            }
+            
+            .desktop-nav {
+                display: flex;
+                width: 220px;
+                background: var(--header-bg);
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 0;
+                transition: background 0.3s ease;
+            }
+            
+            .desktop-nav:hover {
+                background: var(--header-hover);
+            }
+            
+            .desktop-nav ul {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+            }
+            
+            .desktop-nav a {
+                display: block;
+                padding: 20px 30px;
+                color: white;
+                text-decoration: none;
+                text-align: center;
+                font-size: 1.3rem;
+                transition: all 0.3s ease;
+                border-radius: 8px;
+                margin: 0 15px;
+                position: relative;
+            }
+            
+            .desktop-nav a:hover {
+                background: var(--blue-prin-mclaro);
+                box-shadow: 0 0 12px var(--neon-cyan-glow);
+                transform: translateY(5px);
+            }
+            
+            .content {
+                padding: 40px;
+                flex: 1;
+            }
+            
+            .mobile-nav {
+                display: none !important;
+            }
+        }
+
+        /* Estilos para móviles */
+        @media (max-width: 767px) {
+            .mobile-nav.active {
+                display: block;
+            }
+            
+            .profile-img-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .profile-img-icon {
+                font-size: 2rem;
+            }
+            
+            .profile-img-container:hover .profile-img {
+                transform: translateY(-10px) scale(0.9); /* Ajuste para móviles */
+            }
+        }
+    </style>
 </head>
+<body>
+    <div class="main-container">
+        <!-- Navegación desktop (visible solo en pantallas grandes) -->
+        <nav class="desktop-nav">
+            <ul>
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/education">Educación</a></li>
+                <li><a href="/projects">Proyectos</a></li>
+                <li><a href="/skills">Habilidades</a></li>
+                <li><a href="/aboutme">Acerca de</a></li>
+                <li><a href="/contact">Contacto</a></li>
+            </ul>
+        </nav>
 
-<body class="bg-theme">
-  <!-- vertical HEADER/ HEADER vertical -->
-  <header>
-    <%- include('partials/nav', {nav,lang }) %>
-  </header>
+        <!-- Contenido principal -->
+        <div class="content">
+            <!-- Cabecera móvil con botón hamburguesa -->
+            <div class="header-mobile">
+                <button id="hamburger-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
 
-  <!--  Main Container/ Contenido principal -->
-  <main class="ml-64">
+            <!-- Sección de perfil -->
+            <section class="profile-section">
+                <div class="profile-img-container">
+                    <!-- Reemplaza "tu-imagen.jpg" con la ruta a tu imagen -->
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" alt="Tu Foto" class="profile-img">
+                    <div class="profile-img-hover-icons">
+                        <!-- GitHub -->
+                        <a href="https://github.com/tu-usuario" target="_blank" class="profile-img-icon">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <!-- CV -->
+                        <a href="/docs/tu-cv.pdf" download="Tu_CV.pdf" class="profile-img-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/in/tu-usuario/" target="_blank" class="profile-img-icon">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="profile-description">
+                    <h1>John Doe</h1>
+                    <p>Desarrollador Full Stack con más de 5 años de experiencia en desarrollo web. Especializado en JavaScript, React, Node.js y bases de datos. Apasionado por crear soluciones innovadoras y eficientes.</p>
+                </div>
+            </section>
 
-    <div class="flex flex-col">
-
-      <div class=" flex mt-4 text-7xl">
-        <a href="https://youtube.com/@gameslab95?si=Sp6QEQ_XV304S0Mj"
-          class="text-black hover:text-red-700 transition  transform hover:scale-125 animate-bounce">
-          <i class="fa-brands fa-youtube"></i>
-        </a>
-      </div>
-      <!--Language icons floating in the top right corner/ Íconos de idioma flotando en la esquina superior derecha -->
-      <div class="absolute top-4 right-4 z-50 flex space-x-2">
-        <% languages.forEach(language=> { %>
-          <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110 w-19">
-            <img src="<%= language.flag %>" alt="<%= language.code.toUpperCase() %>"
-              class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
-              title="<%= language.code === 'es' ? 'Español' : 'English' %>">
-          </a>
-          <% }); %>
-      </div>
-
-    </div>
-
-    <!--Information Container/ Contenedor de información -->
-    <div class=" container mx-auto flex flex-col items-center justify-center">
-
-      <div class="flex items-center tarjeta-contenido-education tarjeta-position-education mb-2">
-
-      <div class="relative group  sm:w-[70%] md:w-[47%] lg:w-[37%] xl:w-[38%] mx-auto flex items-center justify-center sm:-mt-10 md:-mt-20 lg:-mt-15 xl:-mt-5 2xl:-mt-3 ">
-
-          <div
-            class="absolute -bottom-7 flex space-x-6 opacity-0 group-hover:opacity-100 transition duration-500 ease-in-out z-10">
-            <!-- GitHub -->
-            <a href="https://github.com/NicoPaez95" target="_blank "
-              class="text-blue-600 hover:text-blue-400 text-6xl  hover:scale-125  animate-pulse ">
-              <i class="fab fa-github "></i>
-            </a>
-            <!-- CV -->
-
-            <a href="/docs/CV_NICOLAS_PAEZ.pdf" download="CV_NICOLAS_PAEZ.pdf" 
-             class="text-blue-600 hover:text-blue-400 text-6xl transition hover:scale-125 animate-pulse">
-             <i class="fas fa-file-alt"></i>
-           </a>
-
-            <!-- LinkedIn -->
-            <a href="https://www.linkedin.com/in/jose-paez-a4b954207/" target="_blank"
-              class="text-blue-600 hover:text-blue-400 text-6xl transition  hover:scale-125 animate-pulse ">
-              <i class="fab fa-linkedin"></i>
-            </a>
-          </div>
-
-          <!-- Imagen de perfil -->
-          <img src="<%= picture.imageUrl %>" alt="Mi Foto"
-            class="rounded-full border-4 border-blue-600 shadow-xl object-cover transition duration-700 ease-in-out transform group-hover:scale-80">
+            <!-- Sección de proyectos -->
+            <section class="projects-section">
+                <h2 class="section-title">Proyectos Destacados</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h3>E-commerce Platform</h3>
+                        <p>Plataforma de comercio electrónico completa con carrito de compras, pasarela de pago y panel de administración.</p>
+                    </div>
+                    <div class="project-card">
+                        <h3>Task Management App</h3>
+                        <p>Aplicación de gestión de tareas con funciones de colaboración en tiempo real y recordatorios.</p>
+                    </div>
+                    <div class="project-card">
+                        <h3>Weather Dashboard</h3>
+                        <p>Dashboard interactivo para visualización de datos meteorológicos con gráficos y pronósticos.</p>
+                    </div>
+                </div>
+            </section>
         </div>
-
-      </div>
-        <!--Title Container/ Contenedor de título -->
-      <h1 class=" text-stroke font-bold titleprin animate-pulse mt-3 mb-1 sm:text-3xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl">
-        <%= t.INTRO.welcome[lang] %>
-      </h1>
-      <!--Subtitle Container/ Contenedor de subtítulos -->
-      <h2 class=" font-medium subtitle animate-pulse delay-200 sm:text-3xl md:text-3xl lg:text-3xl xl:text-5xl 2xl:text-6xl">
-        <%= t.INTRO.description[lang].inicio %>
-          <span class="text-cyan-400 font-semibold name-text-stroke underline-offset-4 tracking-wide">
-            <%= t.INTRO.description[lang].nombre %>
-          </span>
-          <%= t.INTRO.description[lang].fin %>
-
-      </h2>
- 
     </div>
 
-  </main>
-</body>
+    <!-- Navegación para móviles (debajo del contenido) -->
+    <nav class="mobile-nav" id="mobile-nav">
+        <ul>
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/education">Educación</a></li>
+            <li><a href="/projects">Proyectos</a></li>
+            <li><a href="/skills">Habilidades</a></li>
+            <li><a href="/aboutme">Acerca de</a></li>
+            <li><a href="/contact">Contacto</a></li>
+        </ul>
+    </nav>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            
+            hamburgerBtn.addEventListener('click', function () {
+                // Alternar la visibilidad del menú móvil
+                mobileNav.classList.toggle('active');
+                
+                // Cambiar el icono del botón
+                const icon = hamburgerBtn.querySelector('i');
+                if (mobileNav.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Cerrar el menú al hacer clic en un enlace
+            const navLinks = mobileNav.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileNav.classList.remove('active');
+                    const icon = hamburgerBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+        });
+    </script>
+</body>
 </html>

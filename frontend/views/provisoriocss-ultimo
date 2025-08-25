@@ -1,0 +1,124 @@
+
+/* class="tarjeta-color-education tarjeta-effects-education tarjeta-dimension-education ">
+
+  /*EDUCATION/EDUCACION*/
+  .bg-theme {
+    background: linear-gradient(135deg, #05ffea, #10dbdb);
+  }
+
+  .tarjeta-color-education {
+    /*esta le da el efecto seleccionable de las tarjetas de educación*/
+    background-color: #05ffea;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    transition: all 0.4s ease;
+    z-index: 0;
+
+    &:hover {
+      background-color:cyan;
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+    }
+  }
+
+    /* ANIMATION EFFECTS/EFECTOS DE ANIMACIÓN */
+  .tarjeta-color-education::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 150%;
+    width: 150%;
+    background-image: conic-gradient(from 0deg, #00ffff 0deg, #05ffea 90deg, #10dbdb 180deg, transparent 270deg);
+    transform: translate(-50%, -50%);
+    opacity: 0.6;
+    z-index: 1;
+  }
+
+  /*EDUCATION CARD COLORS/ COLORES DE TARJETA DE EDUCACION*/
+  .tarjeta-color-education::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 95%;
+    height: 90%;
+    background-image:linear-gradient(var( oklch(0.74 0.16 232 / 0.85)) 20%, var(oklch(0.60 0.14 238 / 0.85)) 80%);
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    border-radius: 10px;
+    /* opcional */
+    transition: all 0.4s ease;
+    backdrop-filter: blur(2px);
+    /* para glassmorphism */
+    opacity: 0.9;
+  }
+
+  /* HOVER EDUCATION CARD COLORS/ COLORES DE TARJETA DE EDUCACION HOVER */
+  .tarjeta-color-education:hover::after {
+    filter: brightness(1.2) saturate(1.1);
+    backdrop-filter: blur(5px);
+    opacity: 1;
+
+
+  }
+
+    /*EDUCATION CARD COLORS/ COLORES DE TARJETA DE EDUCACION*/
+    
+    
+  /* HOVER EDUCATION CARD COLORS/ COLORES DE TARJETA DE EDUCACION HOVER */
+
+  /*ANIMATION EFFECTS/ EFECTOS DE ANIMACIÓN */
+  .tarjeta-effects-education::before {
+    animation: rotar 11s linear infinite;
+  }
+
+  @keyframes rotar {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+      opacity: 0.4;
+    }
+
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+      opacity: 0.7;
+    }
+
+
+  }
+
+
+
+  /*DIMENSIONS/ DIMENSIONES */
+  .tarjeta-dimension-education {
+    aspect-ratio: 4/1;
+    width: 110%;
+    height: 110%;
+  }
+  
+
+  .tarjeta-contenido-education {
+    position: relative;
+    /* Necesario para que funcione z-index */
+    z-index: 2;
+    /* Mayor que el ::after (z-index: 1) */
+    padding: 1rem;
+    /* Opcional: para mejor espaciado */
+  }
+
+  .tarjeta-contenido-education-position {
+    position: relative;
+    /* Necesario para que funcione z-index */
+    z-index: 2;
+    /* Mayor que el ::after (z-index: 1) */
+    padding: 1rem;
+    /* Opcional: para mejor espaciado */
+  }
+
+  /*DIMENSIONS/ DIMENSIONES */
+  .tarjeta-dimension-education {
+    aspect-ratio: 4/1;
+    width: 110%;
+    height: 110%;
+  }
