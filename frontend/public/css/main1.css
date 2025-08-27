@@ -10,7 +10,7 @@
     --dark-blue-background: #1e293b;
     --dark-blue-hover: #334155;
     --dark-blue-deep: #0f172a;
-    --blue-icon: #38bdf8;
+    --blue-icon: #38bdf8;/*sky-400 bg-sky-400 border-sky-400*/
     --header-bg-color-hamburger-mobile: rgba(30, 41, 59, 0.95);
     --btn-bg-color-hamburger-mobile: rgba(56, 189, 248, 0.2);
     /* Box Shadow Variables/Variables de sombras */
@@ -35,7 +35,7 @@
     --font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     /*text-effects/ Efectos de texto */
     --text-shadow-glow-effect-cyan: 0 0 10px rgba(56, 189, 248, 0.5);
-    --text-shadow-stroke-effect-cyan: 0 0 10px rgba(56, 189, 248, 0.5);
+    --text-shadow-stroke-effect-cyan: 0 0 10px rgba(56, 189, 248, 0.5);/*"shadow-[0_0_10px_rgba(56,189,248,0.5)]"*/
 
     /*Image-effects/ Efectos de imagen */
     --img-box-shadow-glow-effect-cyan: 0 0 20px rgba(56, 189, 248, 0.6);
@@ -86,6 +86,14 @@
     --font-size-titleprin: clamp(2rem, 4vw, 3.5rem);
     --font-size-titletop: clamp(1.25rem, 2vw, 1.75rem);
     --nav-link-size: clamp(1rem, 1.25vw, 1.25rem);
+
+            body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            min-height: 100vh;
+            padding-bottom: 20px;
+        }
   }
 
 
@@ -99,6 +107,12 @@
     background: linear-gradient(135deg,
         var(--dark-blue-deep),
         var(--dark-blue-background));
+  }
+
+  .text-color-main{
+    color: var(--blue-icon);
+    text-shadow: var(--text-shadow-stroke-effect-cyan);
+
   }
   
   
@@ -120,6 +134,12 @@
       line-height: 1.6;
       font-size: 1.1rem;
     }
+/*estilos del titulo del contenido de las cartas de proyectos*/
+    .text-pc-ct {
+      
+      color: var(--blue-icon);
+      text-shadow: var(--text-shadow-stroke-effect-cyan);
+    }
 
     .projects-grid {
       display: grid;
@@ -129,6 +149,12 @@
 
 .project-card {
   background: var(--bg-card);
+  color:white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: var(--btn-box-shadow-hamburger-mobile-medium);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
   position: relative;
   overflow: hidden;
   border-radius: 10px;
@@ -137,10 +163,19 @@
 
   &:hover {
     background-color: var(--cyan-400);
+    color:white;
+    border-color: #38bdf8;
     transform: translateY(-8px) scale(1.03);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
   }
-
+  
+       .section-title {
+            color: #38bdf8;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
 }
 }
 
