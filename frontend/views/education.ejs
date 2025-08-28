@@ -206,7 +206,7 @@
       transition: all 0.4s ease;
       z-index: 0;
       padding: 2px;
-      background-color:var(--header-bg);
+      background-color: var(--header-bg);
       /* Espacio para el borde animado */
       /*background-image: var(--card-bg);*/
       /* Fondo principal de la tarjeta */
@@ -220,7 +220,7 @@
       left: 50%;
       height: 150%;
       width: 150%;
-    
+
       background-image: conic-gradient(from 0deg, #00ffff 0deg, #05ffea 90deg, #10dbdb 180deg, transparent 270deg);
       transform: translate(-50%, -50%);
       opacity: 0.6;
@@ -247,12 +247,13 @@
       left: 50%;
       width: 98%;
       height: 96%;
-       background: linear-gradient(135deg, #0f172a, #1e293b);
+      background: linear-gradient(135deg, #0f172a, #1e293b);
       transform: translate(-50%, -50%);
       z-index: 1;
       border-radius: 8px;
       transition: all 0.4s ease;
     }
+
     .education-card:hover {
       transform: translateY(-8px) scale(1.03);
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
@@ -369,11 +370,46 @@
       .education-content h2 {
         font-size: 1.3rem;
       }
+
     }
+
+    
+        /*estilos lenguaje*/
+         /* Íconos de idioma flotantes */
+        .language-switcher {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            z-index: 50; /* por encima de todo */
+        }
+
+        .language-switcher img {
+            width: 35px;
+            height: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .language-switcher img:hover {
+            transform: scale(1.1);
+            opacity: 0.85;
+        }
   </style>
 </head>
 
 <body>
+
+  <!-- Selector de idioma -->
+  <!-- Selector de idioma -->
+  <div class="language-switcher">
+    <%- include('partials/language') %>
+
+  </div>
+
+
+
   <div class="main-container">
     <!-- Navegación desktop (visible solo en pantallas grandes) -->
     <nav class="desktop-nav">
@@ -389,15 +425,7 @@
 
     <!-- Contenido principal -->
     <div class="content">
-      <!-- Selector de idioma -->
-      <div class="language-selector">
-        <a href="?lang=es">
-          <img src="https://flagcdn.com/w40/es.png" alt="ES" class="active">
-        </a>
-        <a href="?lang=en">
-          <img src="https://flagcdn.com/w40/gb.png" alt="EN">
-        </a>
-      </div>
+
 
       <!-- Cabecera móvil con botón hamburguesa -->
       <div class="header-mobile">
@@ -406,10 +434,6 @@
         </button>
       </div>
 
-      <!-- Botón volver -->
-      <a href="/" class="back-button">
-        <i class="fas fa-arrow-left"></i> Volver al Inicio
-      </a>
 
       <!-- Título principal -->
       <h1 class="titleprin">Educación</h1>

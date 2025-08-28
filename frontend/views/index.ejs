@@ -317,9 +317,41 @@
                 transform: translateY(-10px) scale(0.9); /* Ajuste para móviles */
             }
         }
+
+        /*estilos lenguaje*/
+         /* Íconos de idioma flotantes */
+        .language-switcher {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            z-index: 50; /* por encima de todo */
+        }
+
+        .language-switcher img {
+            width: 35px;
+            height: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .language-switcher img:hover {
+            transform: scale(1.1);
+            opacity: 0.85;
+        }
     </style>
 </head>
 <body>
+
+
+        <!-- Selector de idioma -->
+    <div class="language-switcher">
+      <%- include('partials/language') %>
+
+    </div>
+
+
     <div class="main-container">
         <!-- Navegación desktop (visible solo en pantallas grandes) -->
         <nav class="desktop-nav">

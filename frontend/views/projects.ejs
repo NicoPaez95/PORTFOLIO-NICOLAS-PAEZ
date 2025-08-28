@@ -6,86 +6,104 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Portfolio de proyectos con tecnologías modernas y buenas prácticas" />
-  <title><%= t.title[lang] %></title>
+  <title>
+    <%= t.title[lang] %>
+  </title>
   <!-- Tailwind CSS -->
   <link href="/css/output.css" rel="stylesheet" />
   <!-- Swiper CSS -->
   <link rel="stylesheet" href="/swiper/swiper-bundle.min.css" />
-  <link rel="stylesheet"  href="/frontend/public/css/output.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 </head>
 
 <body>
+  <!-- Botón de volver -->
+  <header>
+    <%- include('partials/volver') %>
+  </header>
+
+
+  <!-- Selector de idioma -->
+  <div class="language-switcher">
+    <%- include('partials/language') %>
+  </div>
+
   <!-- Header/ Cabecera -->
   <header class="text-center py-10">
-    <h1 class="text-3xl text-color-main font-bold"><%= t.title[lang] %></h1>
-    <p class="mt-2 text-lg"><%= t.description[lang] %></p>
+
+
+
+    <h1 class="text-3xl text-color-main font-bold">
+      <%= t.title[lang] %>
+    </h1>
+    <p class="mt-2 text-lg">
+      <%= t.description[lang] %>
+    </p>
   </header>
-    <!--Back Button/ Botón Volver -->
-  <div class="px-4 mb-4">
-    <%- include('partials/volver') %>
-  </div>
+  <!--Back Button/ Botón Volver -->
 
   <!--Swiper with sliding panel/ Swiper con panel deslizable -->
   <section class="max-w-5xl mx-auto px-4 mb-12">
     <div class="swiper mySwiper rounded-xl overflow-hidden relative">
       <div class="swiper-wrapper">
-        <% t.projects.forEach((project, i) => { %>
+        <% t.projects.forEach((project, i)=> { %>
           <div class="swiper-slide relative">
             <!--Main Picture/ Imagen principal -->
             <div class="aspect-w-16 aspect-h-9 w-full">
-              <img 
-                src="<%= project.imageSwiperUrl || project.imageUrl %>" 
-                alt="Proyecto <%= i+1 %>"
-                class="w-full h-full object-contain bg-gray-100 p-4 border border-gray-200 rounded-xl"
-                loading="lazy"
-              />
+              <img src="<%= project.imageSwiperUrl || project.imageUrl %>" alt="Proyecto <%= i+1 %>"
+                class="w-full h-full object-contain bg-gray-100 p-4 border border-gray-200 rounded-xl" loading="lazy" />
             </div>
-            
+
             <!--Sliding information panel/ Panel de información deslizable -->
             <div class="slide-info-panel">
-              <h3 class="text-lg font-bold mb-1 truncate"><%= project.title[lang] %></h3>
-              <p class="text-sm line-clamp-2"><%= project.description[lang] %></p>
+              <h3 class="text-lg font-bold mb-1 truncate">
+                <%= project.title[lang] %>
+              </h3>
+              <p class="text-sm line-clamp-2">
+                <%= project.description[lang] %>
+              </p>
               <div class="flex flex-wrap gap-1 mt-2">
-                <% project.technologies[lang].slice(0, 3).forEach(tech => { %>
+                <% project.technologies[lang].slice(0, 3).forEach(tech=> { %>
                   <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded-full">
                     <%= tech %>
                   </span>
-                <% }) %>
+                  <% }) %>
               </div>
             </div>
           </div>
-        <% }) %>
+          <% }) %>
       </div>
-      
+
       <!-- Swiper Controls/Controles del Swiper -->
       <div class="swiper-pagination !bottom-6"></div>
-      <div class="swiper-button-prev !left-2 !text-white !bg-black !bg-opacity-30 !rounded-full !w-10 !h-10 hover:!bg-opacity-50"></div>
-      <div class="swiper-button-next !right-2 !text-white !bg-black !bg-opacity-30 !rounded-full !w-10 !h-10 hover:!bg-opacity-50"></div>
+      <div
+        class="swiper-button-prev !left-2 !text-white !bg-black !bg-opacity-30 !rounded-full !w-10 !h-10 hover:!bg-opacity-50">
+      </div>
+      <div
+        class="swiper-button-next !right-2 !text-white !bg-black !bg-opacity-30 !rounded-full !w-10 !h-10 hover:!bg-opacity-50">
+      </div>
     </div>
   </section>
 
   <!--Project Cards/ Tarjetas de proyectos -->
   <main class="max-w-6xl mx-auto px-4 pb-20">
+
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 ">
-      <% t.projects.forEach((project, i) => { %>
-        <%- include('partials/project-card', {
-          i,
-          project,
-          labels: t.labels,
-          lang,
-          skills
-        }) %>
-      <% }) %>
+      <% t.projects.forEach((project, i)=> { %>
+        <%- include('partials/project-card', { i, project, labels: t.labels, lang, skills }) %>
+          <% }) %>
     </div>
   </main>
   <!--Contact Button/ Botón de contacto -->
   <footer class="text-center py-10 bg-theme">
     <a href="/contacto"
       class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition transform hover:scale-105">
-      ¿<%= lang === 'es' ? 'Interesado en mi trabajo?' : 'Interested in my work?' %> ¡<%= lang === 'es' ? 'Contáctame!' : 'Contact me!' %>
+      ¿<%= lang==='es' ? 'Interesado en mi trabajo?' : 'Interested in my work?' %> ¡<%= lang==='es' ? 'Contáctame!'
+          : 'Contact me!' %>
     </a>
   </footer>
-<!-- Swiper JS -->
+  <!-- Swiper JS -->
   <script src="/swiper/swiper-bundle.min.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -99,12 +117,12 @@
         },
         effect: 'slide',
         grabCursor: true,
-        pagination: { 
+        pagination: {
           el: '.swiper-pagination',
           clickable: true,
           dynamicBullets: true,
         },
-        navigation: { 
+        navigation: {
           nextEl: '.swiper-button-next',
           prevEl: '.swiper-button-prev',
         },
@@ -115,4 +133,5 @@
     });
   </script>
 </body>
+
 </html>

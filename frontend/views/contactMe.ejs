@@ -246,27 +246,42 @@
                 padding: 1rem;
             }
         }
+                    /*estilos lenguaje*/
+         /* Íconos de idioma flotantes */
+        .language-switcher {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            z-index: 50; /* por encima de todo */
+        }
+
+        .language-switcher img {
+            width: 35px;
+            height: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .language-switcher img:hover {
+            transform: scale(1.1);
+            opacity: 0.85;
+        }
     </style>
 </head>
 <body class="bg-theme flex-center min-h-screen">
+            <!-- Selector de idioma -->
+    <div class="language-switcher">
+      <%- include('partials/language') %>
+
+    </div>
+
     <!-- Botón de volver -->
     <header>
-        <div style="margin: 0 auto; padding: 1rem;">
-            <button class="btn-volver">
-                <i class="fas fa-arrow-left"></i>
-            </button>
-        </div>
+        <%- include('partials/volver') %>
     </header>
 
-    <!-- Selector de idioma -->
-    <div class="absolute top-4 right-4 z-50 flex space-x-2">
-        <a href="#" class="bandera-idioma activa">
-            <img src="https://flagcdn.com/w40/es.png" alt="ES" style="width: 19px;" title="Español">
-        </a>
-        <a href="#" class="bandera-idioma">
-            <img src="https://flagcdn.com/w40/us.png" alt="EN" style="width: 19px;" title="English">
-        </a>
-    </div>
 
     <!-- Formulario de contacto -->
     <div class="bg-card-at w-full max-w-lg p-6">

@@ -1,0 +1,12 @@
+<div class="flex items-center">
+  <% languages.forEach(language => { %>
+    <a href="?lang=<%= language.code %>"
+       class="hover:opacity-75 transition-transform hover:scale-110">
+      <img src="<%= language.flag %>"
+           alt="<%= language.code.toUpperCase() %>"
+           class="h-10 w-16 
+                  <%= lang === language.code ? ' border-blue-500 rounded-sm' : '' %>"
+           title="<%= language.code === 'es' ? 'Español' : 'English' %>">
+    </a>
+  <% }); %>
+</div>

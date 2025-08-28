@@ -273,27 +273,44 @@
                 height: 200px;
             }
         }
+
+                    /*estilos lenguaje*/
+         /* Íconos de idioma flotantes */
+        .language-switcher {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            z-index: 50; /* por encima de todo */
+        }
+
+        .language-switcher img {
+            width: 35px;
+            height: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .language-switcher img:hover {
+            transform: scale(1.1);
+            opacity: 0.85;
+        }
     </style>
 </head>
 <body class="bg-theme overflow-control flex-column height-screen">
+            <!-- Selector de idioma -->
+    <div class="language-switcher">
+      <%- include('partials/language') %>
+
+    </div>
+
     <!-- Botón de volver -->
     <header class="flex-none">
-        <div style="margin: 0 auto; padding: 1rem;">
-            <button class="btn-volver">
-                <i class="fas fa-arrow-left"></i>
-            </button>
-        </div>
+               <%- include('partials/volver') %>
+
     </header>
 
-    <!-- Selector de idioma -->
-    <div style="position: absolute; top: 1rem; right: 1rem; z-index: 50; display: flex; gap: 0.5rem;">
-        <a href="#" class="bandera-idioma activa">
-            <img src="https://flagcdn.com/w40/es.png" alt="ES" style="width: 19px;" title="Español">
-        </a>
-        <a href="#" class="bandera-idioma">
-            <img src="https://flagcdn.com/w40/us.png" alt="EN" style="width: 19px;" title="English">
-        </a>
-    </div>
 
     <main class="flex-1 overflow-auto py-4 px-6">
         <div class="max-w-6xl mx-auto text-center mb-6">
@@ -301,7 +318,7 @@
             <p class="p-prin" style="font-size: 1rem;">Una descripción detallada de mi formación académica y experiencia educativa</p>
         </div>
 
-        <div class="grid-cols-1 grid-cols-2 gap-6 max-w-6xl mx-auto" style="display: grid;">
+        <div class="grid grid-cols-2 gap-6 max-w-6xl mx-auto" style="display: grid;">
             <!-- Tarjeta de imagen -->
             <div class="tarjeta-color-education tarjeta-effects-education p-8" style="display: flex; align-items: center; justify-content: center;">
                 <div class="tarjeta-contenido-education tarjeta-position-education">

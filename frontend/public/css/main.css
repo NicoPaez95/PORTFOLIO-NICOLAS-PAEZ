@@ -3,6 +3,7 @@
 
 @layer base {
   :root {
+
     /* Main Color Variables/Variables de colores Principal/ */
     --blue-main-clear: #0ea5e9;
     --neon-cyan-glow: #06b6d4;
@@ -556,6 +557,23 @@
     }
   }
 
+
+.language-switcher {
+    position: fixed;
+    top: 1rem;      /* 16px */
+    right: 1rem;    /* 16px */
+    display: flex;
+    gap: 4px;       /* controla separación entre iconos */
+    z-index: 50;
+}
+
+.language-switcher img {
+    max-width: 24px; 
+    height: auto;
+    display: block;  /* evita espacios extra por inline-block */
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
 
 
 }
