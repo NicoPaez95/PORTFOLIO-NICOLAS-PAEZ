@@ -10,16 +10,19 @@ const indexSchema = new mongoose.Schema({
         es: { type: String, required: true },
         en: { type: String, required: true }
       },
-      description: {
+      info: {
         es: {
           inicio: { type: String, required: true },
           nombre: { type: String, required: true },
-          fin: { type: String, required: true }
+          fin: { type: String, required: true },
+          profesion: { type: String, required: true },
+          description:{type:String,required:true}
         },
         en: {
           inicio: { type: String, required: true },
           nombre: { type: String, required: true },
-          fin: { type: String, required: true }
+          fin: { type: String, required: true },
+          description:{type:String,required:true}
         }
       }
     },

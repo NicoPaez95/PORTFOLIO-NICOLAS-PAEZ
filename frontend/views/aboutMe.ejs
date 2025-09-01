@@ -1,355 +1,134 @@
+<!-- /frontend/views/education.ejs -->
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Educación - Estilos Personalizados</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Variables de colores (consistentes con el tema anterior) */
-        :root {
-            --azul-principal-claro: #0ea5e9;
-            --neon-cyan-glow: #06b6d4;
-            --azul-oscuro-fondo: #1e293b;
-            --azul-oscuro-hover: #334155;
-            --azul-oscuro-profundo: #0f172a;
-            --azul-icono: #38bdf8;
-            --azul-tarjeta: rgba(30, 41, 59, 0.7);
-            --azul-borde: #0ea5e9;
-        }
-
-        /* Animación de slideup */
-        @keyframes slideup {
-            0% { transform: translateY(0%); }
-            33% { transform: translateY(-100%); }
-            66% { transform: translateY(-200%); }
-            100% { transform: translateY(-300%); }
-        }
-
-        .animate-slideup { 
-            animation: slideup 6s infinite steps(3); 
-        }
-
-        /* Control de overflow */
-        .overflow-control {
-            overflow-y: hidden;
-        }
-
-        .flex-column {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .height-screen {
-            height: 100vh;
-        }
-
-        .flex-1 {
-            flex: 1;
-        }
-
-        .overflow-auto {
-            overflow-y: auto;
-        }
-
-        /* Clases de colores de fondo */
-        .bg-theme {
-            background: linear-gradient(135deg, var(--azul-oscuro-profundo), var(--azul-oscuro-fondo));
-            color: white;
-        }
-
-        /* Clases para tarjetas de educación */
-        .tarjeta-color-education {
-            background: var(--azul-tarjeta);
-            border-radius: 10px;
-        }
-
-        .tarjeta-effects-education {
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .tarjeta-effects-education:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(6, 182, 212, 0.4);
-        }
-
-        /* Contenido de tarjetas */
-        .tarjeta-contenido-education {
-            width: 100%;
-            height: 100%;
-        }
-
-        .tarjeta-position-education {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Clases de imágenes */
-        .img-education {
-            object-fit: cover;
-            border-radius: 50%;
-            border: 4px solid var(--azul-borde);
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
-            transition: all 0.7s ease;
-        }
-
-        .img-education:hover {
-            filter: brightness(1.2);
-            box-shadow: 0 0 25px var(--azul-icono), 0 0 35px var(--azul-icono);
-        }
-
-        /* Tamaños de imagen responsivos */
-        .img-size-sm {
-            width: 280px;
-            height: 280px;
-        }
-
-        .img-size-md {
-            width: 360px;
-            height: 360px;
-        }
-
-        .img-size-lg {
-            width: 400px;
-            height: 400px;
-        }
-
-        .img-size-xl {
-            width: 440px;
-            height: 440px;
-        }
-
-        .img-size-2xl {
-            width: 720px;
-            height: 720px;
-        }
-
-        /* Clases de texto */
-        .titleprin {
-            color: var(--azul-icono);
-            text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
-            font-weight: bold;
-        }
-
-        .subtitle {
-            color: var(--azul-icono);
-            font-weight: 600;
-        }
-
-        .p-prin {
-            line-height: 1.6;
-            color: white;
-        }
-
-        /* Botón de volver */
-        .btn-volver {
-            background: rgba(56, 189, 248, 0.2);
-            border: 2px solid var(--neon-cyan-glow);
-            color: white;
-            box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
-            transition: all 0.3s ease;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .btn-volver:hover {
-            background: rgba(56, 189, 248, 0.3);
-            transform: scale(1.05);
-        }
-
-        /* Bandera de idioma */
-        .bandera-idioma {
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-
-        .bandera-idioma:hover {
-            opacity: 0.75;
-            transform: scale(1.1);
-        }
-
-        .bandera-idioma.activa {
-            border-color: var(--azul-principal-claro);
-            border-radius: 3px;
-        }
-
-        /* Layout y grid */
-        .grid-cols-1 {
-            grid-template-columns: 1fr;
-        }
-
-        .grid-cols-2 {
-            grid-template-columns: 1fr 1fr;
-        }
-
-        .gap-6 {
-            gap: 1.5rem;
-        }
-
-        .max-w-6xl {
-            max-width: 72rem;
-        }
-
-        .mx-auto {
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        /* Espaciado */
-        .mb-3 {
-            margin-bottom: 0.75rem;
-        }
-
-        .mb-6 {
-            margin-bottom: 1.5rem;
-        }
-
-        .py-4 {
-            padding-top: 1rem;
-            padding-bottom: 1rem;
-        }
-
-        .px-6 {
-            padding-left: 1.5rem;
-            padding-right: 1.5rem;
-        }
-
-        .p-6 {
-            padding: 1.5rem;
-        }
-
-        .p-8 {
-            padding: 2rem;
-        }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .grid-cols-2 {
-                grid-template-columns: 1fr;
-            }
-            
-            .img-size-2xl {
-                width: 440px;
-                height: 440px;
-            }
-            
-            .img-size-xl {
-                width: 400px;
-                height: 400px;
-            }
-            
-            .img-size-lg {
-                width: 360px;
-                height: 360px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .img-size-2xl, .img-size-xl, .img-size-lg {
-                width: 280px;
-                height: 280px;
-            }
-            
-            .img-size-md {
-                width: 240px;
-                height: 240px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .img-size-2xl, .img-size-xl, .img-size-lg, 
-            .img-size-md, .img-size-sm {
-                width: 200px;
-                height: 200px;
-            }
-        }
-
-                    /*estilos lenguaje*/
-         /* Íconos de idioma flotantes */
-        .language-switcher {
-            position: fixed;
-            top: 15px;
-            right: 15px;
-            display: flex;
-            gap: 10px;
-            z-index: 50; /* por encima de todo */
-        }
-
-        .language-switcher img {
-            width: 35px;
-            height: 25px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .language-switcher img:hover {
-            transform: scale(1.1);
-            opacity: 0.85;
-        }
-    </style>
+    <link rel="stylesheet" href="/css/output.css">
 </head>
-<body class="bg-theme overflow-control flex-column height-screen">
-            <!-- Selector de idioma -->
+
+<body class="bg-theme flex-column h-screen overflow-hidden">
+
     <div class="language-switcher">
-      <%- include('partials/language') %>
-
+        <%- include('partials/language') %>
     </div>
-
     <!-- Botón de volver -->
     <header class="flex-none">
-               <%- include('partials/volver') %>
-
+        <%- include('partials/volver') %>
     </header>
 
-
-    <main class="flex-1 overflow-auto py-4 px-6">
+    <main class="flex-1  py-4 px-6 content">
         <div class="max-w-6xl mx-auto text-center mb-6">
-            <h2 class="titleprin" style="font-size: 1.875rem; font-weight: bold; margin-bottom: 0.75rem;">Mi Educación</h2>
-            <p class="p-prin" style="font-size: 1rem;">Una descripción detallada de mi formación académica y experiencia educativa</p>
+            <h2 class="titleprin text-2xl font-bold mb-3">Mi Educación</h2>
+            <p class="p-prin text-sm">Una descripción detallada de mi formación académica y experiencia educativa</p>
         </div>
+<div class="grid grid-cols-2 gap-6 max-w-6xl mx-auto tarjeta-position-education"> 
+    <!-- Tarjeta de imagen -->
+    <div class="bg-card-at tarjeta-effects-education p-8 flex-center transform transition duration-500 ease-out hover:scale-105 hover:shadow-cyan rounded-2xl">
+        <div class="tarjeta-contenido-education">
+            <img src="<%= picture.imageUrl %>" alt="Mi Foto"
+                class="profile__image">
+        </div>
+    </div>
 
-        <div class="grid grid-cols-2 gap-6 max-w-6xl mx-auto" style="display: grid;">
-            <!-- Tarjeta de imagen -->
-            <div class="tarjeta-color-education tarjeta-effects-education p-8" style="display: flex; align-items: center; justify-content: center;">
-                <div class="tarjeta-contenido-education tarjeta-position-education">
-                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" 
-                         alt="Mi Foto"
-                         class="img-education img-size-sm img-size-md img-size-lg img-size-xl img-size-2xl">
-                </div>
+    <!-- Tarjeta de descripción -->
+    <div class="bg-card-at tarjeta-effects-education p-6  transform transition duration-500 ease-out hover:scale-105 hover:shadow-cyan rounded-2xl">
+        <div class="tarjeta-contenido-education flex flex-col items-start">
+            <h3 class="text-cyan font-medium mb-3 text-xl">Mi Historia</h3>
+            <p class="p-prin text-sm">
+                Soy un desarrollador full stack con más de 5 años de experiencia en el desarrollo web.
+                Mi pasión por la tecnología comenzó desde joven y me ha llevado a especializarme en
+                JavaScript, React, Node.js y bases de datos. Disfruto creando soluciones innovadoras
+                y eficientes que resuelvan problemas reales.<br><br>
+                Mi formación incluye estudios en ingeniería de software y múltiples certificaciones
+                en tecnologías modernas. Siempre estoy buscando aprender nuevas habilidades y
+                mantenerme actualizado con las últimas tendencias en desarrollo web.
+            </p>
+        </div>
+    </div>
+</div>
+
+
+        <!-- Sección de Video de Presentación -->
+        <section class="video-section">
+            <div class="max-w-6xl mx-auto text-center mb-6">
+                <h2 class="titleprin text-2xl font-bold mb-3">Mi Video de Presentación</h2>
+                <p class="p-prin text-sm">Conóceme mejor a través de este video donde comparto mi pasión por el
+                    desarrollo</p>
             </div>
 
-            <!-- Tarjeta de descripción -->
-            <div class="tarjeta-color-education tarjeta-effects-education p-6" style="border-radius: 0.5rem;">
-                <div class="tarjeta-contenido-education tarjeta-position-education" style="flex-direction: column; align-items: flex-start;">
-                    <h3 class="subtitle" style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.75rem;">Mi Historia</h3>
-                    <p class="p-prin" style="font-size: 0.875rem;">
-                        Soy un desarrollador full stack con más de 5 años de experiencia en el desarrollo web. 
-                        Mi pasión por la tecnología comenzó desde joven y me ha llevado a especializarme en 
-                        JavaScript, React, Node.js y bases de datos. Disfruto creando soluciones innovadoras 
-                        y eficientes que resuelvan problemas reales.<br><br>
-                        Mi formación incluye estudios en ingeniería de software y múltiples certificaciones 
-                        en tecnologías modernas. Siempre estoy buscando aprender nuevas habilidades y 
-                        mantenerme actualizado con las últimas tendencias en desarrollo web.
-                    </p>
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <!-- Reemplaza el src con el enlace a tu video de YouTube o Vimeo -->
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Mi Presentación"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+
+                    <!-- Alternativa: Si prefieres cargar un video directamente -->
+                    <!--
+                    <video controls poster="ruta/a/tu/imagen-de-portada.jpg">
+                        <source src="ruta/a/tu/video.mp4" type="video/mp4">
+                        Tu navegador no soporta el elemento de video.
+                    </video>
+                    -->
+
+                    <div class="video-overlay">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
                 </div>
+                <p class="video-caption">Haz clic para reproducir mi video de presentación</p>
             </div>
-        </div>
+        </section>
     </main>
 
     <script>
         function changeLanguage(lang) {
             window.location.href = `?lang=${lang}`;
         }
+
+        // Script para controlar la reproducción del video
+        document.addEventListener('DOMContentLoaded', function () {
+            const videoOverlay = document.querySelector('.video-overlay');
+            const iframe = document.querySelector('iframe');
+            const playButton = document.querySelector('.play-button');
+
+            if (videoOverlay && iframe && playButton) {
+                videoOverlay.addEventListener('click', function () {
+                    // Obtener la URL del iframe y agregar autoplay
+                    const iframeSrc = iframe.src;
+                    if (!iframeSrc.includes('autoplay=1')) {
+                        iframe.src = iframeSrc.includes('?') ?
+                            iframeSrc + '&autoplay=1' :
+                            iframeSrc + '?autoplay=1';
+                    }
+
+                    // Ocultar el overlay después de hacer clic
+                    videoOverlay.style.opacity = '0';
+                    videoOverlay.style.pointerEvents = 'none';
+                });
+            }
+
+            // Alternativa para videos HTML5 nativos
+            const videoElement = document.querySelector('video');
+            if (videoElement) {
+                videoElement.addEventListener('play', function () {
+                    videoOverlay.style.opacity = '0';
+                    videoOverlay.style.pointerEvents = 'none';
+                });
+
+                videoElement.addEventListener('pause', function () {
+                    videoOverlay.style.opacity = '1';
+                    videoOverlay.style.pointerEvents = 'auto';
+                });
+            }
+        });
     </script>
 </body>
+
 </html>

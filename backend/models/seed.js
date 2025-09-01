@@ -17,16 +17,20 @@ const translations = {
         es: "Hola, bienvenido a mi web",
         en: "Hello, welcome to my website"
       },
-      description: {
+      info: {
         es: {
           inicio: "Soy ",
           nombre: "Nico Páez",
-          fin: ", un desarrollador de software"
+          fin: ", un desarrollador de software",
+          profesion:"Desarrollador de Software",
+          description: "Desarrollador Fullstack, especializado en crear aplicaciones intuitivas, rápidas y optimizadas que consumen menos recursos, ofreciendo soluciones eficientes y de alto impacto para tus necesidades."
         },
         en: {
-          inicio: "I'm ",
+          inicio: "Soy ",
           nombre: "Nico Páez",
-          fin: ", a software developer"
+          fin: ", a software developer",
+          profesion:"Software Developer",
+          description: "Full Stack Developer, specialized in building intuitive, fast, and optimized applications that minimize resource usage, delivering efficient and high-impact solutions for your needs."
         }
       }
     },

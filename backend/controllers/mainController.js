@@ -1,22 +1,24 @@
 /* backend/controllers/mainController.js*/
 /* This script handles the logic of the main page/ Este script maneja la lógica de la página principal*/
 
-const { Index, Language,Picture} = require('../models/model.js');
+const { Index, Language,Picture,Projects} = require('../models/model.js');
 // Function to render the main page/Método para renderizar la página principal
 exports.getIndex = async (req, res) => {
   try {
     const lang = req.query.lang || 'es';
-    const [indexData, languages,picture] = await Promise.all([ // Minúscula "l"
+    const [indexData, languages,picture,projects] = await Promise.all([ // Minúscula "l"
       Index.findOne({}),
       Language.find({}),
-      Picture.findOne({})
+      Picture.findOne({}),
+      Projects.findOne().lean()
     ]);
     res.render('index', {
       lang:lang,
-      t: indexData.INDEXJS,
+      dataBio: indexData.INDEXJS.INTRO.info,
       nav: indexData.INDEXJS.NAV,
       languages: languages, // Variable en minúscula
-      picture:picture
+      picture:picture,
+      t:projects
       
     });
   } catch (error) {
