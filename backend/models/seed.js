@@ -1,7 +1,7 @@
 //backend/models/seed.js
 //Script that loads data into the database/Script que carga los datos en la base de datos
 const mongoose = require('mongoose');
-const { Index, Education, Skill, Aboutme, Language, Projects, Contact, Picture } = require('./model');
+const { Index, Education, Skill, Aboutme, Language, Projects, Contact, Picture, Icons } = require('./model');
 mongoose.connect('mongodb://localhost:27017/PORTFOLIO', {
   useNewUrlParser: true,
   useUnifiedTopology: true,
@@ -22,14 +22,14 @@ const translations = {
           inicio: "Soy ",
           nombre: "Nico Páez",
           fin: ", un desarrollador de software",
-          profesion:"Desarrollador de Software",
+          profesion: "Desarrollador de Software",
           description: "Desarrollador Fullstack, especializado en crear aplicaciones intuitivas, rápidas y optimizadas que consumen menos recursos, ofreciendo soluciones eficientes y de alto impacto para tus necesidades."
         },
         en: {
           inicio: "Soy ",
           nombre: "Nico Páez",
           fin: ", a software developer",
-          profesion:"Software Developer",
+          profesion: "Software Developer",
           description: "Full Stack Developer, specialized in building intuitive, fast, and optimized applications that minimize resource usage, delivering efficient and high-impact solutions for your needs."
         }
       }
@@ -97,6 +97,7 @@ const translations = {
       es: "Aquí están algunas de mis habilidades técnicas y herramientas con las que trabajo.",
       en: "Here are some of my technical skills and tools I work with."
     },
+    GeneralTitle: { es: "Habilidades Generales", en: "General Skills" },
     categories: {
       frontend: [
         { html: "/img/skills/frontend/html.svg" },
@@ -135,11 +136,23 @@ const translations = {
     },
     storyTitle: { es: "Mi Historia", en: "My Story" },
     storyContent: {
-
-      es: "Como desarrollador independiente, he creado aplicaciones modernas donde la funcionalidad intuitiva y la eficiencia técnica son pilares fundamentales. Mi enfoque se centra en:\n✔️ Arquitecturas robustas: Sistemas organizados que priorizan mantenibilidad y rendimiento.\n✔️ Experiencias de usuario fluidas: Equilibrio entre usabilidad y lógica técnica sólida.\n✔️ Metodologías ágiles: Iteraciones rápidas basadas en feedback realista.\nDestaco por:\nComunicación técnica efectiva en inglés y español (lectura/escritura avanzada + competencia conversacional profesional).\nCapacidad para traducir requerimientos complejos en soluciones modularizadas y documentadas.\nEnfoque colaborativo: Sinergia con diseñadores y stakeholders para alinear visión técnica y objetivos de negocio.\nApasionado por el desarrollo estratégico, complemento mi trabajo con análisis de tendencias UX en narrativas audiovisuales y entrenamiento físico intensivo, disciplinas que refuerzan mi perseverancia para resolver desafíos técnicos.",
-      en: "As a freelance developer, I’ve built modern applications where intuitive functionality and technical efficiency are foundational pillars. My focus centers on:\n✔️ Robust Architectures: Organized systems prioritizing maintainability and performance.\n✔️ Seamless User Experiences: Balance between usability and solid technical logic.\n✔️ Agile Methodologies: Rapid iterations driven by actionable feedback.\nI excel in:\nEffective technical communication in English and Spanish (advanced reading/writing + professional conversational competence).\nTranslating complex requirements into modularized, well-documented solutions.\nCollaborative workflows: Synergy with designers and stakeholders to align technical vision with business objectives.\nPassionate about strategic development, I complement my work by analyzing UX trends in audiovisual narratives and practicing intensive physical training – disciplines that strengthen my perseverance in tackling technical challenges."
-
+      es: "Como desarrollador independiente, he creado aplicaciones modernas donde la funcionalidad intuitiva y la eficiencia técnica son pilares fundamentales. Mi enfoque se centra en:\n✔️ Arquitecturas robustas: Sistemas organizados que priorizan mantenibilidad y rendimiento.\n✔️ Experiencias de usuario fluidas: Equilibrio entre usabilidad y lógica técnica sólida.\n✔️ Metodologías ágiles: Iteraciones rápidas basadas en feedback realista.\nDestaco por:\n🌐 Comunicación técnica efectiva en inglés y español (lectura/escritura avanzada + competencia conversacional profesional).\n🧩 Capacidad para traducir requerimientos complejos en soluciones modularizadas y documentadas.\n🤝 Enfoque colaborativo: Sinergia con diseñadores y stakeholders para alinear visión técnica y objetivos de negocio.\n🔥 Apasionado por el desarrollo estratégico, complemento mi trabajo con análisis de tendencias UX en narrativas audiovisuales y entrenamiento físico intensivo, disciplinas que refuerzan mi perseverancia para resolver desafíos técnicos.",
+      en: "As a freelance developer, I've built modern applications where intuitive functionality and technical efficiency are foundational pillars. My focus centers on:\n✔️ Robust Architectures: Organized systems prioritizing maintainability and performance.\n✔️ Seamless User Experiences: Balance between usability and solid technical logic.\n✔️ Agile Methodologies: Rapid iterations driven by actionable feedback.\nI excel in:\n🌐 Effective technical communication in English and Spanish (advanced reading/writing + professional conversational competence).\n🧩 Translating complex requirements into modularized, well-documented solutions.\n🤝 Collaborative workflows: Synergy with designers and stakeholders to align technical vision with business objectives.\n🔥 Passionate about strategic development, I complement my work by analyzing UX trends in audiovisual narratives and practicing intensive physical training – disciplines that strengthen my perseverance in tackling technical challenges."
+ },
+    PresentationTitle: {
+      es: "¿Quién soy?",
+      en: "Who I Am"
+    },
+    PresentationDescription: {
+      es: "Descubre más sobre mí en este video, donde comparto mi pasión por el desarrollo y la tecnología.",
+      en: "Learn more about me in this video, where I share my passion for development and technology."
+    },
+    OtherInfo: {
+      es: "Haz clic en el video para ver mi presentación.",
+      en: "Click the video to watch my presentation."
     }
+
+
   },
   contact: {
     title: { es: "Contacto", en: "Contact Me" },
@@ -161,6 +174,14 @@ const databaseData = {
     { code: 'en', flag: '/img/flags/UK-F.svg' }
   ],
   picture: { imageUrl: '/img/nico/nico.jpg' },
+  icons: [
+    { name: "btnlefticon", path: "/img/icons/btnleft.svg" },
+    { name: "githubicon", path: "/img/icons/github.svg" },
+    { name: "linkedinicon", path: "/img/icons/linkedin.svg" },
+    { name: "downloadicon", path: "/img/icons/download.svg" },
+    { name: "youtubeicon", path: "/img/icons/youtube.svg" },
+    { name: "barhamb", path: "/img/icons/barhamb.svg" }
+  ],
 
   index: {
     INDEXJS: {
@@ -175,123 +196,121 @@ const databaseData = {
     institution: translations.education.institutions
   },
   projects: {
-  title: { es: "Proyectos", en: "Projects" },
-  description: {
-    es: "Estos son algunos de mis proyectos destacados...",
-    en: "These are some of my featured projects..."
-  },
-  labels: {
-    description: { es: "Descripción", en: "Description" },
-    challenges: { es: "Desafíos", en: "Challenges" },
-    achievements: { es: "Logros", en: "Achievements" }
-  },
-  projects: [
-    {
-      title: {
-        es: "E-commerce de Ropa Masculina",
-        en: "Men's Clothing E-commerce"
-      },
-      description: {
-        es: "Tienda online de ropa masculina con filtros personalizados, carrito de compras y pasarela de pago integrada.",
-        en: "Online men's clothing store with custom filters, shopping cart, and integrated payment gateway."
-      },
-      technologies: {
-        es: ["Next.js", "Tailwind", "Node.js", "Mocks"],
-        en: ["Next.js", "Tailwind", "Node.js", "Mocks"]
-      },
-      challenges: {
-        es: ["Implementar arquitectura hexagonal, separando la lógica de negocio de la interfaz de usuario."],
-        en: ["Implementing hexagonal architecture to decouple business logic from the user interface."]
-      },
-      achievements: {
-        es: ["Diseño intuitivo y eficaz, fácil de navegar y sin dependencia de tecnologías específicas."],
-        en: ["Intuitive and effective design, easy to navigate, and not dependent on specific technologies."]
-      },
-      imageUrl: "/img/projects/categoriatienda.png",
-      imageSwiperUrl: "/img/projects/eccomerceprincipal.png"
+    title: { es: "Proyectos", en: "Projects" },
+    description: {
+      es: "Estos son algunos de mis proyectos destacados...",
+      en: "These are some of my featured projects..."
     },
-    {
-      title: {
-        es: "Conversor Web de Documentos",
-        en: "Web Document Converter"
-      },
-      description: {
-        es: "Aplicación para convertir documentos Word, PDF y PNG directamente desde el navegador.",
-        en: "App to convert Word, PDF, and PNG documents directly from the browser."
-      },
-      technologies: {
-        es: ["HTML", "CSS Puro", "JavaScript", "Node.js", "LibreOffice", "Docker"],
-        en: ["HTML", "Pure CSS", "JavaScript", "Node.js", "LibreOffice", "Docker"]
-      },
-      challenges: {
-        es: ["Desplegar el contenedor Docker en una VPS sin utilizar librerías externas."],
-        en: ["Deploying the Docker container on a VPS without using external libraries."]
-      },
-      achievements: {
-        es: ["Conversión de documentos sin dependencias externas, garantizando mayor control del entorno."],
-        en: ["Document conversion without external dependencies, ensuring greater control over the environment."]
-      },
-      imageUrl: "/img/projects/paginainicioconvertidor.png",
-      imageSwiperUrl: "/img/projects/paginainicioconvertidor.png"
+    labels: {
+      description: { es: "Descripción", en: "Description" },
+      challenges: { es: "Desafíos", en: "Challenges" },
+      achievements: { es: "Logros", en: "Achievements" }
     },
-    {
-      title: {
-        es: "Portafolio Web Personal",
-        en: "Personal Web Portfolio"
+    projects: [
+      {
+        title: {
+          es: "E-commerce de Ropa Masculina",
+          en: "Men's Clothing E-commerce"
+        },
+        description: {
+          es: "Tienda online de ropa masculina con filtros personalizados, carrito de compras y pasarela de pago integrada.",
+          en: "Online men's clothing store with custom filters, shopping cart, and integrated payment gateway."
+        },
+        technologies: {
+          es: ["Next.js", "Tailwind", "Node.js", "Mocks"],
+          en: ["Next.js", "Tailwind", "Node.js", "Mocks"]
+        },
+        challenges: {
+          es: ["Implementar arquitectura hexagonal, separando la lógica de negocio de la interfaz de usuario."],
+          en: ["Implementing hexagonal architecture to decouple business logic from the user interface."]
+        },
+        achievements: {
+          es: ["Diseño intuitivo y eficaz, fácil de navegar y sin dependencia de tecnologías específicas."],
+          en: ["Intuitive and effective design, easy to navigate, and not dependent on specific technologies."]
+        },
+        imageUrl: "/img/projects/categoriatienda.png",
+        imageSwiperUrl: "/img/projects/eccomerceprincipal.png"
       },
-      description: {
-        es: "Sitio web personal para mostrar mis proyectos, experiencia y habilidades.",
-        en: "Personal website to showcase my projects, experience, and skills."
+      {
+        title: {
+          es: "Conversor Web de Documentos",
+          en: "Web Document Converter"
+        },
+        description: {
+          es: "Aplicación para convertir documentos Word, PDF y PNG directamente desde el navegador.",
+          en: "App to convert Word, PDF, and PNG documents directly from the browser."
+        },
+        technologies: {
+          es: ["HTML", "CSS Puro", "JavaScript", "Node.js", "LibreOffice", "Docker"],
+          en: ["HTML", "Pure CSS", "JavaScript", "Node.js", "LibreOffice", "Docker"]
+        },
+        challenges: {
+          es: ["Desplegar el contenedor Docker en una VPS sin utilizar librerías externas."],
+          en: ["Deploying the Docker container on a VPS without using external libraries."]
+        },
+        achievements: {
+          es: ["Conversión de documentos sin dependencias externas, garantizando mayor control del entorno."],
+          en: ["Document conversion without external dependencies, ensuring greater control over the environment."]
+        },
+        imageUrl: "/img/projects/paginainicioconvertidor.png",
+        imageSwiperUrl: "/img/projects/paginainicioconvertidor.png"
       },
-      technologies: {
-        es: ["HTML", "EJS", "CSS", "Node.js", "Sistema de Partículas", "MongoDB"],
-        en: ["HTML", "EJS", "CSS", "Node.js", "Particle System", "MongoDB"]
+      {
+        title: {
+          es: "Portafolio Web Personal",
+          en: "Personal Web Portfolio"
+        },
+        description: {
+          es: "Sitio web personal para mostrar mis proyectos, experiencia y habilidades.",
+          en: "Personal website to showcase my projects, experience, and skills."
+        },
+        technologies: {
+          es: ["HTML", "EJS", "CSS", "Node.js", "Sistema de Partículas", "MongoDB"],
+          en: ["HTML", "EJS", "CSS", "Node.js", "Particle System", "MongoDB"]
+        },
+        challenges: {
+          es: ["Desarrollar la página desde cero aplicando arquitectura MVC y motor de plantillas."],
+          en: ["Building the website from scratch using MVC architecture and template engine."]
+        },
+        achievements: {
+          es: ["Código modular, escalable y fácil de mantener a largo plazo."],
+          en: ["Modular, scalable, and long-term maintainable code."]
+        },
+        imageUrl: "/img/projects/portafolioskills.png",
+        imageSwiperUrl: "/img/projects/portafolioinicio.png"
       },
-      challenges: {
-        es: ["Desarrollar la página desde cero aplicando arquitectura MVC y motor de plantillas."],
-        en: ["Building the website from scratch using MVC architecture and template engine."]
-      },
-      achievements: {
-        es: ["Código modular, escalable y fácil de mantener a largo plazo."],
-        en: ["Modular, scalable, and long-term maintainable code."]
-      },
-      imageUrl: "/img/projects/portafolioskills.png",
-      imageSwiperUrl: "/img/projects/portafolioinicio.png"
-    },
-    {
-      title: {
-        es: "Videojuego Educativo Serio",
-        en: "Serious Educational Game"
-      },
-      description: {
-        es: "Videojuego educativo interactivo enfocado en la concientización ambiental para niños y adolescentes.",
-        en: "Interactive educational video game focused on environmental awareness for children and teens."
-      },
-      technologies: {
-        es: ["C#", "Unity", "API de Facebook", "Firebase"],
-        en: ["C#", "Unity", "Facebook API", "Firebase"]
-      },
-      challenges: {
-        es: ["Usar la interactividad como herramienta de aprendizaje eficaz para jóvenes."],
-        en: ["Using interactivity as an effective learning tool for young people."]
-      },
-      achievements: {
-        es: ["Promover la conciencia ambiental de forma atractiva, más allá de métodos tradicionales."],
-        en: ["Promoting environmental awareness in an engaging way, beyond traditional methods."]
-      },
-      imageUrl: "/img/projects/gameplay.png",
-      imageSwiperUrl: "/img/projects/recicladitos.png"
-    }
-  ]
-}
-
-,
-
-
+      {
+        title: {
+          es: "Videojuego Educativo\nSerio",
+          en: "Serious Educational Game"
+        },
+        description: {
+          es: "Videojuego educativo interactivo enfocado en la concientización ambiental para niños y adolescentes.",
+          en: "Interactive educational video game focused on environmental awareness for children and teens."
+        },
+        technologies: {
+          es: ["C#", "Unity", "API de Facebook", "Firebase"],
+          en: ["C#", "Unity", "Facebook API", "Firebase"]
+        },
+        challenges: {
+          es: ["Usar la interactividad como herramienta de aprendizaje eficaz para jóvenes."],
+          en: ["Using interactivity as an effective learning tool for young people."]
+        },
+        achievements: {
+          es: ["Promover la conciencia ambiental de forma atractiva, más allá de métodos tradicionales."],
+          en: ["Promoting environmental awareness in an engaging way, beyond traditional methods."]
+        },
+        imageUrl: "/img/projects/gameplay.png",
+        imageSwiperUrl: "/img/projects/recicladitos.png"
+      }
+    ]
+  }
+  ,
   skills: {
     DATA: {
       title: translations.skills.title,
-      description: translations.skills.description
+      description: translations.skills.description,
+      GeneralTitle: translations.skills.GeneralTitle,
     },
     pictures: translations.skills.categories
   },
@@ -300,7 +319,11 @@ const databaseData = {
     title: translations.about.title,
     description: translations.about.description,
     mihistoria: translations.about.storyTitle,
-    mihistoriadesc: translations.about.storyContent
+    mihistoriadesc: translations.about.storyContent,
+    PresentationTitle: translations.about.PresentationTitle,
+    PresentationDescription:translations.about.PresentationDescription,
+    OtherInfo:translations.about.OtherInfo,
+
   },
 
   contact: {
@@ -323,6 +346,8 @@ const seedDatabase = async () => {
       Contact.deleteMany(),
       Language.deleteMany(),
       Picture.deleteMany(),
+      Icons.deleteMany(),
+
 
     ]);
 
@@ -336,6 +361,7 @@ const seedDatabase = async () => {
       Contact.create(databaseData.contact),
       Language.create(databaseData.languages),
       Picture.create(databaseData.picture),
+      Icons.insertMany(databaseData.icons),
 
     ]);
 

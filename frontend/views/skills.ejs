@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Skills - Estilos Personalizados</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="/css/output.css" rel="stylesheet">
 </head>
 <body class="bg-theme text-white">
@@ -13,18 +12,15 @@
       <%- include('partials/language') %>
 
     </div>
+    
 
     <div style="padding: 20px; max-width: 1200px; margin: 0 auto;">
         <!-- Botón de volver -->
         <header>
-            <div style="margin: 0 auto; padding: 1rem 1rem;">
-                <button class="btn-volver">
-                    <i class="fas fa-arrow-left"></i>
-                </button>
-            </div>
+           <%- include('partials/volver') %>
         </header>
-
-        <h1 class="text-cyan text-glow" style="text-align: center; margin-bottom: 2rem;">Habilidades Técnicas</h1>
+        <%=console.log(skills.title[lang])%>
+        <h1 class="text-cyan text-glow" style="text-align: center; margin-bottom: 2rem;"><%=skills.title[lang]%></h1>
 
         <!-- Contenedor principal -->
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 1rem;">
@@ -98,7 +94,7 @@
 
             <!-- Sección General -->
             <div class="bg-card-at" style="padding: 1.25rem; text-align: center; margin-top: 1.25rem; grid-column: span 2;">
-                <h2 class="text-2xl font-bold mb-2.5 text-cyan">GENERALES</h2>
+                <h2 class="text-2xl font-bold mb-2.5 text-cyan"><%=skills.GeneralTitle[lang]%></h2>
                 <div style="display: flex; justify-content: center;">
                     <div class="grid-skills grid-cols-3" style="max-width: 1000px; width: 100%;">
                         <div style="padding: 0.5rem;">

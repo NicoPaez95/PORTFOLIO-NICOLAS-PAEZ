@@ -1,25 +1,48 @@
-<!-- /frontend/views/500.ejs -->
+<!-- /frontend/views/404.ejs -->
 <!DOCTYPE html>
-<html lang="es">
+<html lang="<%= lang %>">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Error del Servidor</title>
+  <title>
+    <% if (lang==='es' ) { %>Página No Encontrada<% } else { %>Page Not Found<% } %>
+  </title>
   <link href="/css/output.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
 
 <body class="bg-theme text-white flex justify-center items-center min-h-screen relative">
 
-  <!--Main Container-/ Contenido principal -->
+  <!--Main Container / Contenido principal -->
   <main class="bg-card-at w-full max-w-lg p-6 rounded shadow-lg text-center animate-fadeIn">
-    <h1 class="text-3xl font-bold mb-4">500 - Error del Servidor</h1>
-    <p class="text-lg mb-4">Lo sentimos, ha ocurrido un error interno.</p>
+    <h1 class="text-3xl font-bold mb-4">
+      <% if (lang==='es' ) { %>
+        500 - Error Interno
+        <% } else { %>
+          500 - Internal Server Error
+          <% } %>
+    </h1>
 
-    <a href="/" class="mt-6 inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded transition">
-      Volver al inicio
+    <p class="text-lg mb-4">
+      <% if (lang==='es' ) { %>
+        Lo sentimos, hubo un error interno en el servidor.
+        <% } else { %>
+          Sorry, there was an internal server error.
+          <% } %>
+    </p>
+
+    <a href="/?lang=<%= lang %>"
+      class="mt-6 inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded transition">
+      <% if (lang==='es' ) { %>
+        intentelo nuevamente
+        <% } else { %>
+         try again
+          <% } %>
     </a>
+
   </main>
 
 </body>
+
 </html>

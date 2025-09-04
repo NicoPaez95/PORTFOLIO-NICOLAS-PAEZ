@@ -1,58 +1,62 @@
 /* backend/controllers/contactController.js */
-/*This script handles the logic of the contact sheet/formulario de contacto/Este script maneja la lógica de la hoja de contacto/formulario de contacto*/
 require('dotenv').config();
-const { Contact, Language } = require('../models/model');
+const { Contact, Language, Icons } = require('../models/model');
 const nodemailer = require('nodemailer');
 const { body, validationResult } = require('express-validator');
-/*RENDER CONTACT ME/RENDERIZA LA HOJA DE CONTACTO*/
+
+/* RENDER CONTACT ME */
 exports.renderContactMe = async (req, res) => {
   const lang = req.query.lang || 'es';
+  res.cookie('lang', lang, { maxAge: 30 * 24 * 60 * 60 * 1000, httpOnly: true });
   try {
     const contactData = await Contact.findOne();
     const languageData = await Language.find().lean();
-
-    if (!contactData) {
-      return res.render('contactMe', {
-        title: 'Contact',
-        fields: 'No se encontraron datos de contacto.',
-        errorMessage: 'No se encontró ninguna educación en la base de datos.',
-        lang: lang,
-        languages: []
-      });
-    }
+    const icons = await Icons.find();
 
     return res.render('contactMe', {
-      title: contactData?.title,
-      fields: contactData?.fields,
-      lang: lang,
-      languages: languageData
+      title: contactData?.title || 'Contact Me',
+      fields: contactData?.fields || {},
+      lang,
+      languages: languageData,
+      icons,
+      csrfToken: req.csrfToken()
     });
+
   } catch (error) {
     console.error('Error:', error);
     res.status(500).send('Error interno');
   }
 };
-/*VALIDATE FORM/VALIDA EL FORMULARIO*/
+
+/* VALIDATE FORM */
 exports.validateForm = [
   body('name').notEmpty().withMessage('El nombre es obligatorio.').trim().escape(),
   body('email').isEmail().withMessage('El email es inválido.').normalizeEmail().trim(),
   body('message').notEmpty().withMessage('El mensaje es obligatorio.').trim().escape()
 ];
-/*HANDLE FORM SUBMISSION/MANEJA EL ENVIO DEL FORMULARIO*/
+
+/* HANDLE FORM SUBMISSION */
 exports.handleFormSubmission = [
   ...exports.validateForm,
   async (req, res) => {
     const errors = validationResult(req);
     const lang = req.query.lang || 'es';
 
+    // ✅ Cargar siempre los datos necesarios para renderizar la vista
+    const contactData = await Contact.findOne();
+    const languageData = await Language.find().lean();
+    const icons = await Icons.find();
+
     if (!errors.isEmpty()) {
       return res.render('contactMe', {
-        title: 'Contact Me',
-        csrfToken: req.csrfToken(),
+        title: contactData?.title || 'Contact Me',
+        fields: contactData?.fields || {},
         formData: req.body,
         errors: errors.mapped(),
         lang,
-        languages: []
+        languages: languageData,
+        icons,
+        csrfToken: req.csrfToken()
       });
     }
 
@@ -79,27 +83,41 @@ exports.handleFormSubmission = [
 
       await transporter.sendMail(mailOptions);
 
-      // ✅ Obtenemos idiomas antes de renderizar
-      const languages = await Language.find().lean();
+      // ... código anterior igual hasta el sendMail
 
-      // ✅ Renderizamos la vista de thankyou
-      res.render('thankyou', {
-        lang,
-        title: lang === 'es' ? 'Gracias' : 'Thank You',
-        languages
-      });
+      await transporter.sendMail(mailOptions);
+      // Redirigir a página de agradecimiento
+      return res.redirect('/contact/thankyou?lang=' + lang);
+
+      // ... catch igual
 
     } catch (error) {
       console.error('Error enviando el correo:', error);
-      return res.render('contactMe', {
-        title: 'Contact Me',
-        csrfToken: req.csrfToken(),
-        formData: req.body,
-        errors: errors.mapped(),
-        lang,
-        languages: []
-      });
+
+      // Manejar error según tipo de request
+      if (req.xhr || req.headers['x-requested-with'] === 'XMLHttpRequest') {
+        return res.status(500).json({
+          success: false,
+          message: 'Error enviando el correo. Intente nuevamente.'
+        });
+      } else {
+        return res.render('contactMe', {
+          title: contactData?.title || 'Contact Me',
+          fields: contactData?.fields || {},
+          formData: req.body,
+          errors: { send: { msg: 'Error enviando el correo. Intente nuevamente.' } },
+          lang,
+          languages: languageData,
+          icons,
+          csrfToken: req.csrfToken()
+        });
+      }
     }
   }
 ];
 
+/* THANK YOU PAGE */
+exports.thankYouPage = async (req, res) => {
+  const lang = req.query.lang || req.cookies.lang || 'es';
+  res.render('thankyou', { lang });
+};

@@ -13,7 +13,20 @@
   <link href="/css/output.css" rel="stylesheet" />
   <!-- Swiper CSS -->
   <link rel="stylesheet" href="/swiper/swiper-bundle.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+
+    .swiper-slide {
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .aspect-w-16 {
+      flex: 1;
+      min-height: 300px;
+    }
+  </style>
+
 
 </head>
 
@@ -51,7 +64,7 @@
           <div class="swiper-slide relative">
             <!--Main Picture/ Imagen principal -->
             <div class="aspect-w-16 aspect-h-9 w-full">
-              <img src="<%= project.imageSwiperUrl || project.imageUrl %>" alt="Proyecto <%= i+1 %>"
+              <img src="<%= project.imageSwiperUrl %>" alt="Proyecto <%= i+1 %>"
                 class="w-full h-full object-contain bg-gray-100 p-4 border border-gray-200 rounded-xl" loading="lazy" />
             </div>
 
@@ -97,8 +110,8 @@
   </main>
   <!--Contact Button/ Botón de contacto -->
   <footer class="text-center py-10 bg-theme">
-    <a href="/contacto"
-      class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition transform hover:scale-105">
+    <a href="/contact"
+      class="btn-contact px-6 py-3 rounded-lg  transition transform hover:scale-105">
       ¿<%= lang==='es' ? 'Interesado en mi trabajo?' : 'Interested in my work?' %> ¡<%= lang==='es' ? 'Contáctame!'
           : 'Contact me!' %>
     </a>

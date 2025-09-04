@@ -95,6 +95,10 @@ const skillSchema = new mongoose.Schema({
     description: {
       es: { type: String, required: true },
       en: { type: String, required: true }
+    },
+    GeneralTitle: {
+      es: { type: String, required: true },
+      en: { type: String, required: true }
     }
   },
   pictures: {
@@ -130,7 +134,20 @@ const aboutMeSchema = new mongoose.Schema({
   mihistoriadesc: {
     es: { type: String, required: true },
     en: { type: String, required: true }
+  },
+    PresentationTitle: {
+    es: { type: String, required: true },
+    en: { type: String, required: true }
+  },
+    PresentationDescription: {
+    es: { type: String, required: true },
+    en: { type: String, required: true }
+  },
+      OtherInfo: {
+    es: { type: String, required: true },
+    en: { type: String, required: true }
   }
+
 });
 
 // Projects Schema/ Esquema para Proyectos
@@ -205,6 +222,14 @@ const pictureSchema = new mongoose.Schema({
 imageUrl: { type: String, required: true }
 });
 
+const iconsSchema = new mongoose.Schema({
+  name: String,
+  path: String
+});
+
+
+
+
 //Model Creation/ Creación de modelos
 const Index = mongoose.model("INDEX", indexSchema);
 const Education = mongoose.model("EDUCATION", educationSchema);
@@ -214,6 +239,7 @@ const Projects = mongoose.model("PROJECTS", projectsSchema);
 const Contact = mongoose.model("CONTACT", contactSchema);
 const Language = mongoose.model("LANGUAGE", languageSchema);
 const Picture = mongoose.model("PICTURE", pictureSchema);
+const Icons = mongoose.model('Icons', iconsSchema);
 
 module.exports = {
   Index,
@@ -223,5 +249,6 @@ module.exports = {
   Projects,
   Contact,
   Language,
-  Picture
+  Picture,
+  Icons
 };

@@ -12,7 +12,7 @@
 
   <!--Project Technologies/ Tecnologías por proyecto -->
   <% if (project?.technologies?.[lang]) { %>
-    <ul class="mt-4 flex gap-4 flex-wrap justify-center px-4">
+    <ul class="mt-4 flex gap-4 flex-nowrap justify-center px-4">
       <% project.technologies[lang].forEach(skillName=> {
         const nameLower = skillName.toLowerCase().replace(/\s+/g, '').replace('.', '').replace('#', '');
         let src;

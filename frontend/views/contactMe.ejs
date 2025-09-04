@@ -1,330 +1,87 @@
+<!-- /frontend/views/contactMe.ejs -->
 <!DOCTYPE html>
-<html lang="es">
+<html lang="<%= lang %>">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contacto - Estilos Personalizados</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Variables de colores (consistentes con el tema anterior) */
-        :root {
-            --azul-principal-claro: #0ea5e9;
-            --neon-cyan-glow: #06b6d4;
-            --azul-oscuro-fondo: #1e293b;
-            --azul-oscuro-hover: #334155;
-            --azul-oscuro-profundo: #0f172a;
-            --azul-icono: #38bdf8;
-            --azul-tarjeta: rgba(30, 41, 59, 0.7);
-            --azul-boton: #0ea5e9;
-            --azul-boton-hover: #0384c6;
-            --gris-campo: #374151;
-            --gris-campo-hover: #4b5563;
-            --gris-borde: #4b5563;
-        }
-
-        /* Clases de colores de fondo */
-        .bg-theme {
-            background: linear-gradient(135deg, var(--azul-oscuro-profundo), var(--azul-oscuro-fondo));
-            color: white;
-        }
-
-        .bg-card-at {
-            background: var(--azul-tarjeta);
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Clases de disposición */
-        .flex-center {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .min-h-screen {
-            min-height: 100vh;
-        }
-
-        .w-full {
-            width: 100%;
-        }
-
-        .max-w-lg {
-            max-width: 32rem;
-        }
-
-        /* Espaciado */
-        .p-6 {
-            padding: 1.5rem;
-        }
-
-        .px-4 {
-            padding-left: 1rem;
-            padding-right: 1rem;
-        }
-
-        .py-4 {
-            padding-top: 1rem;
-            padding-bottom: 1rem;
-        }
-
-        .mb-4 {
-            margin-bottom: 1rem;
-        }
-
-        .space-y-4 > * + * {
-            margin-top: 1rem;
-        }
-
-        /* Texto */
-        .text-2xl {
-            font-size: 1.5rem;
-        }
-
-        .font-bold {
-            font-weight: 700;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .text-sm {
-            font-size: 0.875rem;
-        }
-
-        .font-medium {
-            font-weight: 500;
-        }
-
-        /* Formularios */
-        .form-group {
-            margin-bottom: 1rem;
-        }
-
-        .form-label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: white;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 0.5rem;
-            border: 1px solid var(--gris-borde);
-            border-radius: 0.375rem;
-            background-color: var(--gris-campo);
-            color: white;
-            transition: all 0.3s ease;
-        }
-
-        .form-input:hover {
-            background-color: var(--gris-campo-hover);
-        }
-
-        .form-input:focus {
-            outline: none;
-            box-shadow: 0 0 0 2px var(--azul-principal-claro);
-            border-color: var(--azul-principal-claro);
-        }
-
-        .form-textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
-
-        /* Botones */
-        .btn {
-            display: block;
-            width: 100%;
-            padding: 0.5rem 1rem;
-            font-weight: 700;
-            border-radius: 0.375rem;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-align: center;
-        }
-
-        .btn-primary {
-            background-color: var(--azul-boton);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--azul-boton-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.4);
-        }
-
-        /* Botón de volver */
-        .btn-volver {
-            background: rgba(56, 189, 248, 0.2);
-            border: 2px solid var(--neon-cyan-glow);
-            color: white;
-            box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
-            transition: all 0.3s ease;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .btn-volver:hover {
-            background: rgba(56, 189, 248, 0.3);
-            transform: scale(1.05);
-        }
-
-        /* Bandera de idioma */
-        .bandera-idioma {
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-
-        .bandera-idioma:hover {
-            opacity: 0.75;
-            transform: scale(1.1);
-        }
-
-        .bandera-idioma.activa {
-            border-color: var(--azul-principal-claro);
-            border-radius: 3px;
-        }
-
-        /* Utilidades de posición */
-        .absolute {
-            position: absolute;
-        }
-
-        .relative {
-            position: relative;
-        }
-
-        .top-4 {
-            top: 1rem;
-        }
-
-        .right-4 {
-            right: 1rem;
-        }
-
-        .z-50 {
-            z-index: 50;
-        }
-
-        .flex {
-            display: flex;
-        }
-
-        .space-x-2 > * + * {
-            margin-left: 0.5rem;
-        }
-
-        /* Efectos de transición */
-        .transition-colors {
-            transition: background-color 0.3s ease, border-color 0.3s ease;
-        }
-
-        .transition-transform {
-            transition: transform 0.3s ease;
-        }
-
-        .duration-300 {
-            transition-duration: 0.3s;
-        }
-
-        /* Responsive */
-        @media (max-width: 640px) {
-            .max-w-lg {
-                max-width: 90%;
-                margin: 0 1rem;
-            }
-            
-            .p-6 {
-                padding: 1rem;
-            }
-        }
-                    /*estilos lenguaje*/
-         /* Íconos de idioma flotantes */
-        .language-switcher {
-            position: fixed;
-            top: 15px;
-            right: 15px;
-            display: flex;
-            gap: 10px;
-            z-index: 50; /* por encima de todo */
-        }
-
-        .language-switcher img {
-            width: 35px;
-            height: 25px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .language-switcher img:hover {
-            transform: scale(1.1);
-            opacity: 0.85;
-        }
-    </style>
+    <title><%=title[lang]%></title>
+    <link href="/css/output.css" rel="stylesheet">
 </head>
-<body class="bg-theme flex-center min-h-screen">
-            <!-- Selector de idioma -->
-    <div class="language-switcher">
-      <%- include('partials/language') %>
 
-    </div>
-
-    <!-- Botón de volver -->
+<body class="bg-theme  text-white flex justify-center items-center min-h-screen">
+    <!--Back Button/ Botón de Volver -->
     <header>
-        <%- include('partials/volver') %>
+        <div class=" mx-auto mt-auto px-4 py-4">
+            <%- include('partials/volver') %>
+        </div>
     </header>
 
+      <!--Language icons floating in the top right corner/ Íconos de idioma flotando en la esquina superior derecha -->
+      <div class="absolute top-4 right-4 z-50 flex space-x-2">
+        <% languages.forEach(language=> { %>
+          <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110 w-19">
+            <img src="<%= language.flag %>" alt="<%= language.code.toUpperCase() %>"
+              class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
+              title="<%= language.code === 'es' ? 'Español' : 'English' %>">
+          </a>
+          <% }); %>
+      </div>
 
-    <!-- Formulario de contacto -->
+
+   <!--contact form/ Formulario de contacto -->
     <div class="bg-card-at w-full max-w-lg p-6">
-        <h1 class="text-2xl font-bold mb-4 text-center">Contáctame</h1>
+        <h1 class="text-2xl font-bold mb-4 text-center"><%= title[lang] %></h1>
 
-        <form action="/contact" method="POST" class="space-y-4">
-            <input type="hidden" name="_csrf" value="csrf-token-simulado">
 
-            <div class="form-group">
-                <label for="name" class="form-label">Nombre</label>
-                <input 
-                    type="text" 
-                    id="name" 
-                    name="name" 
-                    value=""
-                    class="form-input"
-                >
-            </div>
             
-            <div class="form-group">
-                <label for="email" class="form-label">Email</label>
-                <input 
-                    type="email" 
-                    id="email" 
-                    name="email" 
-                    value=""
-                    class="form-input"
-                >
-            </div>
-            
-            <div class="form-group">
-                <label for="message" class="form-label">Mensaje</label>
-                <textarea 
-                    id="message" 
-                    name="message" 
-                    rows="4"
-                    class="form-input form-textarea"></textarea>
-            </div>
+                <form action="/contact" method="POST" class="space-y-4">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
-            <button type="submit" class="btn btn-primary">
-                Enviar Mensaje
-            </button>
-        </form>
+                    <div>
+                        <label for="name" class="block text-sm font-medium"><%=fields.name[lang]%></label>
+                        <input 
+                          type="text" 
+                          id="name" 
+                          name="name" 
+                          value=""
+                          class="w-full p-2 border border-gray-700 rounded bg-gray-700 text-white 
+                                 hover:bg-gray-600 transition-colors duration-300 
+                                 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        >
+                      </div>
+                      
+                      <div>
+                        <label for="email" class="block text-sm font-medium"><%=fields.email[lang]%></label>
+                        <input 
+                          type="email" 
+                          id="email" 
+                          name="email" 
+                          value=""
+                          class="w-full p-2 border border-gray-700 rounded  bg-gray-700 text-white 
+                                 hover:bg-gray-600 transition-colors duration-300 
+                                 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        >
+                      </div>
+                     
+                      <div>
+                        <label for="message" class="block text-sm font-medium"> <%=fields.message[lang]%></label>
+                        <textarea 
+                          id="message" 
+                          name="message" 
+                          rows="4"
+                          class="w-full p-2 border border-gray-700 rounded bg-gray-700 text-white 
+                                 hover:bg-gray-600 transition-colors duration-300 
+                                 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                      </div>
+
+
+                    <button type="submit"
+                        class="w-full btn-contact font-bold py-2 px-4 rounded">
+                        <%=fields.submit[lang]%>
+                    </button>
+                </form>
     </div>
 </body>
+
 </html>

@@ -8,6 +8,7 @@ const { Education ,Language} = require('../models/model'); // Asegúrate de impo
 exports.getEducation = async (req, res) => {
   try {
     const lang = req.query.lang || 'es'; // Idioma por defecto: español
+    res.cookie('lang', lang, { maxAge: 30*24*60*60*1000, httpOnly: true });
 
     // Obtener los datos de educación desde la base de datos
     const educationData = await Education.findOne(); // Usamos findOne porque esperamos un solo documento

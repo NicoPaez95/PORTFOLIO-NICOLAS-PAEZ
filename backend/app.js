@@ -48,7 +48,7 @@ app.set('view engine', 'ejs'); // Configurar EJS como motor de plantillas
 
 // Middlewares
 // Middlewares en ESTE ORDEN:
-app.use(express.urlencoded({ extended: true })); // Para parsear datos de formularios
+
 app.use(cookieParser());
 app.use(session({ 
   secret: process.env.SESSION_SECRET || 'valor_por_defecto', // Asegúrate de que este valor esté definido correctamente
@@ -56,6 +56,7 @@ app.use(session({
   saveUninitialized: true,
   cookie: { secure: process.env.NODE_ENV === 'production' } // Solo en producción
 }));
+app.use(express.urlencoded({ extended: true })); // Para parsear datos de formularios
 // Configuración CSRF
 app.use(csrf());
 //Middleware for CSRF// Middleware para pasar csrfToken a TODAS las vistas
@@ -79,16 +80,16 @@ app.use('/', routes); //Use the paths defined in index.js// Usar las rutas defin
 app.use('/swiper', express.static(path.join(__dirname, '../node_modules/swiper')));
 
 // Middleware to handle routes not found (404)/Middleware para manejar rutas no encontradas (404)
-app.use((req, res, next) => {
-  res.status(404).render('404', { title: 'Página No Encontrada' });
+app.use((req, res) => {
+  const lang = req.query.lang || req.cookies.lang || 'es';
+  res.status(404).render('404', { lang });
 });
 
 // Middleware to handle server errors (500)/Middleware para manejar errores de servidor (500)
 app.use((err, req, res, next) => {
-  console.error(err.stack);
-  res.status(500).render('500', { title: 'Error del Servidor' });
+  const lang = req.query.lang || req.cookies.lang || 'es';
+  res.status(500).render('500', { lang });
 });
-
 // Configure the port and start the server/Configurar el puerto y iniciar el servidor
 const PORT = process.env.PORT || 3000;
 const HOST = "0.0.0.0";

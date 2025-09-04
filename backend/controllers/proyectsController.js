@@ -1,13 +1,16 @@
 /* backend/controllers/proyectsController.js */
-const { Projects, Language, Skill } = require('../models/model.js');
+const { Projects, Language, Skill,Icons } = require('../models/model.js');
 // Método para renderizar la página de proyectos
 exports.getIndex = async (req, res) => {
   try {
     const lang = req.query.lang || 'es';
-    const [projects, languages, skillData] = await Promise.all([
+    res.cookie('lang', lang, { maxAge: 30*24*60*60*1000, httpOnly: true });
+    const [projects, languages, skillData,icons] = await Promise.all([
       Projects.findOne().lean(),
       Language.find({}).lean(),
-      Skill.findOne().lean()
+      Skill.findOne().lean(),
+      Icons.find()
+
     ]);
     if (!projects) {
       return res.status(404).send('No se encontraron proyectos.');
@@ -25,7 +28,8 @@ exports.getIndex = async (req, res) => {
       lang,
       t: projects, // We pass the entire projects object as t/Pasamos todo el objeto projects como t
       skills: skillData,
-      languages
+      languages,
+      icons:icons
       
     });
 

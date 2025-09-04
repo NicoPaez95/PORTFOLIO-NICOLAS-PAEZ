@@ -1,17 +1,15 @@
-<!-- /frontend/views/education.ejs -->
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Educación - Estilos Personalizados</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/css/output.css">
+    <title>AboutMe</title>
+
 </head>
 
-<body class="bg-theme flex-column h-screen overflow-hidden">
-
+<body class="bg-theme">
     <div class="language-switcher">
         <%- include('partials/language') %>
     </div>
@@ -20,112 +18,51 @@
         <%- include('partials/volver') %>
     </header>
 
-    <main class="flex-1  py-4 px-6 content">
-        <div class="max-w-6xl mx-auto text-center mb-6">
-            <h2 class="titleprin text-2xl font-bold mb-3">Mi Educación</h2>
-            <p class="p-prin text-sm">Una descripción detallada de mi formación académica y experiencia educativa</p>
-        </div>
-<div class="grid grid-cols-2 gap-6 max-w-6xl mx-auto tarjeta-position-education"> 
-    <!-- Tarjeta de imagen -->
-    <div class="bg-card-at tarjeta-effects-education p-8 flex-center transform transition duration-500 ease-out hover:scale-105 hover:shadow-cyan rounded-2xl">
-        <div class="tarjeta-contenido-education">
-            <img src="<%= picture.imageUrl %>" alt="Mi Foto"
-                class="profile__image">
-        </div>
-    </div>
+    <main class="py-4 px-6 content">
+        <h1 class="titleprin">
+            <%= title %>
+        </h1>
+        <p class="p-prin text-xl">
+            <%= description %>
+        </p>
 
-    <!-- Tarjeta de descripción -->
-    <div class="bg-card-at tarjeta-effects-education p-6  transform transition duration-500 ease-out hover:scale-105 hover:shadow-cyan rounded-2xl">
-        <div class="tarjeta-contenido-education flex flex-col items-start">
-            <h3 class="text-cyan font-medium mb-3 text-xl">Mi Historia</h3>
-            <p class="p-prin text-sm">
-                Soy un desarrollador full stack con más de 5 años de experiencia en el desarrollo web.
-                Mi pasión por la tecnología comenzó desde joven y me ha llevado a especializarme en
-                JavaScript, React, Node.js y bases de datos. Disfruto creando soluciones innovadoras
-                y eficientes que resuelvan problemas reales.<br><br>
-                Mi formación incluye estudios en ingeniería de software y múltiples certificaciones
-                en tecnologías modernas. Siempre estoy buscando aprender nuevas habilidades y
-                mantenerme actualizado con las últimas tendencias en desarrollo web.
-            </p>
-        </div>
-    </div>
-</div>
-
-
-        <!-- Sección de Video de Presentación -->
-        <section class="video-section">
-            <div class="max-w-6xl mx-auto text-center mb-6">
-                <h2 class="titleprin text-2xl font-bold mb-3">Mi Video de Presentación</h2>
-                <p class="p-prin text-sm">Conóceme mejor a través de este video donde comparto mi pasión por el
-                    desarrollo</p>
+        <div class="grid grid-cols-2 gap-6">
+            <!-- Tarjeta de imagen -->
+            <div class="bg-card-at p-8">
+                <img src="<%= picture.imageUrl %>" alt="Mi Foto" class="profile__image">
             </div>
 
-            <div class="video-container">
-                <div class="video-wrapper">
-                    <!-- Reemplaza el src con el enlace a tu video de YouTube o Vimeo -->
-                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Mi Presentación"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                    </iframe>
-
-                    <!-- Alternativa: Si prefieres cargar un video directamente -->
-                    <!--
-                    <video controls poster="ruta/a/tu/imagen-de-portada.jpg">
-                        <source src="ruta/a/tu/video.mp4" type="video/mp4">
-                        Tu navegador no soporta el elemento de video.
-                    </video>
-                    -->
-
-                    <div class="video-overlay">
-                        <div class="play-button">
-                            <i class="fas fa-play"></i>
-                        </div>
-                    </div>
+            <!-- Tarjeta de descripción -->
+            <div class="description-card bg-card-at p-8">
+                <div class="text-justify">
+                    <h2 class="description-title">
+                        <span class="emoji">💼</span>
+                        <span id="story-title">
+                            <%= mihistoria %>
+                        </span>
+                    </h2>
+                    
+                    <!-- Contenedor oculto con el contenido sin formato -->
+                    <div id="raw-content"><%= mihistoriadesc %></div>
+                    
+                    <!-- Contenedor donde se insertará el contenido formateado -->
+                    <div id="story-content"></div>
                 </div>
-                <p class="video-caption">Haz clic para reproducir mi video de presentación</p>
             </div>
-        </section>
+        </div>
     </main>
 
+    <!-- Incluir el script externo -->
+    <script src="/js/storyFormatter.js"></script>
+
     <script>
-        function changeLanguage(lang) {
-            window.location.href = `?lang=${lang}`;
-        }
-
-        // Script para controlar la reproducción del video
-        document.addEventListener('DOMContentLoaded', function () {
-            const videoOverlay = document.querySelector('.video-overlay');
-            const iframe = document.querySelector('iframe');
-            const playButton = document.querySelector('.play-button');
-
-            if (videoOverlay && iframe && playButton) {
-                videoOverlay.addEventListener('click', function () {
-                    // Obtener la URL del iframe y agregar autoplay
-                    const iframeSrc = iframe.src;
-                    if (!iframeSrc.includes('autoplay=1')) {
-                        iframe.src = iframeSrc.includes('?') ?
-                            iframeSrc + '&autoplay=1' :
-                            iframeSrc + '?autoplay=1';
-                    }
-
-                    // Ocultar el overlay después de hacer clic
-                    videoOverlay.style.opacity = '0';
-                    videoOverlay.style.pointerEvents = 'none';
-                });
-            }
-
-            // Alternativa para videos HTML5 nativos
-            const videoElement = document.querySelector('video');
-            if (videoElement) {
-                videoElement.addEventListener('play', function () {
-                    videoOverlay.style.opacity = '0';
-                    videoOverlay.style.pointerEvents = 'none';
-                });
-
-                videoElement.addEventListener('pause', function () {
-                    videoOverlay.style.opacity = '1';
-                    videoOverlay.style.pointerEvents = 'auto';
-                });
+        document.addEventListener("DOMContentLoaded", () => {
+            const rawContentDiv = document.getElementById('raw-content');
+            const storyContentDiv = document.getElementById('story-content');
+            
+            if (rawContentDiv && storyContentDiv) {
+                const rawContent = rawContentDiv.textContent;
+                initStoryFormatter(rawContent);
             }
         });
     </script>

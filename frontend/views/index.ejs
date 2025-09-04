@@ -1,3 +1,4 @@
+<!--/frontend/views/index.ejs-->
 <!DOCTYPE html>
 <html lang="es">
 
@@ -5,26 +6,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio - Nicolás Páez</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="/css/output.css" rel="stylesheet">
 
 </head>
 
 <body>
-    <!-- Selector de idioma -->
-  <!-- Selector de idioma -->
-  <div class="language-switcher">
-    <%- include('partials/language') %>
-
-  </div>
-
-    <div>
-        <!-- Botón volver simulado -->
-        <a href="#" style="position:absolute; top:10px; left:10px; color:#06b6d4; font-size:1.5rem;">
-            <i class="fas fa-arrow-left"></i>
+    <!-- Contenedor para el ícono de YouTube -->
+    <div class="youtube-icon-container">
+        <a href="https://youtube.com/@gameslab95?si=Sp6QEQ_XV304S0Mj" class="youtube-icon">
+            <img src="<%=icons[4].path%>" alt="YouTube">
+            
         </a>
+
     </div>
 
+    <!-- Selector de idioma -->
+    <div class="language-switcher">
+        <%- include('partials/language') %>
+    </div>
+
+    <!-- Resto del contenido permanece igual -->
     <div class="layout">
         <!-- Navegación desktop (visible solo en pantallas grandes) -->
         <nav class="nav nav--desktop">
@@ -36,7 +37,8 @@
             <!-- Cabecera móvil con botón hamburguesa -->
             <div class="header-mobile">
                 <button id="hamburger-btn" class="btn btn--hamburger">
-                    <i class="fas fa-bars"></i>
+                     <img src="<%=icons[5].path%>" alt="GitHub">
+                     
                 </button>
             </div>
 
@@ -46,16 +48,20 @@
                     <img src="<%= picture.imageUrl %>" alt="Mi Foto" class="profile__image">
                     <div class="profile__hover-icons">
                         <!-- GitHub -->
-                        <a href="https://github.com/tu-usuario" target="_blank" class="profile__icon">
-                            <i class="fab fa-github"></i>
+                        <a href="https://github.com/NicoPaez95" target="_blank" class="profile__icon">
+                            <img src="<%=icons[1].path%>" alt="GitHub">
+                         
+
                         </a>
                         <!-- CV -->
-                        <a href="/docs/tu-cv.pdf" download="Tu_CV.pdf" class="profile__icon">
-                            <i class="fas fa-file-alt"></i>
+                        <a href="/docs/Nicolas_Paez_Resume.pdf" download="Nicolas_Paez_Resume" class="profile__icon">
+                            <img src="<%=icons[3].path%>" alt="CV">
+
                         </a>
                         <!-- LinkedIn -->
-                        <a href="https://www.linkedin.com/in/tu-usuario/" target="_blank" class="profile__icon">
-                            <i class="fab fa-linkedin"></i>
+                        <a href="https://www.linkedin.com/in/jose-paez-a4b954207/" target="_blank" class="profile__icon">
+                            <img src="<%=icons[2].path%>" alt="LinkedIn" >
+
                         </a>
                     </div>
                 </div>
@@ -73,19 +79,31 @@
             <section class="projects">
                 <h2 class="section__title u-text-primary u-text-center u-text-glow">Proyectos Destacados</h2>
                 <div class="projects__grid ">
-                              <!--Project-Name/Nombre de el Proyecto-->
+                    <!--Project-Name/Nombre de el Proyecto-->
                     <div class="project-card">
-                        <h3 class="project-card__title u-text-primary"><%= t.projects[0].title[lang]%></h3>
-                        <p class="project-card__description"><%= t.projects[0].description[lang]%></p>
+                        <h3 class="project-card__title u-text-primary">
+                            <%= t.projects[0].title[lang]%>
+                        </h3>
+                        <p class="project-card__description ">
+                            <%= t.projects[0].description[lang]%>
+                        </p>
                     </div>
                     <div class="project-card">
-                        <h3 class="project-card__title u-text-primary"><%= t.projects[1].title[lang]%></h3>
-                        <p class="project-card__description"><%= t.projects[1].description[lang]%> </p>
+                        <h3 class="project-card__title u-text-primary">
+                            <%= t.projects[1].title[lang]%>
+                        </h3>
+                        <p class="project-card__description">
+                            <%= t.projects[1].description[lang]%>
+                        </p>
                     </div>
                     <div class="project-card">
-                        <h3 class="project-card__title u-text-primary"><%= t.projects[3].title[lang]%></h3>
-                        <br>
-                        <p class="project-card__description"><%= t.projects[3].description[lang]%> </p>
+                        <h3 class="project-card__title u-text-primary">
+                            <%= t.projects[3].title[lang]%>
+                        </h3>
+            
+                        <p class="project-card__description">
+                            <%= t.projects[3].description[lang]%>
+                        </p>
                     </div>
                 </div>
             </section>
@@ -138,4 +156,4 @@
     </script>
 </body>
 
-</html> <!--Project Technologies/ Tecnologías por proyecto -->
+</html>
