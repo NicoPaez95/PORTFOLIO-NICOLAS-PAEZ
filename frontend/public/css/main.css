@@ -327,14 +327,7 @@
       min-height: 100vh;
     }
 
-    .header-mobile {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--header-bg-color-hamburger-mobile);
-      padding: 15px;
-      box-shadow: var(--header-box-shadow-hamburger-mobile);
-    }
+
 
 
     #hamburger-btn {
