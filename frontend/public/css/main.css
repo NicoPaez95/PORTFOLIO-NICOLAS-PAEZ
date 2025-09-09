@@ -548,6 +548,13 @@
     .profile-img i {
       font-size: 70px;
     }
+
+.profile__image-container:hover .profile__hover-icons {
+    opacity: 1;
+    bottom: -65px;
+    transform: translateY(-2rem) scale(0.8)!important;
+}
+
   }
 
 

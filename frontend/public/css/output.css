@@ -1008,7 +1008,7 @@
       font-size: 2.3rem;
     }
     .profile__image-container:hover .profile__image {
-      transform: translateY(-10px) scale(0.9);
+      transform: translateY(-2rem) scale(0.9);
     }
   }
   .youtube-icon-container {
@@ -1071,6 +1071,11 @@
       border-radius: 50%;
       font-size: 1.2rem;
       margin-top: -0.75rem;
+    }
+    .profile__image-container:hover .profile__hover-icons {
+      opacity: 1;
+      bottom: -65px;
+      transform: translateY(-2.9rem) scale(0.9);
     }
   }
   .language-switcher-container {
