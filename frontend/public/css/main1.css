@@ -6,9 +6,9 @@
     /* ===== VARIABLES CSS ===== */
     :root {
         /* ===== COLORS - COLORES PRINCIPALES ===== */
-                    --primary: #4361ee;
-            --primary-dark: #3a0ca3;
-            --success: #4cc9f0;
+        --primary: #4361ee;
+        --primary-dark: #3a0ca3;
+        --success: #4cc9f0;
 
         --color-primary: #0ea5e9;
         --color-secondary: #06b6d4;
@@ -574,7 +574,7 @@
     .project-card__title {
         margin-bottom: var(--spacing-md);
         font-size: var(--text-size-md);
-        white-space: pre-line; 
+        white-space: pre-line;
     }
 
     .project-card__description {
@@ -961,30 +961,23 @@
         justify-content: center;
     }
 
-    .video-section {
-        margin-top: 3rem;
-        padding: 2rem 0;
-    }
+    /*AboutMe Styles/Estilos adicionales para la sección AboutMe*/
 
-    .video-container {
+    .modern-video {
         position: relative;
         width: 100%;
         max-width: 800px;
-        margin: 0 auto;
+        margin: 3rem auto;
+        padding: 2rem 0;
         border-radius: 12px;
         overflow: hidden;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
 
-    .video-wrapper {
+    /* Aspect ratio responsivo */
+    .modern-video iframe,
+    .modern-video video {
         position: relative;
-        padding-bottom: 56.25%;
-        height: 0;
-    }
-
-    .video-wrapper iframe,
-    .video-wrapper video {
-        position: absolute;
         top: 0;
         left: 0;
         width: 100%;
@@ -993,29 +986,52 @@
         border-radius: 12px;
     }
 
-    .video-overlay {
+    /* Mantener proporción 16:9 */
+    .modern-video::before {
+        content: "";
+        display: block;
+        padding-bottom: 56.25%;
+    }
+
+    /* Overlay con gradiente */
+    .modern-video::after {
+        content: "";
         position: absolute;
         top: 0;
         left: 0;
         width: 100%;
         height: 100%;
-        background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(6, 182, 212, 0.1));
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        background: linear-gradient(135deg, rgba(14, 165, 233, 0), rgba(6, 182, 212, 0.1));
         opacity: 0;
         transition: opacity 0.3s ease;
         border-radius: 12px;
+        z-index: 1;
+        pointer-events: none;
     }
 
-    .video-container:hover .video-overlay {
+    .modern-video:hover::after {
         opacity: 1;
     }
 
-    .play-button {
-        width: 70px;
-        height: 70px;
-        background: rgba(14, 165, 233, 0.8);
+    .modern-video #player,
+    .modern-video iframe,
+    .modern-video video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+    }
+
+    /* Botón play */
+    .modern-video .play-button {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 80px;
+        height: 80px;
+        background: rgba(14, 165, 233, 1);
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -1026,15 +1042,17 @@
         transition: all 0.3s ease;
         border: 2px solid var(--color-secondary);
         box-shadow: 0 0 20px rgba(6, 182, 212, 0.6);
+        z-index: 2;
     }
 
-    .play-button:hover {
+    .modern-video .play-button:hover {
         background: rgba(14, 165, 233, 1);
-        transform: scale(1.1);
+        transform: translate(-50%, -50%) scale(1.1);
         box-shadow: 0 0 30px rgba(6, 182, 212, 0.8);
     }
 
-    .video-caption {
+    /* Caption */
+    .modern-video .video-caption {
         text-align: center;
         margin-top: 1.5rem;
         color: var(--blue-icon);
@@ -1042,8 +1060,9 @@
         text-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
     }
 
+    /* Responsividad */
     @media (max-width: 768px) {
-        .play-button {
+        .modern-video .play-button {
             width: 60px;
             height: 60px;
             font-size: 1.5rem;
@@ -1051,12 +1070,13 @@
     }
 
     @media (max-width: 480px) {
-        .play-button {
+        .modern-video .play-button {
             width: 50px;
             height: 50px;
             font-size: 1.2rem;
         }
     }
+
 
     /* Card Content/Contenido Tarjeta */
     .contenido {
