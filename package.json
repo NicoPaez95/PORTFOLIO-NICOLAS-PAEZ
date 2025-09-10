@@ -2,17 +2,13 @@
   "name": "portfolio-nicolas-paez",
   "version": "1.0.0",
   "main": "index.js",
-"scripts": {
-  "start": "concurrently \"nodemon ./backend/app.js\" \"npx @tailwindcss/cli -i ./frontend/public/css/main1.css -o ./frontend/public/css/output.css --watch\"",
-
-  "build": "npm run clean-check && npx @tailwindcss/cli -i ./frontend/public/css/main1.css -o ./frontend/public/css/output.css && npx webpack && node backend/app.js",
-
-  "clean-check": "node check-clean.js",
-
-  "bd": "node ./backend/models/seed.js",
-
-  "dev-css-alt": "npx @tailwindcss/cli -i ./frontend/public/css/main.css -o ./frontend/public/css/output.css --watch"
-},
+  "scripts": {
+    "start": "concurrently \"nodemon ./backend/app.js\" \"npx @tailwindcss/cli -i ./frontend/public/css/main1.css -o ./frontend/public/css/output.css --watch\"",
+    "bd": "node ./backend/models/seed.js",
+    "build:css": "npx @tailwindcss/cli -i ./frontend/public/css/main1.css -o ./frontend/public/css/output.css",
+    "purge:css": "npx purgecss --css frontend/public/css/output.css --content \"frontend/views/**/*.ejs\" \"frontend/views/partials/**/*.ejs\" --output frontend/public/css/",
+    "clean:css": "npm run build:css && npm run purge:css && npx cpy ./frontend/public/css/output.css ./frontend/public/css/ --rename=main1.css"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -33,15 +29,20 @@
     "tailwindcss": "^4.1.2"
   },
   "devDependencies": {
+    "@eslint/js": "^9.35.0",
+    "@fullhuman/postcss-purgecss": "^7.0.2",
     "chalk": "^4.1.2",
     "concurrently": "^9.1.2",
+    "cpy-cli": "^6.0.0",
     "depcheck": "^1.4.7",
-    "eslint": "^9.33.0",
+    "eslint": "^9.35.0",
     "eslint-plugin-unused-imports": "^4.1.4",
     "fs-extra": "^11.3.1",
+    "globals": "^16.4.0",
     "knip": "^5.62.0",
     "stylelint": "^16.23.1",
     "stylelint-config-standard": "^39.0.0",
+    "typescript-eslint": "^8.43.0",
     "unimported": "^1.31.0"
   }
 }

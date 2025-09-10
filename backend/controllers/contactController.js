@@ -1,5 +1,4 @@
 /* backend/controllers/contactController.js */
-require('dotenv').config();
 const { Contact, Language, Icons } = require('../models/model');
 const nodemailer = require('nodemailer');
 const { body, validationResult } = require('express-validator');

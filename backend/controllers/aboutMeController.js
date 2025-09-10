@@ -1,5 +1,3 @@
-
-//aboutMeController.js
 // aboutMeController.js
 const { Aboutme, Language, Picture, Icons } = require('../models/model');
 
