@@ -185,6 +185,8 @@ const projectsSchema = new mongoose.Schema({
     imageUrl: { type: String },
     videoUrl: { type: String },
     imageSwiperUrl: { type: String } ,
+    demourl:{type:String},
+    repourl:{type:String},
   }]
 }, { timestamps: true });
 

@@ -229,7 +229,9 @@ const databaseData = {
           en: ["Intuitive and effective design, easy to navigate, and not dependent on specific technologies."]
         },
         imageUrl: "/img/projects/categoriatienda.png",
-        imageSwiperUrl: "/img/projects/eccomerceprincipal.png"
+        imageSwiperUrl: "/img/projects/eccomerceprincipal.png",
+        demourl: "https://tiendamasculina.vercel.app/",
+        repourl: "https://github.com/NicolasCarrasco/tienda-masculina"
       },
       {
         title: {
@@ -253,7 +255,9 @@ const databaseData = {
           en: ["Document conversion without external dependencies, ensuring greater control over the environment."]
         },
         imageUrl: "/img/projects/paginainicioconvertidor.png",
-        imageSwiperUrl: "/img/projects/paginainicioconvertidor.png"
+        imageSwiperUrl: "/img/projects/paginainicioconvertidor.png",
+         demourl: "https://tiendamasculina.vercel.app/",
+        repourl: "https://github.com/NicolasCarrasco/tienda-masculina",
       },
       {
         title: {
@@ -277,7 +281,9 @@ const databaseData = {
           en: ["Modular, scalable, and long-term maintainable code."]
         },
         imageUrl: "/img/projects/portafolioskills.png",
-        imageSwiperUrl: "/img/projects/portafolioinicio.png"
+        imageSwiperUrl: "/img/projects/portafolioinicio.png",
+         demourl: "https://tiendamasculina.vercel.app/",
+        repourl: "https://github.com/NicolasCarrasco/tienda-masculina"
       },
       {
         title: {
@@ -301,7 +307,9 @@ const databaseData = {
           en: ["Promoting environmental awareness in an engaging way, beyond traditional methods."]
         },
         imageUrl: "/img/projects/gameplay.png",
-        imageSwiperUrl: "/img/projects/recicladitos.png"
+        imageSwiperUrl: "/img/projects/recicladitos.png",
+         demourl: "https://tiendamasculina.vercel.app/",
+        repourl: "https://github.com/NicolasCarrasco/tienda-masculina"
       }
     ]
   }

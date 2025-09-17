@@ -2,13 +2,14 @@
   "name": "portfolio-nicolas-paez",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {
-    "start": "concurrently \"nodemon ./backend/app.js\" \"npx @tailwindcss/cli -i ./frontend/public/css/main1.css -o ./frontend/public/css/output.css --watch\"",
-    "bd": "node ./backend/models/seed.js",
-    "build:css": "npx @tailwindcss/cli -i ./frontend/public/css/main1.css -o ./frontend/public/css/output.css",
-    "purge:css": "npx purgecss --css frontend/public/css/output.css --content \"frontend/views/**/*.ejs\" \"frontend/views/partials/**/*.ejs\" --output frontend/public/css/",
-    "clean:css": "npm run build:css && npm run purge:css && npx cpy ./frontend/public/css/output.css ./frontend/public/css/ --rename=main1.css"
-  },
+"scripts": {
+  "start": "npm run bd && concurrently \"nodemon ./backend/app.js\" \"npx @tailwindcss/cli -i ./frontend/public/css/main1.css -o ./frontend/public/css/output.css --watch\"",
+  "bd": "node ./backend/models/seed.js",
+  "build:css": "npx @tailwindcss/cli -i ./frontend/public/css/main1.css -o ./frontend/public/css/output.css",
+  "purge:css": "npx purgecss --css frontend/public/css/output.css --content \"frontend/views/**/*.ejs\" \"frontend/views/partials/**/*.ejs\" --output frontend/public/css/",
+  "clean:css": "npm run build:css && npm run purge:css && npx cpy ./frontend/public/css/output.css ./frontend/public/css/ --rename=main1.css"
+}
+,
   "keywords": [],
   "author": "",
   "license": "ISC",
