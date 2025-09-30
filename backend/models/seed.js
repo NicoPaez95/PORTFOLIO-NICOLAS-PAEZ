@@ -230,8 +230,9 @@ const databaseData = {
         },
         imageUrl: "/img/projects/categoriatienda.png",
         imageSwiperUrl: "/img/projects/eccomerceprincipal.png",
-        demourl: "https://tiendamasculina.vercel.app/",
-        repourl: "https://github.com/NicolasCarrasco/tienda-masculina"
+        demourl: "https://josenicolaspaez.com/shop",
+        repourl: "https://github.com/NicoPaez95/eccomerceapp"
+        
       },
       {
         title: {
@@ -256,8 +257,8 @@ const databaseData = {
         },
         imageUrl: "/img/projects/paginainicioconvertidor.png",
         imageSwiperUrl: "/img/projects/paginainicioconvertidor.png",
-         demourl: "https://tiendamasculina.vercel.app/",
-        repourl: "https://github.com/NicolasCarrasco/tienda-masculina",
+         demourl: "https://josenicolaspaez.com/pdf/",
+        repourl: "https://github.com/NicoPaez95/pdf-converter",
       },
       {
         title: {
@@ -282,8 +283,8 @@ const databaseData = {
         },
         imageUrl: "/img/projects/portafolioskills.png",
         imageSwiperUrl: "/img/projects/portafolioinicio.png",
-         demourl: "https://tiendamasculina.vercel.app/",
-        repourl: "https://github.com/NicolasCarrasco/tienda-masculina"
+         demourl: "https://josenicolaspaez.com/",
+        repourl: "https://github.com/NicoPaez95/PORTFOLIO-NICOLAS-PAEZ"
       },
       {
         title: {
@@ -308,8 +309,8 @@ const databaseData = {
         },
         imageUrl: "/img/projects/gameplay.png",
         imageSwiperUrl: "/img/projects/recicladitos.png",
-         demourl: "https://tiendamasculina.vercel.app/",
-        repourl: "https://github.com/NicolasCarrasco/tienda-masculina"
+         demourl: "https://www.youtube.com/watch?v=NjP3wia-h0k",
+        repourl: "https://github.com/NicoPaez95/Recicladitosv1"
       }
     ]
   }
