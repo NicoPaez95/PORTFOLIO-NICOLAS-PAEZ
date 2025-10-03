@@ -41,6 +41,18 @@ app.use((req, res, next) => {
 // Rutas principales
 app.use("/", routes);
 
+// Array de íconos por defecto
+const defaultIcons = [
+  { path: '/img/icons/btnleft.svg' } // reemplaza con la ruta de tu ícono
+];
+
+// Middleware para inyectar icons en todas las vistas
+app.use((req, res, next) => {
+  res.locals.icons = defaultIcons; // siempre disponible en todas las vistas
+  next();
+});
+
+
 // Archivos estáticos de Swiper
 app.use(
   "/swiper",
