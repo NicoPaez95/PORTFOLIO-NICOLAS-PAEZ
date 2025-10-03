@@ -18,7 +18,7 @@ exports.getSkills = async (req, res) => {
     }
     res.render('skills', {
       lang,
-      skills: skillData.DATA,//write skills here
+      skills: skillData.DATA,//write skills here/Escribe las habilidades aquí
       languages:languageData,
       frontendskillspictures:skillData.pictures.frontend,
       backendskillspictures:skillData.pictures.backend,

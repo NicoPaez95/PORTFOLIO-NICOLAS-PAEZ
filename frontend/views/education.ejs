@@ -1,3 +1,4 @@
+<!-- /frontend/views/education.ejs -->
 <!DOCTYPE html>
 <html lang="es">
 
@@ -11,8 +12,7 @@
 
 <body>
 
-  <!-- Selector de idioma -->
-  <!-- Selector de idioma -->
+  <!-- Language Selector/Selector de idioma -->
   <div class="language-switcher">
     <%- include('partials/language') %>
 
@@ -21,7 +21,7 @@
 
 
   <div class="main-container">
-    <!-- Navegación desktop (visible solo en pantallas grandes) -->
+    <!--Desktop navigation (visible only on large screens)/ Navegación desktop (visible solo en pantallas grandes) -->
     <nav class="desktop-nav">
       <ul>
         <li><a href="/">Inicio</a></li>
@@ -33,11 +33,11 @@
       </ul>
     </nav>
 
-    <!-- Contenido principal -->
+    <!--Main content/ Contenido principal -->
     <div class="content">
 
 
-      <!-- Cabecera móvil con botón hamburguesa -->
+      <!-- Mobile header with hamburger menu button/Cabecera móvil con botón hamburguesa -->
             <div >
                 <button id="hamburger-btn" class="btn">
                      <img src="<%=icons[5].path%>" alt="Menu">    
@@ -45,7 +45,7 @@
             </div>
 
 
-      <!-- Título principal -->
+      <!--Main title/ Título principal -->
       <h1 class="titleprin">
         <%=title%>
       </h1>
@@ -53,10 +53,10 @@
         <%=description%>
       </p>
 
-      <!-- Lista de educación -->
+      <!--List of education/ Lista de educación -->
       <div class="education-container">
 
-        <!--loop/bucle-->
+        <!-- -loop/bucle-->
         <% for (let edu of education) { %>
           <div class="education-card">
             <div class="education-content">
@@ -80,7 +80,7 @@
 
   </div>
 
-  <!-- Navegación para móviles (debajo del contenido) -->
+  <!--Mobile navigation (below the content)/ Navegación para móviles (debajo del contenido) -->
   <nav class="mobile-nav" id="mobile-nav">
     <ul>
       <li><a href="/">Inicio</a></li>
@@ -92,7 +92,7 @@
     </ul>
   </nav>
 
-  <!-- Footer -->
+  <!-- Footer /Pie de página-->
   <footer class="footer">
     <p>© 2023 JOSE NICOLAS PAEZ</p>
   </footer>
@@ -103,10 +103,10 @@
       const mobileNav = document.getElementById('mobile-nav');
 
       hamburgerBtn.addEventListener('click', function () {
-        // Alternar la visibilidad del menú móvil
+        //Alternar la visibilidad del menú móvil/ Alternar la visibilidad del menú móvil
         mobileNav.classList.toggle('active');
 
-        // Cambiar el icono del botón
+        //Cambiar el icono del botón/ Cambiar el icono del botón
         const icon = hamburgerBtn.querySelector('i');
         if (mobileNav.classList.contains('active')) {
           icon.classList.remove('fa-bars');
@@ -117,7 +117,7 @@
         }
       });
 
-      // Cerrar el menú al hacer clic en un enlace
+      // Cerrar el menú al hacer clic en un enlace/Cerrar el menú al hacer clic en un enlace
       const navLinks = mobileNav.querySelectorAll('a');
       navLinks.forEach(link => {
         link.addEventListener('click', function () {

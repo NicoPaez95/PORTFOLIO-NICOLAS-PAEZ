@@ -1,6 +1,7 @@
 
-//BASE DATA CONECTION/CONEXION A BASE DE DATOS
 //backend/config/bd.js
+//BASE DATA CONECTION/CONEXION A BASE DE DATOS
+
 const mongoose = require('mongoose');
 // StrictQuery Configuration/Configurar strictQuery
 mongoose.set('strictQuery', true); // O false, dependiendo de tu preferencia

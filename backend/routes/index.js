@@ -2,8 +2,8 @@
 /*This script handles All routes */
 const express = require('express');
 const router = express.Router();
-// Importar las rutas
-const mainRoutes = require('./mainRoutes.js'); // Corrige la ruta según tu estructura de carpetas
+// Import routes//Importar las rutas
+const mainRoutes = require('./mainRoutes.js');
 const projects = require('./proyectsRoutes.js');
 const educationRoutes = require('./educationRoutes.js');
 const skillRoutes = require('./skillRoutes.js');
@@ -18,7 +18,5 @@ router.use('/skills', skillRoutes);
 router.use('/aboutme', aboutMeRoutes);
 router.use('/contact', contactRoutes);
 router.use('/error', errorRoutes);
-
-
 
 module.exports=router;

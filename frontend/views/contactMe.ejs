@@ -9,79 +9,89 @@
     <link href="/css/output.css" rel="stylesheet">
 </head>
 
-<body class="bg-theme  text-white flex justify-center items-center min-h-screen">
+<body class="bg-theme text-white flex justify-center items-center min-h-screen">
     <!--Back Button/ Botón de Volver -->
     <header>
-        <div class=" mx-auto mt-auto px-4 py-4">
+        <div class="mx-auto mt-auto px-4 py-4">
             <%- include('partials/volver') %>
         </div>
     </header>
 
-      <!--Language icons floating in the top right corner/ Íconos de idioma flotando en la esquina superior derecha -->
-      <div class="absolute top-4 right-4 z-50 flex space-x-2">
+    <!--Language icons floating in the top right corner/ Íconos de idioma flotando en la esquina superior derecha -->
+    <div class="absolute top-4 right-4 z-50 flex space-x-2">
         <% languages.forEach(language=> { %>
-          <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110 w-19">
-            <img src="<%= language.flag %>" alt="<%= language.code.toUpperCase() %>"
-              class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
-              title="<%= language.code === 'es' ? 'Español' : 'English' %>">
-          </a>
-          <% }); %>
-      </div>
+            <a href="?lang=<%= language.code %>" class="hover:opacity-75 transition-transform hover:scale-110 w-19">
+                <img src="<%= language.flag %>" alt="<%= language.code.toUpperCase() %>"
+                    class="<%= lang === language.code ? 'border-2 border-blue-500 rounded-sm' : '' %>"
+                    title="<%= language.code === 'es' ? 'Español' : 'English' %>">
+            </a>
+        <% }); %>
+    </div>
 
-
-   <!--contact form/ Formulario de contacto -->
+    <!--contact form/ Formulario de contacto -->
     <div class="bg-card-at w-full max-w-lg p-6">
         <h1 class="text-2xl font-bold mb-4 text-center"><%= title[lang] %></h1>
 
+        <!--SHOW ERRORS/ MOSTRAR ERRORES GENERALES -->
+        <% if (typeof errors !== 'undefined' && errors.send) { %>
+            <div class="bg-red-500 text-white p-3 rounded mb-4">
+                <%= errors.send.msg %>
+            </div>
+        <% } %>
 
+        <form action="/contact" method="POST" class="space-y-4">
             
-                <form action="/contact" method="POST" class="space-y-4">
-                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div>
+                <label for="name" class="block text-sm font-medium"><%=fields.name[lang]%></label>
+                <input 
+                    type="text" 
+                    id="name" 
+                    name="name" 
+                    value="<%= typeof formData !== 'undefined' && formData.name ? formData.name : '' %>"
+                    class="w-full p-2 border border-gray-700 rounded bg-gray-700 text-white 
+                           hover:bg-gray-600 transition-colors duration-300 
+                           focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                <% if (typeof errors !== 'undefined' && errors.name) { %>
+                    <div class="text-red-400 text-sm mt-1"><%= errors.name.msg %></div>
+                <% } %>
+            </div>
+            
+            <div>
+                <label for="email" class="block text-sm font-medium"><%=fields.email[lang]%></label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    value="<%= typeof formData !== 'undefined' && formData.email ? formData.email : '' %>"
+                    class="w-full p-2 border border-gray-700 rounded bg-gray-700 text-white 
+                           hover:bg-gray-600 transition-colors duration-300 
+                           focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                <% if (typeof errors !== 'undefined' && errors.email) { %>
+                    <div class="text-red-400 text-sm mt-1"><%= errors.email.msg %></div>
+                <% } %>
+            </div>
+            
+            <div>
+                <label for="message" class="block text-sm font-medium"><%=fields.message[lang]%></label>
+                <textarea 
+                    id="message" 
+                    name="message" 
+                    rows="4"
+                    class="w-full p-2 border border-gray-700 rounded bg-gray-700 text-white 
+                           hover:bg-gray-600 transition-colors duration-300 
+                           focus:outline-none focus:ring-2 focus:ring-blue-500"><%= typeof formData !== 'undefined' && formData.message ? formData.message : '' %></textarea>
+                <% if (typeof errors !== 'undefined' && errors.message) { %>
+                    <div class="text-red-400 text-sm mt-1"><%= errors.message.msg %></div>
+                <% } %>
+            </div>
 
-                    <div>
-                        <label for="name" class="block text-sm font-medium"><%=fields.name[lang]%></label>
-                        <input 
-                          type="text" 
-                          id="name" 
-                          name="name" 
-                          value=""
-                          class="w-full p-2 border border-gray-700 rounded bg-gray-700 text-white 
-                                 hover:bg-gray-600 transition-colors duration-300 
-                                 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                      </div>
-                      
-                      <div>
-                        <label for="email" class="block text-sm font-medium"><%=fields.email[lang]%></label>
-                        <input 
-                          type="email" 
-                          id="email" 
-                          name="email" 
-                          value=""
-                          class="w-full p-2 border border-gray-700 rounded  bg-gray-700 text-white 
-                                 hover:bg-gray-600 transition-colors duration-300 
-                                 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                      </div>
-                     
-                      <div>
-                        <label for="message" class="block text-sm font-medium"> <%=fields.message[lang]%></label>
-                        <textarea 
-                          id="message" 
-                          name="message" 
-                          rows="4"
-                          class="w-full p-2 border border-gray-700 rounded bg-gray-700 text-white 
-                                 hover:bg-gray-600 transition-colors duration-300 
-                                 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-                      </div>
-
-
-                    <button type="submit"
-                        class="w-full btn-contact font-bold py-2 px-4 rounded">
-                        <%=fields.submit[lang]%>
-                    </button>
-                </form>
+            <button type="submit"
+                class="w-full btn-contact font-bold py-2 px-4 rounded">
+                <%=fields.submit[lang]%>
+            </button>
+        </form>
     </div>
 </body>
-
 </html>

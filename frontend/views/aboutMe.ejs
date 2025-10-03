@@ -1,3 +1,4 @@
+<!-- /frontend/views/aboutMe.ejs -->
 <!DOCTYPE html>
 <html lang="es">
 
@@ -12,7 +13,7 @@
     <div class="language-switcher">
         <%- include('partials/language') %>
     </div>
-    <!-- Botón de volver -->
+    <!--Back Button/ Botón de volver -->
     <header class="flex-none">
         <%- include('partials/volver') %>
     </header>
@@ -26,12 +27,12 @@
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Tarjeta de imagen -->
+            <!--Picture Card/ Tarjeta de imagen -->
             <div class="bg-card-at p-8">
                 <img src="<%= picture.imageUrl %>" alt="Mi Foto" class="profile__image">
             </div>
 
-            <!-- Tarjeta de descripción -->
+            <!--Description Card/ Tarjeta de descripción -->
             <div class="description-card bg-card-at p-8">
                 <div class="text-justify">
                     <h2 class>
@@ -41,12 +42,12 @@
                         </span>
                     </h2>
 
-                    <!-- Contenedor oculto con el contenido sin formato -->
+                    <!--Hidden container with the unformatted content /Contenedor oculto con el contenido sin formato -->
                     <div id="raw-content">
                         <%= mihistoriadesc %>
                     </div>
 
-                    <!-- Contenedor donde se insertará el contenido formateado -->
+                    <!--Container where the formatted content will be inserted/ Contenedor donde se insertará el contenido formateado -->
                     <div id="story-content"></div>
                 </div>
             </div>
@@ -59,18 +60,18 @@
     <div class="video-caption">  <%= OtherInfo %></div>
 </div>
 
-<!-- API de YouTube -->
+<!--YouTube API/ API de YouTube -->
 <script>
   let player, playerReady = false;
 
-  // La API exige que esta función sea GLOBAL
+  // The API requires that this function be GLOBAL./La API exige que esta función sea GLOBAL
   window.onYouTubeIframeAPIReady = function () {
     player = new YT.Player('player', {
       videoId: 'fLHn245v8pk',
       playerVars: {
         rel: 0,
         modestbranding: 1,
-        playsinline: 1,   // iOS: no forzar fullscreen
+        playsinline: 1,   //iOS: do not force fullscreen/ iOS: no forzar fullscreen
         controls: 1
       },
       events: {
@@ -87,17 +88,17 @@
   function playNow() {
     const btn = document.getElementById('play-btn');
 
-    // Si el player está listo, reproducir con la API
+    // If the player is ready, play using the API/Si el player está listo, reproducir con la API
     if (playerReady && player && typeof player.playVideo === 'function') {
       try { player.playVideo(); } catch (e) { fallbackAutoplay(); }
       return;
     }
 
-    // Fallback: cambiar a src con autoplay si la API aún no está lista
+    // Fallback: switch to using the src attribute with autoplay if the API is not yet ready./Fallback: cambiar a src con autoplay si la API aún no está lista
     fallbackAutoplay();
 
     function fallbackAutoplay() {
-      // Reemplaza el contenedor por un iframe de embed con autoplay
+      //Replace the container with an embedded iframe with autoplay enabled./ Reemplaza el contenedor por un iframe de embed con autoplay
       const host = 'https://www.youtube.com/embed/fLHn245v8pk';
       const url  = host + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
       const iframe = document.createElement('iframe');
@@ -120,7 +121,7 @@
     }
   }
 
-  // Click y teclado (Enter/Espacio)
+  // Hide the button while playing/Click y teclado (Enter/Espacio)
   document.addEventListener('DOMContentLoaded', () => {
     const btn = document.getElementById('play-btn');
     btn.addEventListener('click', playNow);
@@ -136,7 +137,7 @@
 
     </main>
 
-    <!-- Incluir el script externo -->
+    <!--Include the external script/ Incluir el script externo -->
     <script src="/js/storyFormatter.js"></script>
 
     <script>

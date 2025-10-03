@@ -1,6 +1,6 @@
 /* backend/controllers/proyectsController.js */
 const { Projects, Language, Skill,Icons } = require('../models/model.js');
-// Método para renderizar la página de proyectos
+//Method for rendering the projects page/ Método para renderizar la página de proyectos
 exports.getIndex = async (req, res) => {
   try {
     const lang = req.query.lang || 'es';
@@ -10,7 +10,6 @@ exports.getIndex = async (req, res) => {
       Language.find({}).lean(),
       Skill.findOne().lean(),
       Icons.find()
-
     ]);
     if (!projects) {
       return res.status(404).send('No se encontraron proyectos.');

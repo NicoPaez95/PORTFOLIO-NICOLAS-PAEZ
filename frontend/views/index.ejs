@@ -11,7 +11,7 @@
 </head>
 
 <body>
-    <!-- Contenedor para el ícono de YouTube -->
+    <!-- Container for the YouTube icon/Contenedor para el ícono de YouTube -->
     <div class="youtube-icon-container">
         <a href="https://youtube.com/@gameslab95?si=Sp6QEQ_XV304S0Mj" class="youtube-icon">
             <img src="<%=icons[4].path%>" alt="YouTube">
@@ -20,21 +20,21 @@
 
     </div>
 
-    <!-- Selector de idioma -->
+    <!-- Language selector/Selector de idioma -->
     <div class="language-switcher">
         <%- include('partials/language') %>
     </div>
 
-    <!-- Resto del contenido permanece igual -->
+    <!-- The rest of the content remains the same./Resto del contenido permanece igual -->
     <div class="layout">
-        <!-- Navegación desktop (visible solo en pantallas grandes) -->
+        <!--Desktop navigation (visible only on large screens)/ Navegación desktop (visible solo en pantallas grandes) -->
         <nav class="nav nav--desktop">
             <%- include('partials/nav') %>
         </nav>
 
-        <!-- Contenido principal -->
+        <!-- Main content/Contenido principal -->
         <div class="content">
-            <!-- Cabecera móvil con botón hamburguesa -->
+            <!-- Mobile header with hamburger button/Cabecera móvil con botón hamburguesa -->
             <div >
                 <button id="hamburger-btn" class="btn">
                      <img src="<%=icons[5].path%>" alt="Menu">
@@ -42,7 +42,7 @@
                 </button>
             </div>
 
-            <!-- Sección de perfil -->
+            <!--Profile section/ Sección de perfil -->
             <section class="profile">
                 <div class="profile__image-container">
                     <img src="<%= picture.imageUrl %>" alt="Mi Foto" class="profile__image">
@@ -75,7 +75,7 @@
                 </div>
             </section>
 
-            <!-- Sección de proyectos -->
+            <!-- Projects section/Sección de proyectos -->
             <section class="projects">
                 <h2 class="section__title u-text-primary u-text-center u-text-glow">Proyectos Destacados</h2>
                 <div class="projects__grid ">
@@ -110,7 +110,7 @@
         </div>
     </div>
 
-    <!-- Navegación para móviles (debajo del contenido) -->
+    <!-- Mobile navigation (below content)/Navegación para móviles (debajo del contenido) -->
     <nav class="nav nav--mobile" id="mobile-nav">
         <ul class="nav__list">
             <li><a href="/" class="nav__link">Inicio</a></li>
@@ -128,10 +128,10 @@
             const mobileNav = document.getElementById('mobile-nav');
 
             hamburgerBtn.addEventListener('click', function () {
-                // Alternar la visibilidad del menú móvil
+                // Toggle mobile menu visibility/Alternar la visibilidad del menú móvil
                 mobileNav.classList.toggle('active');
 
-                // Cambiar el icono del botón
+                // Change the button icon/Cambiar el icono del botón
                 const icon = hamburgerBtn.querySelector('i');
                 if (mobileNav.classList.contains('active')) {
                     icon.classList.remove('fa-bars');
@@ -142,7 +142,7 @@
                 }
             });
 
-            // Cerrar el menú al hacer clic en un enlace
+            //Close the menu when clicking a link/ Cerrar el menú al hacer clic en un enlace
             const navLinks = mobileNav.querySelectorAll('a');
             navLinks.forEach(link => {
                 link.addEventListener('click', function () {

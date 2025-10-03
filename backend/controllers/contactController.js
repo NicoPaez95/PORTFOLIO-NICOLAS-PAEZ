@@ -1,66 +1,83 @@
 /* backend/controllers/contactController.js */
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '../../.env.production') });
+
 const { Contact, Language, Icons } = require('../models/model');
 const nodemailer = require('nodemailer');
 const { body, validationResult } = require('express-validator');
 
-/* RENDER CONTACT ME */
+console.log('✅ contactController cargado');
+
+/* RENDER CONTACT ME /RENDERIZAR VISTA CONTACTO*/
 exports.renderContactMe = async (req, res) => {
+  console.log('🎯 renderContactMe ejecutándose');
   const lang = req.query.lang || 'es';
   res.cookie('lang', lang, { maxAge: 30 * 24 * 60 * 60 * 1000, httpOnly: true });
+  
   try {
     const contactData = await Contact.findOne();
     const languageData = await Language.find().lean();
     const icons = await Icons.find();
 
+    console.log('✅ Datos cargados para vista');
     return res.render('contactMe', {
       title: contactData?.title || 'Contact Me',
       fields: contactData?.fields || {},
       lang,
       languages: languageData,
       icons,
-      csrfToken: req.csrfToken()
+      errors: {},
+      formData: {}
     });
 
   } catch (error) {
-    console.error('Error:', error);
-    res.status(500).send('Error interno');
+    console.error('❌ Error en renderContactMe:', error);
+    res.status(500).render('500', { lang });
   }
 };
 
-/* VALIDATE FORM */
+/* VALIDATE FORM/VALIDAR FORMULARIO */
 exports.validateForm = [
   body('name').notEmpty().withMessage('El nombre es obligatorio.').trim().escape(),
   body('email').isEmail().withMessage('El email es inválido.').normalizeEmail().trim(),
   body('message').notEmpty().withMessage('El mensaje es obligatorio.').trim().escape()
 ];
 
-/* HANDLE FORM SUBMISSION */
+/* HANDLE FORM SUBMISSION/MANEJAR ENVÍO DE FORMULARIO */
 exports.handleFormSubmission = [
   ...exports.validateForm,
   async (req, res) => {
+    console.log('🎯 handleFormSubmission INICIADO');
+    
     const errors = validationResult(req);
     const lang = req.query.lang || 'es';
 
-    // ✅ Cargar siempre los datos necesarios para renderizar la vista
-    const contactData = await Contact.findOne();
-    const languageData = await Language.find().lean();
-    const icons = await Icons.find();
-
-    if (!errors.isEmpty()) {
-      return res.render('contactMe', {
-        title: contactData?.title || 'Contact Me',
-        fields: contactData?.fields || {},
-        formData: req.body,
-        errors: errors.mapped(),
-        lang,
-        languages: languageData,
-        icons,
-        csrfToken: req.csrfToken()
-      });
-    }
+    console.log('✅ Formulario recibido');
 
     try {
+      const contactData = await Contact.findOne();
+      const languageData = await Language.find().lean();
+      const icons = await Icons.find();
+
+      if (!errors.isEmpty()) {
+        console.log('❌ Errores de validación:', errors.mapped());
+        return res.render('contactMe', {
+          title: contactData?.title || 'Contact Me',
+          fields: contactData?.fields || {},
+          formData: req.body,
+          errors: errors.mapped(),
+          lang,
+          languages: languageData,
+          icons
+        });
+      }
+
       const { name, email, message } = req.body;
+      console.log('📝 Formulario válido recibido');
+
+      if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+        throw new Error('Configuración de email no encontrada');
+      }
 
       const transporter = nodemailer.createTransport({
         host: 'smtp.zoho.com',
@@ -72,50 +89,64 @@ exports.handleFormSubmission = [
         }
       });
 
+      await transporter.verify();
+
       const mailOptions = {
         from: process.env.EMAIL_USER,
         to: process.env.EMAIL_TO,
         replyTo: email,
-        subject: 'Nuevo mensaje del formulario de contacto',
-        text: `Nombre: ${name}\nEmail: ${email}\nMensaje: ${message}`
+        subject: `Nuevo mensaje de contacto de ${name}`,
+        text: `Nombre: ${name}\nEmail: ${email}\nMensaje: ${message}`,
+        html: `
+          <h3>Nuevo mensaje de contacto</h3>
+          <p><strong>Nombre:</strong> ${name}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Mensaje:</strong></p>
+          <p>${message.replace(/\n/g, '<br>')}</p>
+        `
       };
 
-      await transporter.sendMail(mailOptions);
-
-      // ... código anterior igual hasta el sendMail
-
-      await transporter.sendMail(mailOptions);
-      // Redirigir a página de agradecimiento
+      const result = await transporter.sendMail(mailOptions);
+      console.log('✅ Email enviado exitosamente!');
+      
       return res.redirect('/contact/thankyou?lang=' + lang);
 
-      // ... catch igual
-
     } catch (error) {
-      console.error('Error enviando el correo:', error);
-
-      // Manejar error según tipo de request
-      if (req.xhr || req.headers['x-requested-with'] === 'XMLHttpRequest') {
-        return res.status(500).json({
-          success: false,
-          message: 'Error enviando el correo. Intente nuevamente.'
-        });
-      } else {
-        return res.render('contactMe', {
-          title: contactData?.title || 'Contact Me',
-          fields: contactData?.fields || {},
-          formData: req.body,
-          errors: { send: { msg: 'Error enviando el correo. Intente nuevamente.' } },
-          lang,
-          languages: languageData,
-          icons,
-          csrfToken: req.csrfToken()
-        });
+      console.error('💥 ERROR:', error.message);
+      
+      let contactData, languageData, icons;
+      try {
+        contactData = await Contact.findOne();
+        languageData = await Language.find().lean();
+        icons = await Icons.find();
+      } catch (dbError) {
+        contactData = {};
+        languageData = [];
+        icons = [];
       }
+
+      let errorMessage = 'Error enviando el correo. Intente nuevamente.';
+      
+      if (error.code === 'EAUTH') {
+        errorMessage = 'Error de autenticación. Verifique la configuración.';
+      } else if (error.code === 'ECONNECTION') {
+        errorMessage = 'Error de conexión con el servidor.';
+      }
+
+      return res.render('contactMe', {
+        title: contactData?.title || 'Contact Me',
+        fields: contactData?.fields || {},
+        formData: req.body,
+        errors: { send: { msg: errorMessage } },
+        lang,
+        languages: languageData,
+        icons
+      });
     }
   }
 ];
 
-/* THANK YOU PAGE */
+/* THANK YOU PAGE/ PÁGINA DE GRACIAS */
 exports.thankYouPage = async (req, res) => {
   const lang = req.query.lang || req.cookies.lang || 'es';
   res.render('thankyou', { lang });

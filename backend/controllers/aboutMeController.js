@@ -10,7 +10,6 @@ exports.showAboutMe = async (req, res) => {
     const languageData = await Language.find().lean();
     const pictureData = await Picture.findOne().lean();
     const icons = await Icons.find();
-
     if (!aboutData) {
       return res.status(404).send('No se encontraron datos');
     }
