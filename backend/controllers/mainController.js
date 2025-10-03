@@ -18,14 +18,19 @@ exports.getIndex = async (req, res) => {
     ]);
 
     // Validate that the data exists before accessing its properties./ Validar que los datos existan antes de acceder a sus propiedades
-    if (!indexData || !indexData.INDEXJS) {
-      console.error('Datos de índice no encontrados en la base de datos');
-      // You can redirect to an error page or display default data./Puedes redirigir a una página de error o mostrar datos por defecto
-      return res.status(500).render('error', { 
-        lang: lang,
-        message: 'Los datos no están disponibles en este momento' 
-      });
-    }
+if (!indexData || !indexData.INDEXJS) {
+  console.warn("No se encontró INDEXJS, usando valores por defecto");
+  return res.render("index", {
+    lang: lang,
+    dataBio: {},
+    nav: {},
+    languages: languages || [],
+    picture: picture || {},
+    t: projects || {},
+    icons: icons || []
+  });
+}
+
 
     // Validate optional data with default values/Validar datos opcionales con valores por defecto
     res.render('index', {
