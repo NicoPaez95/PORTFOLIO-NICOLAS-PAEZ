@@ -21,7 +21,7 @@ loadAndUseESM();
 const app = express();
 connectDb();
 
-// Vistas y motor de plantillas
+//Views and template engine/ Vistas y motor de plantillas
 app.set("views", path.join(__dirname, "../frontend/views"));
 app.set("view engine", "ejs");
 
@@ -31,48 +31,48 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "../frontend/public")));
 app.use(express.json());
 
-// Middleware de idioma
+//Language Middleware/ Middleware de idioma
 app.use((req, res, next) => {
   const lang = req.query.lang || "es";
   res.locals.lang = translations[lang];
   next();
 });
 
-// Rutas principales
+//Main Routes/ Rutas principales
 app.use("/", routes);
 
-// Array de íconos por defecto
+//Array of default icons/ Array de íconos por defecto
 const defaultIcons = [
   { path: '/img/icons/btnleft.svg' } // reemplaza con la ruta de tu ícono
 ];
 
-// Middleware para inyectar icons en todas las vistas
+//Middleware to inject icons into all views/ Middleware para inyectar icons en todas las vistas
 app.use((req, res, next) => {
-  res.locals.icons = defaultIcons; // siempre disponible en todas las vistas
+  res.locals.icons = defaultIcons; //always available in all views/ siempre disponible en todas las vistas
   next();
 });
 
 
-// Archivos estáticos de Swiper
+// Swiper Static Files/ Archivos estáticos de Swiper
 app.use(
   "/swiper",
   express.static(path.join(__dirname, "../node_modules/swiper"))
 );
 
-// Manejo de errores 404
+//Handling 404 errors/ Manejo de errores 404
 app.use((req, res) => {
   const lang = req.query.lang || req.cookies.lang || "es";
   res.status(404).render("404", { lang });
 });
 
-// Manejo de errores 500
+// Handling 500 errors/Manejo de errores 500
 app.use((err, req, res, next) => {
   console.error('💥 ERROR:', err.message);
   const lang = req.query.lang || req.cookies.lang || "es";
   res.status(500).render("500", { lang });
 });
 
-// Servidor
+//Server/ Servidor
 const PORT = process.env.PORT || 3000;
 const HOST = process.env.HOST || "0.0.0.0";
 
