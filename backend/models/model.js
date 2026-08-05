@@ -16,13 +16,13 @@ const indexSchema = new mongoose.Schema({
           nombre: { type: String, required: true },
           fin: { type: String, required: true },
           profesion: { type: String, required: true },
-          description:{type:String,required:true}
+          description: { type: String, required: true }
         },
         en: {
           inicio: { type: String, required: true },
           nombre: { type: String, required: true },
           fin: { type: String, required: true },
-          description:{type:String,required:true}
+          description: { type: String, required: true }
         }
       }
     },
@@ -119,35 +119,24 @@ const skillSchema = new mongoose.Schema({
 
 // About Me Schema/ Esquema para Sobre Mí
 const aboutMeSchema = new mongoose.Schema({
-  title: {
-    es: { type: String, required: true },
-    en: { type: String, required: true }
-  },
-  description: {
-    es: { type: String, required: true },
-    en: { type: String, required: true }
-  },
-  mihistoria: {
-    es: { type: String, required: true },
-    en: { type: String, required: true }
-  },
-  mihistoriadesc: {
-    es: { type: String, required: true },
-    en: { type: String, required: true }
-  },
-    PresentationTitle: {
-    es: { type: String, required: true },
-    en: { type: String, required: true }
-  },
-    PresentationDescription: {
-    es: { type: String, required: true },
-    en: { type: String, required: true }
-  },
-      OtherInfo: {
-    es: { type: String, required: true },
-    en: { type: String, required: true }
-  }
+  title: { es: String, en: String },
+  description: { es: String, en: String },
+  mihistoria: { es: String, en: String },
 
+  // 🟢 ESTRUCTURA DEFINIDA EXPLÍCITAMENTE
+  storySections: {
+    intro: { es: String, en: String },
+    pillars: [
+      { es: String, en: String }
+    ],
+    highlights: [
+      { es: String, en: String }
+    ]
+  },
+
+  PresentationTitle: { es: String, en: String },
+  PresentationDescription: { es: String, en: String },
+  OtherInfo: { es: String, en: String }
 });
 
 // Projects Schema/ Esquema para Proyectos
@@ -184,35 +173,53 @@ const projectsSchema = new mongoose.Schema({
     },
     imageUrl: { type: String },
     videoUrl: { type: String },
-    imageSwiperUrl: { type: String } ,
-    demourl:{type:String},
-    repourl:{type:String},
+    imageSwiperUrl: { type: String },
+    demourl: { type: String },
+    repourl: { type: String },
   }]
 }, { timestamps: true });
 
-const contactSchema= new mongoose.Schema({
+const contactSchema = new mongoose.Schema({
   title: {
     es: { type: String, required: true },
     en: { type: String, required: true }
   },
-fields:{
-  name: {
+  description: {
     es: { type: String, required: true },
     en: { type: String, required: true }
   },
-  email: {
-    es: { type: String, required: true },
-    en: { type: String, required: true }
+  fields: {
+    name: {
+      es: { type: String, required: true },
+      en: { type: String, required: true }
+    },
+    email: {
+      es: { type: String, required: true },
+      en: { type: String, required: true }
+    },
+    message: {
+      es: { type: String, required: true },
+      en: { type: String, required: true }
+    },
+    submit: {
+      es: { type: String, required: true },
+      en: { type: String, required: true }
+    }
   },
-  message: {
-    es: { type: String, required: true },
-    en: { type: String, required: true }
-  },
-  submit: {
-    es: { type: String, required: true },
-    en: { type: String, required: true }
+  thankyou: {
+    title: {
+      es: { type: String, required: true },
+      en: { type: String, required: true }
+    },
+    description: {
+      es: { type: String, required: true },
+      en: { type: String, required: true }
+    },
+    back: {
+      es: { type: String, required: true },
+      en: { type: String, required: true }
+    }
   }
-}
 });
 
 //Language Schema/ Esquema para Idiomas
@@ -221,7 +228,7 @@ const languageSchema = new mongoose.Schema({
   flag: { type: String, required: true }
 });
 const pictureSchema = new mongoose.Schema({
-imageUrl: { type: String, required: true }
+  imageUrl: { type: String, required: true }
 });
 
 const iconsSchema = new mongoose.Schema({

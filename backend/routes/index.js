@@ -4,7 +4,7 @@ const express = require('express');
 const router = express.Router();
 // Import routes//Importar las rutas
 const mainRoutes = require('./mainRoutes.js');
-const projects = require('./proyectsRoutes.js');
+const projects = require('./projectsRoutes.js');
 const educationRoutes = require('./educationRoutes.js');
 const skillRoutes = require('./skillRoutes.js');
 const aboutMeRoutes = require('./aboutMeRoutes.js');
@@ -19,4 +19,4 @@ router.use('/aboutme', aboutMeRoutes);
 router.use('/contact', contactRoutes);
 router.use('/error', errorRoutes);
 
-module.exports=router;
+module.exports = router;

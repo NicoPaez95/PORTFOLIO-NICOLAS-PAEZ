@@ -2,77 +2,63 @@
 const express = require("express");
 const cookieParser = require("cookie-parser");
 const path = require("path");
-require('dotenv').config({ path: path.join(__dirname, '.env.production') });
+const expressLayouts = require("express-ejs-layouts");
+require('dotenv').config();
 const connectDb = require("./config/bd");
 const routes = require("./routes/index");
+const { error404, error500 } = require("./controllers/errorController");
 
 const translations = { es: {}, en: {} };
-
-async function loadAndUseESM() {
-  try {
-    const swiper = await import("swiper");
-    console.log("Swiper cargado correctamente");
-  } catch (error) {
-    console.error("Error al cargar Swiper:", error);
-  }
-}
-loadAndUseESM();
 
 const app = express();
 connectDb();
 
-//Views and template engine/ Vistas y motor de plantillas
+// Views and template engine / Vistas y motor de plantillas
 app.set("views", path.join(__dirname, "../frontend/views"));
 app.set("view engine", "ejs");
 
-app.use(cookieParser());
+// Layouts configuration / Configuración de layouts
+app.use(expressLayouts); // <-- 2. Use layouts middleware / Usar el middleware de layouts
+app.set("layout", "layouts/main-layout"); // <-- 3. Define default main layout / Definir el layout principal por defecto
 
+// Core Middlewares / Middlewares principales
+app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname, "../frontend/public")));
 app.use(express.json());
 
-//Language Middleware/ Middleware de idioma
+// Static Files / Archivos estáticos del frontend
+app.use(express.static(path.join(__dirname, "../frontend/public")));
+
+// Language Middleware / Middleware de idioma
 app.use((req, res, next) => {
-  const lang = req.query.lang || "es";
-  res.locals.lang = translations[lang];
+  const lang = req.query.lang || req.cookies.lang || "es";
+  res.locals.lang = translations[lang] || {};
   next();
 });
 
-//Main Routes/ Rutas principales
+// Middleware to inject default icons / Middleware para inyectar íconos por defecto
+const defaultIcons = [
+  { path: '/img/icons/btnleft.svg' }
+];
+app.use((req, res, next) => {
+  res.locals.icons = defaultIcons;
+  next();
+});
+
+// Main Routes / Rutas principales
 app.use("/", routes);
 
-//Array of default icons/ Array de íconos por defecto
-const defaultIcons = [
-  { path: '/img/icons/btnleft.svg' } // reemplaza con la ruta de tu ícono
-];
-
-//Middleware to inject icons into all views/ Middleware para inyectar icons en todas las vistas
-app.use((req, res, next) => {
-  res.locals.icons = defaultIcons; //always available in all views/ siempre disponible en todas las vistas
-  next();
-});
-
-
-// Swiper Static Files/ Archivos estáticos de Swiper
-app.use(
-  "/swiper",
-  express.static(path.join(__dirname, "../node_modules/swiper"))
-);
-
-//Handling 404 errors/ Manejo de errores 404
+// Handling 404 errors / Manejo de errores 404
 app.use((req, res) => {
-  const lang = req.query.lang || req.cookies.lang || "es";
-  res.status(404).render("404", { lang });
+  error404(req, res);
 });
 
-// Handling 500 errors/Manejo de errores 500
+// Handling 500 errors / Manejo de errores 500
 app.use((err, req, res, next) => {
-  console.error('💥 ERROR:', err.message);
-  const lang = req.query.lang || req.cookies.lang || "es";
-  res.status(500).render("500", { lang });
+  error500(req, res, err);
 });
 
-//Server/ Servidor
+// Server configuration / Configuración del servidor
 const PORT = process.env.PORT || 3000;
 const HOST = process.env.HOST || "0.0.0.0";
 

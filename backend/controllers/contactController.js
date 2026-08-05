@@ -8,20 +8,22 @@ const { body, validationResult } = require('express-validator');
 
 console.log('✅ contactController cargado');
 
-/* RENDER CONTACT ME /RENDERIZAR VISTA CONTACTO*/
+/* RENDER CONTACT ME / RENDERIZAR VISTA CONTACTO */
 exports.renderContactMe = async (req, res) => {
   console.log('🎯 renderContactMe ejecutándose');
   const lang = req.query.lang || 'es';
   res.cookie('lang', lang, { maxAge: 30 * 24 * 60 * 60 * 1000, httpOnly: true });
-  
+
   try {
     const contactData = await Contact.findOne();
     const languageData = await Language.find().lean();
     const icons = await Icons.find();
 
     console.log('✅ Datos cargados para vista');
-    return res.render('contactMe', {
-      title: contactData?.title || 'Contact Me',
+    return res.render('pages/contactMe', {
+      showBack: true,
+      title: contactData?.title || "Interested in working together?",
+      description: contactData?.description || "Send me a message with your idea or project, and I'll get back to you shortly.",
       fields: contactData?.fields || {},
       lang,
       languages: languageData,
@@ -36,24 +38,24 @@ exports.renderContactMe = async (req, res) => {
   }
 };
 
-/* VALIDATE FORM/VALIDAR FORMULARIO */
+/* VALIDATE FORM / VALIDAR FORMULARIO */
 exports.validateForm = [
   body('name').notEmpty().withMessage('El nombre es obligatorio.').trim().escape(),
   body('email').isEmail().withMessage('El email es inválido.').normalizeEmail().trim(),
   body('message').notEmpty().withMessage('El mensaje es obligatorio.').trim().escape()
 ];
 
-/* HANDLE FORM SUBMISSION/MANEJAR ENVÍO DE FORMULARIO */
+/* HANDLE FORM SUBMISSION / MANEJAR ENVÍO DE FORMULARIO */
 exports.handleFormSubmission = [
   ...exports.validateForm,
   async (req, res) => {
     console.log('🎯 handleFormSubmission INICIADO');
-    
+
     const errors = validationResult(req);
     const lang = req.query.lang || 'es';
 
     console.log('✅ Formulario recibido');
-
+    res.cookie('lang', lang, { maxAge: 30 * 24 * 60 * 60 * 1000, httpOnly: true });
     try {
       const contactData = await Contact.findOne();
       const languageData = await Language.find().lean();
@@ -62,6 +64,7 @@ exports.handleFormSubmission = [
       if (!errors.isEmpty()) {
         console.log('❌ Errores de validación:', errors.mapped());
         return res.render('contactMe', {
+          showBack: true,
           title: contactData?.title || 'Contact Me',
           fields: contactData?.fields || {},
           formData: req.body,
@@ -108,12 +111,12 @@ exports.handleFormSubmission = [
 
       const result = await transporter.sendMail(mailOptions);
       console.log('✅ Email enviado exitosamente!');
-      
-      return res.redirect('/contact/thankyou?lang=' + lang);
+
+      return res.redirect(`/contact/thankyou?lang=${lang}`);
 
     } catch (error) {
       console.error('💥 ERROR:', error.message);
-      
+
       let contactData, languageData, icons;
       try {
         contactData = await Contact.findOne();
@@ -126,7 +129,7 @@ exports.handleFormSubmission = [
       }
 
       let errorMessage = 'Error enviando el correo. Intente nuevamente.';
-      
+
       if (error.code === 'EAUTH') {
         errorMessage = 'Error de autenticación. Verifique la configuración.';
       } else if (error.code === 'ECONNECTION') {
@@ -134,6 +137,7 @@ exports.handleFormSubmission = [
       }
 
       return res.render('contactMe', {
+        showBack: true,
         title: contactData?.title || 'Contact Me',
         fields: contactData?.fields || {},
         formData: req.body,
@@ -146,8 +150,33 @@ exports.handleFormSubmission = [
   }
 ];
 
-/* THANK YOU PAGE/ PÁGINA DE GRACIAS */
+/* THANK YOU PAGE / PÁGINA DE AGRADECIMIENTO */
 exports.thankYouPage = async (req, res) => {
   const lang = req.query.lang || req.cookies.lang || 'es';
-  res.render('thankyou', { lang });
+
+  try {
+    // 1. Fetch contact info where thankyou object was added / Buscamos la información de contacto donde agregaste el objeto thankyou
+    const contactData = await Contact.findOne().lean();
+    const languageData = await Language.find().lean();
+    const icons = await Icons.find().lean();
+
+    // 2. Extract thankyou block with default fallback values / Extraemos el bloque thankyou con valores por defecto (fallback)
+    const thankyouData = contactData?.thankyou || {};
+
+    // 3. Render passing localized text for current language / Renderizamos pasando los textos del idioma correspondiente
+    res.render('errors/thankyou', {
+      lang,
+      languages: languageData || [],
+      icons: icons || [],
+      thankyou: {
+        title: thankyouData.title?.[lang] || (lang === 'es' ? '¡MENSAJE ENVIADO CON ÉXITO!' : 'MESSAGE SENT SUCCESSFULLY!'),
+        description: thankyouData.description?.[lang] || (lang === 'es' ? 'Gracias por tu mensaje, te responderé a la brevedad.' : 'Thank you for your message, I will respond as soon as possible.'),
+        back: thankyouData.back?.[lang] || (lang === 'es' ? 'Volver al Inicio' : 'Back to Home')
+      }
+    });
+
+  } catch (error) {
+    console.error('Error al cargar la página de agradecimiento:', error);
+    res.status(500).render('500', { lang });
+  }
 };

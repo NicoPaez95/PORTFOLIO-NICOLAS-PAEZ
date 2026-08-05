@@ -12,7 +12,7 @@ router.get('/test-email-from-app', async (req, res) => {
   try {
     console.log('🔍 Probando email desde la app...');
     console.log('EMAIL_USER:', process.env.EMAIL_USER);
-    
+
     const transporter = nodemailer.createTransport({
       host: 'smtp.zoho.com',
       port: 465,
@@ -25,7 +25,7 @@ router.get('/test-email-from-app', async (req, res) => {
 
     await transporter.verify();
     console.log('✅ Transporter verificado');
-    
+
     const result = await transporter.sendMail({
       from: process.env.EMAIL_USER,
       to: process.env.EMAIL_TO,
@@ -35,20 +35,20 @@ router.get('/test-email-from-app', async (req, res) => {
 
     console.log('✅ Email enviado:', result.messageId);
     res.json({ success: true, messageId: result.messageId });
-    
+
   } catch (error) {
     console.error('❌ Error en test-email-from-app:');
     console.error('Mensaje:', error.message);
     console.error('Código:', error.code);
-    res.status(500).json({ 
-      success: false, 
+    res.status(500).json({
+      success: false,
       error: error.message,
-      code: error.code 
+      code: error.code
     });
   }
 });
 
-// Rutas existentes
+// Existing routes/Rutas existentes
 router.get('/', contactController.renderContactMe);
 router.get('/thankyou', contactController.thankYouPage);
 router.post('/', contactController.handleFormSubmission);
