@@ -11,3 +11,4 @@ dead-code-report.html
 style-provisorio.css
 csrf-error.ejs
 diagnose.js
+purge.js
