@@ -1,0 +1,67 @@
+<!-- /frontend/views/skills.ejs -->
+
+<header class="text-center mb-4">
+    <h1 class="text-cyan text-glow text-center mt-1 text-2xl md:text-3xl font-bold">
+        <%= skills.title[lang] %>
+    </h1>
+</header>
+
+<div class="skills-container">
+
+    <!-- Frontend Section -->
+    <!-- Sección Frontend -->
+    <div class="bg-card-at p-4 text-center w-full rounded-xl">
+        <h2 class="section-title">FRONT-END</h2>
+        <div class="grid-skills">
+            <% frontendskillspictures.forEach(pictureItem=> { %>
+                <% pictureItem.forEach((url, skill)=> { %>
+                    <div class="tarjeta-color-skills tarjeta-dimension-skills tarjeta-effects-skills">
+                        <div class="contenido p-2 lg:p-3">
+                            <img src="<%= url %>" alt="<%= skill %>"
+                                class="skill-icon w-full h-full object-contain transition-transform" loading="lazy" />
+                        </div>
+                    </div>
+                    <% }) %>
+                        <% }) %>
+        </div>
+    </div>
+
+    <!-- Backend Section -->
+    <!-- Sección Backend -->
+    <div class="bg-card-at p-4 text-center w-full rounded-xl">
+        <h2 class="section-title">BACKEND</h2>
+        <div class="grid-skills">
+            <% backendskillspictures.forEach(pictureItem=> { %>
+                <% pictureItem.forEach((url, skill)=> { %>
+                    <div class="tarjeta-color-skills tarjeta-dimension-skills tarjeta-effects-skills">
+                        <div class="contenido p-2 lg:p-3">
+                            <img src="<%= url %>" alt="<%= skill %>"
+                                class="skill-icon w-full h-full object-contain transition-transform" loading="lazy" />
+                        </div>
+                    </div>
+                    <% }) %>
+                        <% }) %>
+        </div>
+    </div>
+
+    <!-- General Section -->
+    <!-- Sección General -->
+    <div class="bg-card-at p-4 text-center w-full general-section rounded-xl">
+        <h2 class="section-title">
+            <%= skills.GeneralTitle[lang] %>
+        </h2>
+        <div class="grid-skills">
+            <% generalskillspictures.forEach(pictureItem=> { %>
+                <% pictureItem.forEach((url, skill)=> { %>
+                    <div class="tarjeta-color-skills tarjeta-dimension-skills tarjeta-effects-skills">
+                        <div class="contenido p-2 lg:p-3">
+                            <img src="<%= url %>" alt="<%= skill %>"
+                                class="skill-icon w-full h-full object-contain transition-transform" loading="lazy" />
+                        </div>
+                    </div>
+                    <% }) %>
+                        <% }) %>
+        </div>
+    </div>
+
+</div>

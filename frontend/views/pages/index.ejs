@@ -1,0 +1,48 @@
+<!-- /frontend/views/pages/index.ejs -->
+
+<!-- Profile section / Sección de perfil -->
+<section class="profile">
+    <div class="profile__image-container">
+        <img src="<%= picture.imageUrl %>" alt="Mi Foto" class="profile__image">
+        <div class="profile__hover-icons">
+            <!-- GitHub -->
+            <a href="https://github.com/NicoPaez95" target="_blank" class="profile__icon">
+                <img src="<%= icons[1].path %>" alt="GitHub">
+            </a>
+            <!-- CV -->
+            <a href="/docs/Nicolas_Paez_Resume.pdf" download="Nicolas_Paez_Resume" class="profile__icon">
+                <img src="<%= icons[3].path %>" alt="CV">
+            </a>
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/nicolas-paez-a4b954207/" target="_blank" class="profile__icon">
+                <img src="<%= icons[2].path %>" alt="LinkedIn">
+            </a>
+        </div>
+    </div>
+    <div class="profile__description">
+        <h1 class="profile__title u-text-primary u-text-glow">
+            <%= dataBio[lang].nombre %>
+        </h1>
+        <p class="profile__text">
+            <%= dataBio[lang].description %>
+        </p>
+    </div>
+</section>
+
+<!-- Projects section / Sección de proyectos -->
+<section class="projects">
+    <h2 class="section__title u-text-primary u-text-center u-text-glow">Proyectos Destacados</h2>
+    <div class="projects__grid">
+        <% [0, 1, 2].forEach((index)=> { %>
+            <a href="/projects#project-<%= index %>"
+                class="project-card cursor-pointer transition-transform hover:-translate-y-1">
+                <h3 class="project-card__title u-text-primary">
+                    <%= t.projects[index].title[lang] %>
+                </h3>
+                <p class="project-card__description">
+                    <%= t.projects[index].description[lang] %>
+                </p>
+            </a>
+            <% }) %>
+    </div>
+</section>

@@ -1,11 +1,24 @@
 <!-- /frontend/views/partials/nav.ejs -->
-<!-- Navigation bar/ Barra de navegación -->
+<% const mobile=typeof isMobile !=='undefined' && isMobile; %>
 
-<ul class="nav__list">
-    <li><a href="/" class="nav__link nav__link--desktop">Inicio</a></li>
-    <li><a href="/education" class="nav__link nav__link--desktop">Educación</a></li>
-    <li><a href="/projects" class="nav__link nav__link--desktop">Proyectos</a></li>
-    <li><a href="/skills" class="nav__link nav__link--desktop">Habilidades</a></li>
-    <li><a href="/aboutme" class="nav__link nav__link--desktop">Acerca de</a></li>
-    <li><a href="/contact" class="nav__link nav__link--desktop">Contacto</a></li>
-</ul>
+    <% if (!mobile) { %>
+        <!--Desktop version/ Versión escritorio -->
+        <ul class="nav__list nav__list--desktop">
+            <li><a href="/" class="nav__link nav__link--desktop">Inicio</a></li>
+            <li><a href="/education" class="nav__link nav__link--desktop">Educación</a></li>
+            <li><a href="/projects" class="nav__link nav__link--desktop">Proyectos</a></li>
+            <li><a href="/skills" class="nav__link nav__link--desktop">Habilidades</a></li>
+            <li><a href="/aboutme" class="nav__link nav__link--desktop">Acerca de</a></li>
+            <li><a href="/contact" class="nav__link nav__link--desktop">Contacto</a></li>
+        </ul>
+        <% } else { %>
+            <!-- Mobile version/Versión movil -->
+            <ul class="nav__list nav__list--mobile">
+                <li><a href="/" class="nav__link">Inicio</a></li>
+                <li><a href="/education" class="nav__link">Educación</a></li>
+                <li><a href="/projects" class="nav__link">Proyectos</a></li>
+                <li><a href="/skills" class="nav__link">Habilidades</a></li>
+                <li><a href="/aboutme" class="nav__link">Acerca de</a></li>
+                <li><a href="/contact" class="nav__link">Contacto</a></li>
+            </ul>
+            <% } %>

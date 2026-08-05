@@ -1,0 +1,97 @@
+<!-- /frontend/views/contactMe.ejs -->
+
+<div class="contact-container max-w-2xl mx-auto px-4 py-8">
+
+    <!-- Card -->
+    <div class="bg-card-at p-6 sm:p-10 shadow-xl rounded-3xl sm:rounded-[40px] border border-gray-800/60 w-full">
+
+        <!-- Header -->
+        <header class="mb-6 sm:mb-8 text-center">
+            <h1 class="text-2xl sm:text-3xl font-black text-cyan text-glow tracking-tight mb-2 uppercase">
+                <%=title[lang] %>
+            </h1>
+            <p class="text-gray-400 font-medium text-xs sm:text-sm max-w-md mx-auto">
+                <%=description[lang] %>
+            </p>
+        </header>
+
+        <!-- General Error Message -->
+        <!-- Mensaje de error general -->
+        <% if (typeof errors !=='undefined' && errors.send) { %>
+            <div
+                class="bg-red-500/20 border border-red-500 text-red-200 p-3 rounded-xl text-xs sm:text-sm mb-5 text-center">
+                <%= errors.send.msg %>
+            </div>
+            <% } %>
+
+                <!-- Contact Form -->
+                <!-- Formulario de contacto -->
+                <form action="/contact?lang=<%= lang %>" method="POST" class="space-y-4 sm:space-y-6" noValidate>
+
+                    <!-- Name Field -->
+                    <!-- Campo Nombre -->
+                    <div class="form-group">
+                        <label for="name" class="form-label">
+                            <%= fields.name[lang] %>
+                        </label>
+                        <div class="relative">
+                            <input type="text" id="name" name="name"
+                                value="<%= typeof formData !== 'undefined' && formData.name ? formData.name : '' %>"
+                                class="form-input" />
+                        </div>
+                        <% if (typeof errors !=='undefined' && errors.name) { %>
+                            <p class="text-red-400 text-xs mt-1 font-medium ml-1">
+                                <%= errors.name.msg %>
+                            </p>
+                            <% } %>
+                    </div>
+
+                    <!-- Email Field -->
+                    <!-- Campo Email -->
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            <%= fields.email[lang] %>
+                        </label>
+                        <div class="relative">
+                            <input type="email" id="email" name="email"
+                                value="<%= typeof formData !== 'undefined' && formData.email ? formData.email : '' %>"
+                                class="form-input" />
+                        </div>
+                        <% if (typeof errors !=='undefined' && errors.email) { %>
+                            <p class="text-red-400 text-xs mt-1 font-medium ml-1">
+                                <%= errors.email.msg %>
+                            </p>
+                            <% } %>
+                    </div>
+
+                    <!-- Message Field -->
+                    <!-- Campo Mensaje -->
+                    <div class="form-group">
+                        <label for="message" class="form-label">
+                            <%= fields.message[lang] %>
+                        </label>
+                        <div class="relative">
+                            <textarea id="message" name="message" rows="3"
+                                class="form-input form-textarea"><%= typeof formData !== 'undefined' && formData.message ? formData.message : '' %></textarea>
+                        </div>
+                        <% if (typeof errors !=='undefined' && errors.message) { %>
+                            <p class="text-red-400 text-xs mt-1 font-medium ml-1">
+                                <%= errors.message.msg %>
+                            </p>
+                            <% } %>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <!-- Botón de envío -->
+                    <div class="pt-2 flex justify-center">
+                        <button type="submit"
+                            class="w-3/4 py-2.5 px-6 text-xs sm:text-sm rounded-xl btn-primary hover:bg-contact-hover hover:-translate-y-0.5 active:scale-95 shadow-lg shadow-primary/20 transition-all duration-200 flex justify-center items-center gap-2 uppercase tracking-wider disabled:bg-surface-disabled disabled:text-secondary-muted disabled:shadow-none disabled:translate-y-0 disabled:scale-100">
+                            <%= fields.submit[lang] %>
+                        </button>
+                    </div>
+
+                </form>
+
+    </div>
+
+</div>

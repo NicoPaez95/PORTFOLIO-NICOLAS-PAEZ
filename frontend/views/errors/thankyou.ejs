@@ -1,0 +1,59 @@
+<!-- /frontend/views/errors/thankyou.ejs -->
+
+<div class="thankyou-container">
+    <div class="card-thankyou">
+        <div class="success-icon-thankyou">
+            <i class="fas fa-check-circle"></i>
+        </div>
+
+        <h1 class="titleprin">
+            <%= thankyou.title %>
+        </h1>
+
+        <p class="p-prin thankyoumsjdesc">
+            <%= thankyou.description %>
+        </p>
+
+        <a href="/?lang=<%= lang %>" class="btn-prin inline-block">
+            <%= thankyou.back %>
+        </a>
+
+        <div class="contact-info-thankyou">
+            <div class="info-item-thankyou">
+                <i class="fas fa-clock"></i>
+                <span>
+                    <% if (lang==='es' ) { %> Respuesta en 24-48h <% } else { %> Response in 24-48h <% } %>
+                </span>
+            </div>
+            <div class="info-item-thankyou-i">
+                <i class="fas fa-envelope"></i>
+                <span>nicopaezdev@josenicolaspaez.com</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function createConfetti() {
+        const colors = ['#4361ee', '#3a0ca3', '#4cc9f0', '#7209b7', '#f72585'];
+        const container = document.querySelector('.card-thankyou');
+
+        if (!container) return;
+
+        for (let i = 0; i < 20; i++) {
+            const confetti = document.createElement('div');
+            confetti.style.position = 'absolute';
+            confetti.style.width = (5 + Math.random() * 8) + 'px';
+            confetti.style.height = confetti.style.width;
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.borderRadius = '50%';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.top = Math.random() * 100 + '%';
+            confetti.style.opacity = '0';
+            confetti.style.animation = `fadeIn 0.5s ease ${i * 0.05}s forwards`;
+            container.appendChild(confetti);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', createConfetti);
+</script>

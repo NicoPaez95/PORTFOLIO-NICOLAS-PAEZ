@@ -1,0 +1,34 @@
+<!-- /frontend/views/pages/education.ejs -->
+
+<div class=" py-4 px-6">
+  <!-- Main title and description -->
+  <!-- Título principal y descripción -->
+  <h1 class="titleprin ">
+    <%= title %>
+  </h1>
+  <p class="p-prin">
+    <%= description %>
+  </p>
+
+  <!-- Education list (Vertically stacked) -->
+  <!-- Lista de educación (Apilada verticalmente) -->
+  <div class="education-container">
+    <% if (typeof education !=='undefined' && education && education.length> 0) { %>
+      <% for (let edu of education) { %>
+        <div class="education-card">
+          <div class="education-content">
+            <h2 class="education-name">
+              <%= edu.name %>
+            </h2>
+            <p class="education-degree">
+              <%= edu.degree %>
+            </p>
+            <p class="education-year">
+              <%= edu.year %>
+            </p>
+          </div>
+        </div>
+        <% } %>
+          <% } %>
+  </div>
+</div>

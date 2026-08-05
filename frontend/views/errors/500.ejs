@@ -1,12 +1,15 @@
-<!-- /frontend/views/500.ejs-->
+<!-- /frontend/errors/views/500.ejs-->
 <!DOCTYPE html>
 <html lang="<%= lang %>">
+
+<!-- /frontend/views/errors/500.ejs -->
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>
-    <% if (lang==='es' ) { %>Página No Encontrada<% } else { %>Page Not Found<% } %>
+    <!-- Ajustado a Error de Servidor -->
+    <% if (lang==='es' ) { %>Error del Servidor<% } else { %>Server Error<% } %>
   </title>
   <link href="/css/output.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -37,7 +40,7 @@
       <% if (lang==='es' ) { %>
         intentelo nuevamente
         <% } else { %>
-         try again
+          try again
           <% } %>
     </a>
 
