@@ -86,6 +86,14 @@ const translations = {
         name: { es: "Unity", en: "Unity" },
         degree: { es: "Programador Junior", en: "Junior Programmer" },
         year: { es: "Obtenido: 2023", en: "Obtained: 2023" }
+      },
+      mern: {
+        name: { es: "Udemy / Academind", en: "Udemy / Academind" },
+        degree: {
+          es: "Desarrollo Fullstack MERN (React, Node.js, Express y MongoDB)",
+          en: "React, NodeJS, Express & MongoDB - The MERN Fullstack Guide"
+        },
+        year: { es: "Obtenido: 2025", en: "Obtained: 2025" }
       }
     }
   },
