@@ -2,108 +2,95 @@
 
 <div class="content py-4 px-6 max-w-7xl mx-auto">
   <h1 class="titleprin">
-    <%= title %>
+    <%= title || '' %>
   </h1>
   <p class="p-prin text-xl mb-6">
-    <%= description %>
+    <%= description || '' %>
   </p>
 
   <!-- Main Grid: 1 column on mobile and 768px (md), 2 columns starting from 1024px (lg) -->
   <!-- Grid principal: 1 columna en móviles y 768px (md), 2 columnas recién desde 1024px (lg) -->
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8 items-stretch">
 
-    <!-- Picture Card (Image Column) -->
-    <!-- Picture Card (Columna de la Imagen) -->
-    <!-- On lg takes 5 out of 12 columns to leave more space for the story -->
-    <!-- En lg toma 5 columnas de 12 para dar más espacio a la historia -->
+    <!-- Picture Card (Image Column) / Columna de la Imagen -->
     <div class="bg-card-at p-6 lg:p-8 rounded-lg flex items-center justify-center lg:col-span-5">
       <% if (picture && picture.imageUrl) { %>
         <div class="relative w-48 h-48 sm:w-64 sm:h-64 lg:w-72 lg:h-72 xl:w-80 xl:h-80 mx-auto">
-          <img src="<%= picture.imageUrl %>" alt="Mi Foto"
+          <img src="<%= picture.imageUrl %>" alt="<%= title || 'Mi Foto' %>"
             class="profile__image w-full h-full object-cover rounded-full shadow-xl border-4 border-cyan-500/20">
         </div>
         <% } %>
     </div>
 
-    <!-- Description Card (My Story Column) -->
-    <!-- Description Card (Columna de Mi Historia) -->
-    <!-- On lg takes 7 out of 12 columns to be wider -->
-    <!-- En lg toma 7 columnas de 12 para ser más ancho -->
+    <!-- Description Card (My Story Column) / Columna de Mi Historia -->
     <div class="bg-card-at p-6 lg:p-8 rounded-lg lg:col-span-7 flex flex-col justify-center">
       <div class="text-left leading-relaxed">
         <h2 class="text-2xl sm:text-3xl font-bold mb-6 flex items-center gap-2 u-text-primary">
           <span class="emoji">💼</span>
           <span>
-            <%= mihistoria %>
+            <%= mihistoria || '' %>
           </span>
         </h2>
 
-        <% if (typeof storySections !=='undefined' && storySections) { %>
-
+        <% if (typeof story !=='undefined' && story) { %>
           <!-- Intro -->
-          <% if (storySections.intro && storySections.intro[lang]) { %>
+          <% if (story.intro) { %>
             <p class="text-gray-300 mb-4 text-base lg:text-lg">
-              <%= storySections.intro[lang] %>
+              <%= story.intro %>
             </p>
             <% } %>
 
-              <!-- Pillars -->
-              <!-- Pilares -->
-              <% if (storySections.pillars && storySections.pillars.length> 0) { %>
+              <!-- Pillars / Pilares -->
+              <% if (Array.isArray(story.pillars) && story.pillars.length> 0) { %>
                 <ul class="space-y-3 mb-6">
-                  <% storySections.pillars.forEach(item=> { %>
+                  <% story.pillars.forEach((pillarText)=> { %>
                     <li class="flex items-start gap-2 text-gray-200 text-sm sm:text-base">
                       <span class="text-green-400 font-bold shrink-0">✔️</span>
                       <span>
-                        <%= item[lang] %>
+                        <%= pillarText %>
                       </span>
                     </li>
-                    <% }); %>
+                    <% }) %>
                 </ul>
                 <% } %>
 
-                  <!-- Highlights -->
-                  <!-- Destacados -->
-                  <% if (storySections.highlights && storySections.highlights.length> 0) { %>
+                  <!-- Highlights / Destacados -->
+                  <% if (Array.isArray(story.highlights) && story.highlights.length> 0) { %>
                     <div class="space-y-3 border-t border-gray-700/60 pt-4">
-                      <% storySections.highlights.forEach(item=> { %>
+                      <% story.highlights.forEach((highlightText)=> { %>
                         <div class="flex items-start gap-2 text-gray-300 text-sm sm:text-base">
                           <span class="text-blue-400 shrink-0">📌</span>
                           <span>
-                            <%= item[lang] %>
+                            <%= highlightText %>
                           </span>
                         </div>
-                        <% }); %>
+                        <% }) %>
                     </div>
                     <% } %>
-
                       <% } %>
       </div>
     </div>
   </div>
 
-  <!-- Presentation Video -->
-  <!-- Video de presentación -->
+  <!-- Presentation Video / Video de presentación -->
   <div class="modern-video bg-card-at p-6 rounded-lg text-center">
     <div id="player"
       class="relative aspect-video w-full max-w-2xl mx-auto rounded-lg overflow-hidden bg-black flex items-center justify-center">
 
-      <!-- Floating play button centered -->
-      <!-- Botón de play flotando al centro -->
+      <!-- Floating play button centered / Botón de play flotando al centro -->
       <button
         class="play-button absolute z-10 w-16 h-16 rounded-full bg-red-600 text-white text-2xl flex items-center justify-center hover:bg-red-700 transition-colors shadow-lg cursor-pointer"
-        id="play-btn" aria-label="Reproducir video">
+        id="play-btn" aria-label="<%= lang === 'en' ? 'Play video' : 'Reproducir video' %>">
         ▶
       </button>
     </div>
 
     <div class="video-caption mt-4 text-sm text-gray-400">
-      <%= OtherInfo %>
+      <%= otherInfo || '' %>
     </div>
   </div>
 
-  <!-- Scripts at the end of aboutMe.ejs -->
-  <!-- Scripts al final de aboutMe.ejs -->
+  <!-- Scripts at the end of aboutMe.ejs / Scripts al final de aboutMe.ejs -->
   <script src="https://www.youtube.com/iframe_api"></script>
   <script src="/js/aboutVideo.js"></script>
 </div>

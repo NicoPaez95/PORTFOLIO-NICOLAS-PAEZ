@@ -1,5 +1,5 @@
 /* backend/routes/index.js */
-/*This script handles All routes */
+//This script handles All routes / Este script gestiona todas las rutas.
 const express = require('express');
 const router = express.Router();
 // Import routes//Importar las rutas

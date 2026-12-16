@@ -28,6 +28,14 @@ function initApp() {
                 hamburgerBtn.classList.remove('is-active');
             });
         });
+
+    }
+    // 3. Back button logic (Seguro y libre de inline event handlers)
+    const backBtn = document.getElementById('btn-volver');
+    if (backBtn) {
+        backBtn.addEventListener('click', () => {
+            window.history.back();
+        });
     }
 }
 

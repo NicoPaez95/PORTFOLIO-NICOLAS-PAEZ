@@ -3,44 +3,50 @@
 <!-- Profile section / Sección de perfil -->
 <section class="profile">
     <div class="profile__image-container">
-        <img src="<%= picture.imageUrl %>" alt="Mi Foto" class="profile__image">
+        <img src="<%= picture?.imageUrl || '/img/default-avatar.png' %>" alt="<%= dataBio?.nombre || 'Nico Páez' %>"
+            class="profile__image">
         <div class="profile__hover-icons">
             <!-- GitHub -->
-            <a href="https://github.com/NicoPaez95" target="_blank" class="profile__icon">
-                <img src="<%= icons[1].path %>" alt="GitHub">
+            <a href="https://github.com/NicoPaez95" target="_blank" rel="noopener noreferrer" class="profile__icon"
+                aria-label="GitHub">
+                <img src="<%= icons?.github || '/img/icons/github.svg' %>" alt="GitHub">
             </a>
             <!-- CV -->
-            <a href="/docs/Nicolas_Paez_Resume_v3.pdf" download="Nicolas_Paez_Resume" class="profile__icon">
-                <img src="<%= icons[3].path %>" alt="CV">
+            <a href="/docs/Nicolas_Paez_Resume_v3.pdf" download="Nicolas_Paez_Resume" class="profile__icon"
+                aria-label="CV">
+                <img src="<%= icons?.download || '/img/icons/download.svg' %>" alt="CV">
             </a>
             <!-- LinkedIn -->
-            <a href="https://www.linkedin.com/in/nicolas-paez-a4b954207/" target="_blank" class="profile__icon">
-                <img src="<%= icons[2].path %>" alt="LinkedIn">
+            <a href="https://www.linkedin.com/in/nicolas-paez-a4b954207/" target="_blank" rel="noopener noreferrer"
+                class="profile__icon" aria-label="LinkedIn">
+                <img src="<%= icons?.linkedin || '/img/icons/linkedin.svg' %>" alt="LinkedIn">
             </a>
         </div>
     </div>
     <div class="profile__description">
         <h1 class="profile__title u-text-primary u-text-glow">
-            <%= dataBio[lang].nombre %>
+            <%= dataBio?.nombre || '' %>
         </h1>
         <p class="profile__text">
-            <%= dataBio[lang].description %>
+            <%= dataBio?.description || '' %>
         </p>
     </div>
 </section>
 
 <!-- Projects section / Sección de proyectos -->
 <section class="projects">
-    <h2 class="section__title u-text-primary u-text-center u-text-glow">Proyectos Destacados</h2>
+    <h2 class="section__title u-text-primary u-text-center u-text-glow">
+        <%= featuredTitle %>
+    </h2>
     <div class="projects__grid">
-        <% [0, 1, 2].forEach((index)=> { %>
-            <a href="/projects#project-<%= index %>"
+        <% topProjects.forEach((project)=> { %>
+            <a href="/projects#project-<%= project.index %>"
                 class="project-card cursor-pointer transition-transform hover:-translate-y-1">
                 <h3 class="project-card__title u-text-primary">
-                    <%= t.projects[index].title[lang] %>
+                    <%= project.title %>
                 </h3>
                 <p class="project-card__description">
-                    <%= t.projects[index].description[lang] %>
+                    <%= project.description %>
                 </p>
             </a>
             <% }) %>

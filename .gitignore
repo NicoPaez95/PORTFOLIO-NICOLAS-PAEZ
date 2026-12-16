@@ -1,15 +1,21 @@
 node_modules
+# Environment variables and secrets
+.env
+.env.*
 *.env
-*.env.production
+*.env.*
 *.txt
 *.dead-code-report.html
 *.check-clean.js
 *.eslintrc.json
 provisorio.ejs
 provisorio.css
-dead-code-report.html
 style-provisorio.css
 csrf-error.ejs
 diagnose.js
 purge.js
 .vscode/
+temporal.js
+temporal.ejs
+backend/routes/errorRoutes.js
+

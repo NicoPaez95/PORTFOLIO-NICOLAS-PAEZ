@@ -333,14 +333,17 @@
   .\!flex {
     display: flex !important;
   }
-  .block {
-    display: block;
-  }
   .flex {
     display: flex;
   }
   .grid {
     display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline {
+    display: inline;
   }
   .inline-block {
     display: inline-block;
@@ -2350,6 +2353,10 @@
     .back-btn-container {
       left: 16rem;
     }
+  }
+  .hp-field {
+    position: absolute;
+    left: -9999px;
   }
 }
 @property --tw-translate-x {

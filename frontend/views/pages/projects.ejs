@@ -1,13 +1,13 @@
-<!-- /frontend/views/projects.ejs -->
+<!-- /frontend/views/pages/projects.ejs -->
 
 <div class="py-6 px-4">
 
   <header class="max-w-6xl mx-auto mb-8 text-left px-4">
     <h1 class="titleprin">
-      <%= t.title[lang] %>
+      <%= title || '' %>
     </h1>
     <p class="p-prin ml-4 md:ml-8">
-      <%= t.description[lang] %>
+      <%= description || '' %>
     </p>
   </header>
 
@@ -19,34 +19,31 @@
     <!-- Swiper con overflow-hidden -->
     <div class="swiper mySwiper rounded-xl overflow-hidden">
       <div class="swiper-wrapper">
-        <% t.projects.forEach((project, i)=> { %>
-          <div class="swiper-slide relative">
-            <!-- Main Image -->
-            <!-- Imagen principal -->
-            <div class="aspect-w-16 aspect-h-9 w-full">
-              <img src="<%= project.imageSwiperUrl %>" alt="Proyecto <%= i+1 %>"
-                class="object-contain bg-slate-300 p-3 rounded-xl w-full h-full" loading="lazy" />
-            </div>
-
-            <!-- Sliding Info Panel -->
-            <!-- Panel de información deslizable -->
-            <div class="slide-info-panel">
-              <h3 class="text-lg font-bold mb-1 truncate">
-                <%= project.title[lang] %>
-              </h3>
-              <p class="text-sm line-clamp-2">
-                <%= project.description[lang] %>
-              </p>
-              <div class="flex flex-wrap gap-1 mt-2">
-                <% project.technologies[lang].slice(0, 3).forEach(tech=> { %>
-                  <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded-full">
-                    <%= tech %>
-                  </span>
-                  <% }) %>
+        <% const projectList=Array.isArray(projects) ? projects : []; %>
+          <% projectList.forEach((project, i)=> { %>
+            <div class="swiper-slide relative">
+              <div class="aspect-w-16 aspect-h-9 w-full">
+                <img src="<%= project.imageSwiperUrl %>"
+                  alt="<%= project.title || ((lang === 'en' ? 'Project ' : 'Proyecto ') + (i + 1)) %>"
+                  class="object-contain bg-slate-300 p-3 rounded-xl w-full h-full" loading="lazy" />
+              </div>
+              <div class="slide-info-panel">
+                <h3 class="text-lg font-bold mb-1 truncate">
+                  <%= project.title %>
+                </h3>
+                <p class="text-sm line-clamp-2">
+                  <%= project.description %>
+                </p>
+                <div class="flex flex-wrap gap-1 mt-2">
+                  <% (Array.isArray(project.technologies) ? project.technologies : []).slice(0, 3).forEach((tech)=> { %>
+                    <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded-full">
+                      <%= tech %>
+                    </span>
+                    <% }) %>
+                </div>
               </div>
             </div>
-          </div>
-          <% }) %>
+            <% }) %>
       </div>
     </div>
 
@@ -70,8 +67,8 @@
   <!-- Tarjetas de proyectos -->
   <main class="max-w-6xl mx-auto pb-12">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-      <% t.projects.forEach((project, i)=> { %>
-        <%- include('../partials/project-card', { i, project, labels: t.labels, lang, skills }) %>
+      <% projectList.forEach((project, i)=> { %>
+        <%- include('../partials/project-card', { i, project, labels, lang, iconFor }) %>
           <% }) %>
     </div>
   </main>
@@ -80,7 +77,7 @@
   <!-- Llamado a la acción / Contacto -->
   <div class="text-center py-8">
     <a href="/contact" class="btn-contact px-6 py-3 rounded-lg transition transform inline-block hover:scale-105">
-      <%= lang==='es' ? '¿Interesado en mi trabajo? ¡Contáctame!' : 'Interested in my work? Contact me!' %>
+      <%= ctaLabel %>
     </a>
   </div>
 </div>

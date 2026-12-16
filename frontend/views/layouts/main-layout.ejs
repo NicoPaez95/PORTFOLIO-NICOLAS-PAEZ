@@ -26,13 +26,9 @@
         <!-- Botón Volver independiente (se posiciona vía CSS según la pantalla) -->
         <% if (typeof showBack !=='undefined' && showBack) { %>
             <div class="back-btn-container">
-                <button class="btn-volver" onclick="window.history.back()" type="button"
-                    aria-label="Volver a la página anterior">
-                    <% if (typeof icons !=='undefined' && icons && icons[0]) { %>
-                        <img src="<%= icons[0].path %>" alt="Volver atrás">
-                        <% } else { %>
-                            <img src="/icons/back.svg" alt="Volver atrás">
-                            <% } %>
+                <button id="btn-volver" class="btn-volver" type="button" aria-label="Volver a la página anterior">
+                    <img src="<%= (typeof icons !== 'undefined' && icons?.btnLeft) ? icons.btnLeft : '/img/icons/btnleft.svg' %>"
+                        alt="Volver atrás">
                 </button>
             </div>
             <% } %>

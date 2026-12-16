@@ -1,182 +1,260 @@
 /* backend/controllers/contactController.js */
-const path = require('path');
-require('dotenv').config({ path: path.join(__dirname, '../../.env.production') });
+/* This script handles the logic of the Contact page / Este script maneja la lógica de la página de contacto */
 
-const { Contact, Language, Icons } = require('../models/model');
-const nodemailer = require('nodemailer');
-const { body, validationResult } = require('express-validator');
+const { Contact } = require("../models/model");
+const { cached } = require("../utils/cache");
+const { pickLang, normalizeLang } = require("../utils/i18n");
+const nodemailer = require("nodemailer");
+const { body, validationResult } = require("express-validator");
 
-console.log('✅ contactController cargado');
+const transporter = nodemailer.createTransport({
+  host: "smtp.zoho.com",
+  port: 465,
+  secure: true,
+  pool: true,
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS
+  }
+});
 
-/* RENDER CONTACT ME / RENDERIZAR VISTA CONTACTO */
-exports.renderContactMe = async (req, res) => {
-  console.log('🎯 renderContactMe ejecutándose');
-  const lang = req.query.lang || 'es';
-  res.cookie('lang', lang, { maxAge: 30 * 24 * 60 * 60 * 1000, httpOnly: true });
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (char) => {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    };
+    return entities[char];
+  });
 
-  try {
-    const contactData = await Contact.findOne();
-    const languageData = await Language.find().lean();
-    const icons = await Icons.find();
+const stripCRLF = (value) => String(value).replace(/[\r\n]+/g, " ");
 
-    console.log('✅ Datos cargados para vista');
-    return res.render('pages/contactMe', {
-      showBack: true,
-      title: contactData?.title || "Interested in working together?",
-      description: contactData?.description || "Send me a message with your idea or project, and I'll get back to you shortly.",
-      fields: contactData?.fields || {},
+const loadContactViewData = () =>
+  cached("contact", 15 * 60 * 1000, () => Contact.findOne({}).lean());
+
+const resolveFields = (rawFields = {}, lang = "es") => ({
+  name: pickLang(rawFields?.name, lang, lang === "en" ? "Name" : "Nombre"),
+  email: pickLang(rawFields?.email, lang, "Email"),
+  message: pickLang(rawFields?.message, lang, lang === "en" ? "Message" : "Mensaje"),
+  submit: pickLang(
+    rawFields?.submit,
+    lang,
+    lang === "en" ? "Send Message" : "Enviar Mensaje"
+  )
+});
+
+const renderContactForm = (res, data) => {
+  const { lang, contactData, formData, errors } = data;
+
+  return res.render("pages/contactMe", {
+    showBack: true,
+    lang,
+    title: pickLang(
+      contactData?.title,
       lang,
-      languages: languageData,
-      icons,
-      errors: {},
-      formData: {}
-    });
+      lang === "en" ? "Contact Me" : "Contacto"
+    ),
+    description: pickLang(contactData?.description, lang, ""),
+    fields: resolveFields(contactData?.fields, lang),
+    formData: formData || {},
+    errors: errors || {}
+  });
+};
 
+/* ==========================================
+   AUXILIARY MAIL FUNCTION (HELPER)/FUNCIÓN AUXILIAR DE CORREO (HELPER)
+   ========================================== */
+const sendContactEmail = async ({ name, email, message }) => {
+  if (
+    !process.env.EMAIL_USER ||
+    !process.env.EMAIL_PASS ||
+    !process.env.EMAIL_TO
+  ) {
+    console.error("La configuración SMTP está incompleta.");
+    throw new Error("EMAIL_CONFIGURATION_ERROR");
+  }
+
+  const safeName = escapeHtml(name);
+  const safeEmail = escapeHtml(email);
+  const safeMessage = escapeHtml(message).replace(/\n/g, "<br>");
+
+  await transporter.sendMail({
+    from: process.env.EMAIL_USER,
+    to: process.env.EMAIL_TO,
+    replyTo: email,
+    subject: `Nuevo mensaje de contacto de ${stripCRLF(name)}`,
+    text: `Nombre: ${name}\nEmail: ${email}\nMensaje: ${message}`,
+    html: `
+      <h3>Nuevo mensaje de contacto</h3>
+      <p><strong>Nombre:</strong> ${safeName}</p>
+      <p><strong>Email:</strong> ${safeEmail}</p>
+      <p><strong>Mensaje:</strong></p>
+      <p>${safeMessage}</p>
+    `
+  });
+  console.log("¡Correo electrónico enviado y despachado por Zoho exitosamente!");
+};
+
+/* RENDER CONTACT PAGE */
+exports.renderContactMe = async (req, res, next) => {
+  try {
+    const lang = normalizeLang(res.locals.currentLang);
+    const contactData = await loadContactViewData();
+
+    return renderContactForm(res, {
+      lang,
+      contactData
+    });
   } catch (error) {
-    console.error('❌ Error en renderContactMe:', error);
-    res.status(500).render('500', { lang });
+    console.error("Error al cargar el formulario de contacto.", error);
+    return next(error);
   }
 };
 
-/* VALIDATE FORM / VALIDAR FORMULARIO */
+/* VALIDATE FORM */
 exports.validateForm = [
-  body('name').notEmpty().withMessage('El nombre es obligatorio.').trim().escape(),
-  body('email').isEmail().withMessage('El email es inválido.').normalizeEmail().trim(),
-  body('message').notEmpty().withMessage('El mensaje es obligatorio.').trim().escape()
-];
+  body("name")
+    .isString()
+    .withMessage("El nombre no es válido.")
+    .bail()
+    .trim()
+    .notEmpty()
+    .withMessage("El nombre es obligatorio.")
+    .bail()
+    .isLength({ max: 100 })
+    .withMessage("El nombre no puede superar los 100 caracteres."),
 
-/* HANDLE FORM SUBMISSION / MANEJAR ENVÍO DE FORMULARIO */
+  body("email")
+    .isString()
+    .withMessage("El email no es válido.")
+    .bail()
+    .trim()
+    .isEmail()
+    .withMessage("El email es inválido.")
+    .bail()
+    .isLength({ max: 254 })
+    .withMessage("El email es demasiado largo.")
+    .normalizeEmail({ gmail_remove_dots: false }),
+
+  body("message")
+    .isString()
+    .withMessage("El mensaje no es válido.")
+    .bail()
+    .trim()
+    .notEmpty()
+    .withMessage("El mensaje es obligatorio.")
+    .bail()
+    .isLength({ max: 5000 })
+    .withMessage("El mensaje no puede superar los 5000 caracteres.")
+];
+/* HANDLE FORM SUBMISSION */
 exports.handleFormSubmission = [
   ...exports.validateForm,
-  async (req, res) => {
-    console.log('🎯 handleFormSubmission INICIADO');
 
-    const errors = validationResult(req);
-    const lang = req.query.lang || 'es';
+  async (req, res, next) => {
+    const lang = normalizeLang(res.locals.currentLang);
 
-    console.log('✅ Formulario recibido');
-    res.cookie('lang', lang, { maxAge: 30 * 24 * 60 * 60 * 1000, httpOnly: true });
     try {
-      const contactData = await Contact.findOne();
-      const languageData = await Language.find().lean();
-      const icons = await Icons.find();
+      // 1. Bot Detection (Honeypot)
+      if (req.body.hp_check) {
+        return res.redirect(`/contact/thankyou?lang=${encodeURIComponent(lang)}`);
+      }
+
+      // 2. Form Validation Check/Verificación de validación de formulario
+      const errors = validationResult(req);
 
       if (!errors.isEmpty()) {
-        console.log('❌ Errores de validación:', errors.mapped());
-        return res.render('contactMe', {
-          showBack: true,
-          title: contactData?.title || 'Contact Me',
-          fields: contactData?.fields || {},
-          formData: req.body,
-          errors: errors.mapped(),
+        const contactData = await loadContactViewData();
+        return renderContactForm(res, {
           lang,
-          languages: languageData,
-          icons
+          contactData,
+          formData: req.body,
+          errors: errors.mapped()
         });
       }
 
+      // 3.Send Email via Helper (isolated to display a user-friendly error in the form)/ Send Email via Helper (aislado para mostrar error amigable en el form)
       const { name, email, message } = req.body;
-      console.log('📝 Formulario válido recibido');
 
-      if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
-        throw new Error('Configuración de email no encontrada');
-      }
-
-      const transporter = nodemailer.createTransport({
-        host: 'smtp.zoho.com',
-        port: 465,
-        secure: true,
-        auth: {
-          user: process.env.EMAIL_USER,
-          pass: process.env.EMAIL_PASS
-        }
-      });
-
-      await transporter.verify();
-
-      const mailOptions = {
-        from: process.env.EMAIL_USER,
-        to: process.env.EMAIL_TO,
-        replyTo: email,
-        subject: `Nuevo mensaje de contacto de ${name}`,
-        text: `Nombre: ${name}\nEmail: ${email}\nMensaje: ${message}`,
-        html: `
-          <h3>Nuevo mensaje de contacto</h3>
-          <p><strong>Nombre:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Mensaje:</strong></p>
-          <p>${message.replace(/\n/g, '<br>')}</p>
-        `
-      };
-
-      const result = await transporter.sendMail(mailOptions);
-      console.log('✅ Email enviado exitosamente!');
-
-      return res.redirect(`/contact/thankyou?lang=${lang}`);
-
-    } catch (error) {
-      console.error('💥 ERROR:', error.message);
-
-      let contactData, languageData, icons;
       try {
-        contactData = await Contact.findOne();
-        languageData = await Language.find().lean();
-        icons = await Icons.find();
-      } catch (dbError) {
-        contactData = {};
-        languageData = [];
-        icons = [];
+        await sendContactEmail({ name, email, message });
+      } catch (mailError) {
+        // Do not log credentials or the content of the message./No registrar credenciales ni el contenido del mensaje.
+        console.error(
+          "Error al enviar el correo de contacto:",
+          mailError?.code || mailError?.message
+        );
+
+        let contactData = null;
+
+        try {
+          contactData = await loadContactViewData();
+        } catch {
+          contactData = null;
+        }
+
+        return renderContactForm(res, {
+          lang,
+          contactData,
+          formData: req.body,
+          errors: {
+            send: {
+              msg:
+                lang === "en"
+                  ? "Could not send your message. Please try again later."
+                  : "No se pudo enviar el mensaje. Intentá nuevamente más tarde."
+            }
+          }
+        });
       }
 
-      let errorMessage = 'Error enviando el correo. Intente nuevamente.';
-
-      if (error.code === 'EAUTH') {
-        errorMessage = 'Error de autenticación. Verifique la configuración.';
-      } else if (error.code === 'ECONNECTION') {
-        errorMessage = 'Error de conexión con el servidor.';
-      }
-
-      return res.render('contactMe', {
-        showBack: true,
-        title: contactData?.title || 'Contact Me',
-        fields: contactData?.fields || {},
-        formData: req.body,
-        errors: { send: { msg: errorMessage } },
-        lang,
-        languages: languageData,
-        icons
-      });
+      return res.redirect(
+        `/contact/thankyou?lang=${encodeURIComponent(lang)}`
+      );
+    } catch (error) {
+      if (res.headersSent) return;
+      console.error("Error inesperado en handleFormSubmission:", error);
+      return next(error);
     }
   }
 ];
 
-/* THANK YOU PAGE / PÁGINA DE AGRADECIMIENTO */
-exports.thankYouPage = async (req, res) => {
-  const lang = req.query.lang || req.cookies.lang || 'es';
-
+/* THANK YOU PAGE */
+exports.thankYouPage = async (req, res, next) => {
   try {
-    // 1. Fetch contact info where thankyou object was added / Buscamos la información de contacto donde agregaste el objeto thankyou
-    const contactData = await Contact.findOne().lean();
-    const languageData = await Language.find().lean();
-    const icons = await Icons.find().lean();
-
-    // 2. Extract thankyou block with default fallback values / Extraemos el bloque thankyou con valores por defecto (fallback)
+    const lang = normalizeLang(res.locals.currentLang);
+    const contactData = await loadContactViewData();
     const thankyouData = contactData?.thankyou || {};
 
-    // 3. Render passing localized text for current language / Renderizamos pasando los textos del idioma correspondiente
-    res.render('errors/thankyou', {
+    return res.render("errors/thankyou", {
       lang,
-      languages: languageData || [],
-      icons: icons || [],
       thankyou: {
-        title: thankyouData.title?.[lang] || (lang === 'es' ? '¡MENSAJE ENVIADO CON ÉXITO!' : 'MESSAGE SENT SUCCESSFULLY!'),
-        description: thankyouData.description?.[lang] || (lang === 'es' ? 'Gracias por tu mensaje, te responderé a la brevedad.' : 'Thank you for your message, I will respond as soon as possible.'),
-        back: thankyouData.back?.[lang] || (lang === 'es' ? 'Volver al Inicio' : 'Back to Home')
+        title: pickLang(
+          thankyouData.title,
+          lang,
+          lang === "es"
+            ? "¡MENSAJE ENVIADO CON ÉXITO!"
+            : "MESSAGE SENT SUCCESSFULLY!"
+        ),
+        description: pickLang(
+          thankyouData.description,
+          lang,
+          lang === "es"
+            ? "Gracias por tu mensaje, te responderé a la brevedad."
+            : "Thank you for your message, I will respond as soon as possible."
+        ),
+        back: pickLang(
+          thankyouData.back,
+          lang,
+          lang === "es" ? "Volver al Inicio" : "Back to Home"
+        )
       }
     });
-
   } catch (error) {
-    console.error('Error al cargar la página de agradecimiento:', error);
-    res.status(500).render('500', { lang });
+    console.error("Error al cargar la página de agradecimiento.", error);
+    return next(error);
   }
 };

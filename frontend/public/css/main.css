@@ -143,7 +143,7 @@
     font-size: 1em;
   }
 
-  
+
   ul {
     list-style: none;
   }
@@ -581,7 +581,7 @@
     z-index: var(--z-index-high, 50);
   }
 
-  
+
   .language-switcher img {
     width: 30px;
     height: 20px;
@@ -591,7 +591,7 @@
     transition: transform 0.3s ease, opacity 0.3s ease;
   }
 
-  
+
   .language-switcher img:hover {
     transform: scale(1.15);
     opacity: 0.85;
@@ -1754,5 +1754,11 @@
       left: 16rem;
 
     }
+  }
+
+  /* honeypot anti-bots */
+  .hp-field {
+    position: absolute;
+    left: -9999px;
   }
 }

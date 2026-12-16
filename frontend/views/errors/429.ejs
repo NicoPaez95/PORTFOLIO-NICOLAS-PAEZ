@@ -1,0 +1,47 @@
+<!-- /frontend/errors/views/429.ejs-->
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <% if (lang==='es' ) { %>Demasiados intentos<% } else { %>Too Many Requests<% } %>
+  </title>
+  <link href="/css/output.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body class="bg-theme text-white flex justify-center items-center min-h-screen relative">
+
+  <main class="bg-card-at w-full max-w-lg p-6 rounded shadow-lg text-center animate-fadeIn">
+    <h1 class="text-3xl font-bold mb-4">
+      <% if (lang==='es' ) { %>
+        429 - Demasiados intentos
+        <% } else { %>
+          429 - Too Many Requests
+          <% } %>
+    </h1>
+
+    <p class="text-lg mb-4">
+      <% if (lang==='es' ) { %>
+        Enviaste demasiados mensajes seguidos. Por favor, esperá 15 minutos antes de volver a intentarlo.
+        <% } else { %>
+          You have sent too many messages in a short period. Please wait 15 minutes before trying again.
+          <% } %>
+    </p>
+
+    <a href="/?lang=<%= lang %>"
+      class="mt-6 inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded transition">
+      <% if (lang==='es' ) { %>
+        Volver al inicio
+        <% } else { %>
+          Back to Home
+          <% } %>
+    </a>
+
+  </main>
+
+</body>
+
+</html>

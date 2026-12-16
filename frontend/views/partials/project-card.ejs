@@ -1,95 +1,77 @@
 <!-- /frontend/views/partials/project-card.ejs -->
+<% const title=project?.title || '' ; const description=project?.description || '' ; const
+  techs=Array.isArray(project?.technologies) ? project.technologies : []; const
+  challenge=Array.isArray(project?.challenges) ? project.challenges[0] : (project?.challenges || '' ); const
+  achievement=Array.isArray(project?.achievements) ? project.achievements[0] : (project?.achievements || '' ); %>
 
-<div id="project-<%= i %>" class="project-card group flex flex-col h-full w-full scroll-mt-24">
+  <div id="project-<%= i %>" class="project-card group flex flex-col h-full w-full scroll-mt-24">
 
-  <h3 class="project-card__title text-center py-3 px-6">
-    <%= (project && project.title) ? (project.title[lang] || '' ) : '' %>
-  </h3>
+    <h3 class="project-card__title text-center py-3 px-6">
+      <%= title %>
+    </h3>
 
-  <!-- Centered image container/Contenedor de imagen centrado -->
-  <div class="w-full flex justify-center items-center h-48 rounded-lg overflow-hidden border border-slate-700/50 my-3">
-    <img src="<%= project ? project.imageUrl : '' %>"
-      alt="<%= (project && project.title && project.title[lang]) ? project.title[lang] : 'Proyecto' %>"
-      class="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-105" />
-  </div>
+    <div
+      class="w-full flex justify-center items-center h-48 rounded-lg overflow-hidden border border-slate-700/50 my-3">
+      <img src="<%= project?.imageUrl || '' %>" alt="<%= title || 'Proyecto' %>" loading="lazy"
+        class="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-105" />
+    </div>
 
-  <% if (project && project.technologies && project.technologies[lang]) { %>
-    <% const frontendSkills=(skills && skills.pictures && skills.pictures.frontend) ? skills.pictures.frontend : [];
-      const backendSkills=(skills && skills.pictures && skills.pictures.backend) ? skills.pictures.backend : []; const
-      generalSkills=(skills && skills.pictures && skills.pictures.general) ? skills.pictures.general : []; const
-      allSkills=frontendSkills.concat(backendSkills, generalSkills); const aliasMap={ 'React.js' : 'react' , 'Tailwind'
-      : 'tailwindcss' , 'Node.js' : 'nodejs' , 'Express' : 'express' , 'MongoDB' : 'mongoDB' , 'Next.js' : 'nextjs'
-      , 'HTML' : 'html' , 'EJS' : 'ejs' , 'CSS' : 'css' , 'C#' : 'csharp' , 'Unity' : 'unity' , 'Docker' : 'docker'
-      , 'Firebase' : 'firebase' , 'JavaScript' : 'javascript' , 'LibreOffice' : 'libreoffice' , 'QR Code' : 'qr'
-      , 'Weather' : 'weather' }; %>
-
+    <% if (techs.length) { %>
       <ul class="project-card__tech-list">
-        <% for (let j=0; j < project.technologies[lang].length; j++) { %>
-          <% let skillName=project.technologies[lang][j]; let keyToFind=aliasMap[skillName] || skillName.toLowerCase();
-            let src=null; for (let k=0; k < allSkills.length; k++) { let iconObj=allSkills[k]; if (iconObj && typeof
-            iconObj==='object' ) { let keys=Object.keys(iconObj); if (keys.indexOf(keyToFind) !==-1) {
-            src=iconObj[keyToFind]; break; } } } %>
-            <li class="project-card__tech-badge">
-              <% if (src) { %>
-                <img src="<%= src %>" alt="<%= skillName %>" class="project-card__tech-icon" />
-                <% } %>
-                  <span class="project-card__tech-label">
-                    <%= skillName %>
-                  </span>
-            </li>
-            <% } %>
+        <% techs.forEach((name)=> { const src = typeof iconFor === 'function' ? iconFor(name) : null; %>
+          <li class="project-card__tech-badge">
+            <% if (src) { %>
+              <img src="<%= src %>" alt="" class="project-card__tech-icon" />
+              <% } %>
+                <span class="project-card__tech-label">
+                  <%= name %>
+                </span>
+          </li>
+          <% }) %>
       </ul>
       <% } %>
 
         <div class="px-2 py-4 flex-grow flex flex-col justify-between w-full">
           <div class="mb-3">
             <h4 class="project-card__subtitle font-semibold text-sm mb-1 text-center md:text-left">
-              <%= (labels && labels.description && labels.description[lang]) ? labels.description[lang] : 'Descripción'
-                %>
+              <%= labels?.description || 'Description' %>
             </h4>
             <p class="project-card__description text-sm text-slate-300">
-              <%= (project && project.description) ? (project.description[lang] || '' ) : '' %>
+              <%= description %>
             </p>
           </div>
 
-          <% if (project && project.challenges && project.challenges[lang] && project.challenges[lang].length> 0) { %>
+          <% if (challenge) { %>
             <div class="mb-3">
               <h4 class="project-card__subtitle font-semibold text-sm mb-1 text-center md:text-left">
-                <%= (labels && labels.challenges && labels.challenges[lang]) ? labels.challenges[lang] : 'Desafíos' %>
+                <%= labels?.challenges || 'Challenges' %>
               </h4>
               <p class="text-sm text-slate-300 text-center md:text-left">
-                <%= project.challenges[lang][0] %>
+                <%= challenge %>
               </p>
             </div>
             <% } %>
 
-              <% if (project && project.achievements && project.achievements[lang] && project.achievements[lang].length>
-                0) { %>
+              <% if (achievement) { %>
                 <div class="mb-4">
                   <h4 class="project-card__subtitle font-semibold text-sm mb-1 text-center md:text-left">
-                    <%= (labels && labels.achievements && labels.achievements[lang]) ? labels.achievements[lang]
-                      : 'Logros' %>
+                    <%= labels?.achievements || 'Achievements' %>
                   </h4>
                   <p class="text-sm text-slate-300 text-center md:text-left">
-                    <%= project.achievements[lang][0] %>
+                    <%= achievement %>
                   </p>
                 </div>
                 <% } %>
 
                   <div class="flex justify-center gap-6 mt-auto pt-6">
-                    <% if (project && project.demourl) { %>
+                    <% if (project?.demourl) { %>
                       <a href="<%= project.demourl %>" target="_blank" rel="noopener noreferrer"
-                        class="btn-primary text-xs">
-                        DEMO
-                      </a>
+                        class="btn-primary text-xs">DEMO</a>
                       <% } %>
-                        <% if (project && project.repourl) { %>
+                        <% if (project?.repourl) { %>
                           <a href="<%= project.repourl %>" target="_blank" rel="noopener noreferrer"
-                            class="btn-primary text-xs">
-                            GITHUB
-                          </a>
+                            class="btn-primary text-xs">GITHUB</a>
                           <% } %>
                   </div>
         </div>
-
-</div>
+  </div>
